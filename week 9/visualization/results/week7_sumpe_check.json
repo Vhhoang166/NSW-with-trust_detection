@@ -1,0 +1,10 @@
+{
+  "source": "/Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/week 7/visualization/four_cases/rate_estimates.csv",
+  "estimates": 240,
+  "mean_acceptance_minus_one_minus_mle": -9.163965882426813e-16,
+  "mean_one_minus_c_minus_mle_pp": 0.04572577275395858,
+  "sd_one_minus_c_minus_mle_pp": 0.7525891388570506,
+  "mean_kappa_retained": 0.9616930284718305,
+  "share_kappa_below_one": 0.9333333333333333,
+  "mean_sumpe_minus_mle_pp": 1.977681236283418
+}

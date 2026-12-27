@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Boundary accounting at true $p=1$ and $n=2{,}000$.}\label{tab:failures}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Case & Method & Attempted & Successes & Failures & Mean \\
+\midrule
+Current & Estimated SuMPE & 20 & 6 & 14 & 0.9589 \\
+Current & Oracle SuMPE & 20 & 0 & 20 & -- \\
+Sep. 0.70 & Estimated SuMPE & 20 & 0 & 20 & -- \\
+Sep. 0.70 & Oracle SuMPE & 20 & 0 & 20 & -- \\
+Sep. 0.80 & Estimated SuMPE & 20 & 0 & 20 & -- \\
+Sep. 0.80 & Oracle SuMPE & 20 & 0 & 20 & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Conditional means exclude failures. The oracle's use of true $p$ does not make it an unknown-rate estimator.\par}
+\end{table}

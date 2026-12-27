@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "case_histories": 8,
+  "independent_blocks": 2,
+  "estimate_rows": 192,
+  "failures_retained": 13,
+  "raw_arrays_reproduced": true,
+  "targets_recomputed": true,
+  "summaries_recomputed": 96,
+  "intervals_recomputed": 48,
+  "coverage_replayed": true,
+  "presentation_sources_changed_after_execution": [],
+  "validator_sources_changed_after_execution": [],
+  "raw_float_comparison": {
+    "atol": 1e-14,
+    "rtol": 1e-13,
+    "equal_nan": false
+  },
+  "labels_schedules_counts_statuses_exact": true,
+  "dependence_has_no_false_95pct_claim": true
+}

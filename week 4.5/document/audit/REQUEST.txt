@@ -1,0 +1,130 @@
+Phần 2 — Thêm SuMPE để ước lượng rate và detect
+Bước 6: Chốt input và output của estimator
+Với từng agent j:
+- Input mixture \(F_j\): observations của riêng agent j qua các round.
+- Input reference \(H\): observations được xác nhận là no attack.
+- Output: estimated attack rate \(\widehat p_j\).
+Mapping vào paper:
+\[
+F_j=(1-p_j)H+p_jG.
+\]
+Nếu base MPE trả về trọng số của \(H\), gọi là \(\widehat\kappa_j\), thì:
+\[
+\widehat p_j=1-\widehat\kappa_j.
+\]
+Không gộp observations của tất cả agents để học một rate chung. Mục tiêu là một estimate riêng cho mỗi agent.
+Cũng không đưa chuỗi β tích lũy vào MPE. Input phải là raw observations.
+Bước 7: Tạo reference no-attack riêng
+Đây là phần cần bổ sung vào setup.
+Trong simulator, có thể tạo một calibration dataset độc lập gồm observations từ trạng thái no attack. Dataset này đóng vai trò reference \(H\).
+Cần ghi rõ giả định:
+Detector có dữ liệu tham chiếu từ những hành vi được xác nhận là no attack.
+
+Trong code hiện tại, legitimate và malicious no-attack observations dùng cùng distribution parameters. Điều đó cho phép dùng chung \(H\) trong mô hình này.
+Không nên tự chọn các agents có β cao nhất rồi gọi observations của họ là “clean reference”. Việc đó cần một giả định hoặc kiểm chứng riêng.
+Kiểm tra: reference được tạo bằng random stream riêng, không lấy lại observations từ evaluation trial.
+Bước 8: Tạo một adapter cho base MPE trước
+Tạo một module như trust_mpe.py, với một interface thống nhất:
+Nhận mixture samples và reference samples → trả về estimated no-attack proportion \(\widehat\kappa\).
+
+Có thể bắt đầu bằng một base estimator, chẳng hạn TIcE, rồi chạy trên dataset nhỏ để đo thời gian.
+Đặc biệt cần kiểm tra convention của repo:
+- target=0: reference \(H\).
+- target=1: mixture \(F\).
+- Một số wrappers trả về proportion của thành phần không phải H.
+Ví dụ synthetic script chuyển output TIcE bằng kappa_tice = 1 - tice_alpha. Adapter phải chuẩn hóa về \(\widehat\kappa\) trước khi áp dụng SuMPE correction.
+Nên dùng các hàm trong modules, không import trực tiếp nguyên experiments_synth_SuMPE.py để làm detector: file đó chứa cả một chương trình thí nghiệm lớn.
+Kiểm tra: dùng cùng \(F_j,H\), chạy được original MPE và xuất \(\widehat p_j\). Đây là baseline để biết SuMPE có cải thiện không.
+Bước 9: Xây acceptance function cho trust data
+Đây là bước khó nhất, vì sumpe.py chưa giải quyết nó cho bài toán của mình.
+Để tránh nhầm ký hiệu, gọi:
+- trust_observation: observation \(\alpha_{j,k}\).
+- acceptance_probability: xác suất giữ observation trong SuMPE, ký hiệu \(a_j(x)\).
+Không lấy trust observation làm acceptance probability trực tiếp. Observation bằng 0.7 không có nghĩa SuMPE phải giữ nó với xác suất 70%.
+Acceptance function cần liên quan đến:
+\[
+P(\text{no attack}\mid x).
+\]
+T đề xuất triển khai hai phiên bản theo thứ tự:
+Phiên bản	Cách xây acceptance	Kết luận được phép
+Oracle	Dùng true distributions và true rate của simulator	Kiểm tra cơ chế SuMPE
+Estimated	Dùng calibration data độc lập và thông tin bổ sung đã xác định	Đánh giá khả năng học từ dữ liệu
+
+
+Với oracle, posterior có thể tính bằng:
+\[
+a_j(x)=
+\frac{(1-p_j)h(x)}
+{(1-p_j)h(x)+p_jg(x)}.
+\]
+Nhưng vì nó dùng true \(p_j\), đây chỉ là benchmark kiểm tra thuật toán, chưa phải một detector học được unknown rate.
+Với estimated acceptance, cần làm rõ calibration data cung cấp gì. Nếu có labeled attack/no-attack calibration, mình có thể học hai conditional distributions hoặc một classifier. Tuy nhiên, classifier được train với class balance khác target không tự cho đúng posterior của target; cần xử lý khác biệt về prior.
+Paper còn yêu cầu acceptance là posterior upper bound phù hợp và đủ tight. Một classifier prediction thông thường chưa bảo đảm điều đó. Vì vậy, phiên bản learned cần được báo cáo đúng là estimated/heuristic nếu chưa kiểm chứng điều kiện này.
+Đây là quyết định nghiên cứu cần chốt, không phải chỉ nối một hàm có sẵn.
+Bước 10: Nối các hàm SuMPE đã có
+Khi đã có acceptance probabilities cho từng observation của agent j:
+1. Giữ nguyên reference \(H\).
+2. Gọi rejection_sample() trên \(F_j\).
+3. Nhận retained samples \(\widetilde F_j\).
+4. Tính retention fraction:
+   \[
+   \widehat c_j=\frac{|\widetilde F_j|}{|F_j|}.
+   \]
+5. Chạy base MPE trên \(\widetilde F_j,H\).
+6. Gọi corrected_estimate():
+   \[
+   \widehat\kappa_j
+   =\widehat c_j\,\widehat\kappa_{\text{retained},j}.
+   \]
+7. Chuyển sang attack rate:
+   \[
+   \boxed{
+   \widehat p_j
+   =1-\widehat c_j\,\widehat\kappa_{\text{retained},j}.
+   }
+   \]
+Correction phải thực hiện trước khi lấy \(1-\kappa\).
+Subsampling chỉ tạo dataset cho estimator. Không xóa observations khỏi lịch sử detector và không tính lại β bằng retained samples.
+Nếu không giữ được sample nào hoặc estimator thất bại, ghi status rõ ràng; không tự gán rate bằng 0.
+Bước 11: Biến estimated rate thành quyết định detect
+SuMPE trả về một proportion. Để dùng làm detector, cần thêm decision rule, ví dụ:
+\[
+\text{flag agent j nếu }\widehat p_j>\tau.
+\]
+\(\tau\) là ngưỡng attack rate mình chấp nhận, không phải tham số mà paper tự chọn giúp mình.
+Cách bắt đầu:
+- Có warm-up để thu đủ observations.
+- Ước lượng lại theo checkpoint, chẳng hạn mỗi 50 round.
+- Giữ estimate và decision mới nhất giữa các checkpoint.
+- Chọn threshold bằng calibration trials riêng, rồi cố định khi đánh giá.
+Không nên dùng điều kiện \(\widehat p_j>0\), vì noise có thể tạo estimate dương cho legitimate agents.
+Và cần đặt đúng tên cho quyết định: detector đang phát hiện hành vi có attack rate đủ cao. Một malicious agent không attack trong giai đoạn quan sát có thể không phân biệt được với legitimate agent theo mô hình này.
+Bước 12: Đưa detected set vào allocation và chạy so sánh
+Trong step(), flow sẽ là:
+1. Sinh reports và attack states.
+2. Sinh central trust observations.
+3. Lưu observations, cập nhật β.
+4. Nếu đến checkpoint, cập nhật estimated rates và flags.
+5. Xác định eligible agents.
+6. Gọi allocation hiện tại.
+7. Tính utilities và metrics.
+Agents bị excluded vẫn tiếp tục được quan sát, giống setup hiện tại, để detector có dữ liệu cập nhật.
+So sánh trên cùng seed và cùng observation streams:
+Mode	Quyết định exclusion
+No gate	Không exclusion
+Central cumulative trust	Dùng β-gap
+Central original MPE	Dùng estimated rate từ base MPE
+Central SuMPE	Dùng estimated rate sau subsampling và correction
+Oracle identity gate	Biết malicious identities, chỉ để đánh giá
+
+
+Trước tiên báo cáo attack-rate MAE, false positive rate và detection performance. Khi phần đó chạy ổn, mới chạy NSW comparison nhỏ. Như vậy nếu kết quả NSW thay đổi, mình biết có phải do detector tốt hơn không.
+Thứ tự triển khai nên chốt là:
+1. Một detector + lưu raw observations.
+2. Central cumulative-trust baseline chạy được.
+3. Reference dataset + original MPE.
+4. Oracle SuMPE để kiểm tra cơ chế.
+5. Estimated acceptance với giả định rõ ràng.
+6. Threshold để detect.
+7. Nối gate vào NSW và so sánh.
+Điểm chưa có sẵn trong repo là bước 5: cách học acceptance function phù hợp cho trust model. Các bước còn lại chủ yếu là sửa cấu trúc simulation, chuẩn hóa estimator interface và nối pipeline.

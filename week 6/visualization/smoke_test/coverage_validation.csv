@@ -1,0 +1,13 @@
+scenario,regime,n_observations,interval_kind,independent_histories,available_intervals,covered,empty_intervals,empirical_coverage,coverage_mc_ci_low,coverage_mc_ci_high,mean_width,theoretical_guarantee,meaning
+current_gap,fixed_ar1,100,iid_diagnostic,10,10,6,0,0.6,0.26237807660694507,0.8784477418801728,0.5886653471909965,False,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,fixed_ar1,100,primary,10,0,0,0,,,,,False,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,fixed_ar1,300,iid_diagnostic,10,10,8,0,0.8,0.4439045376923585,0.9747892736731666,0.5806347109809951,False,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,fixed_ar1,300,primary,10,0,0,0,,,,,False,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,fixed_iid,100,iid_diagnostic,10,10,10,0,1.0,0.6915028921812392,1.0,0.8551841014728648,True,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,fixed_iid,100,primary,10,10,10,0,1.0,0.6915028921812392,1.0,0.9819740571055435,True,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,fixed_iid,300,iid_diagnostic,10,10,10,0,1.0,0.6915028921812392,1.0,0.6412106183412069,True,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,fixed_iid,300,primary,10,10,10,0,1.0,0.6915028921812392,1.0,0.844661268103916,True,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,varying_independent,100,iid_diagnostic,10,10,10,0,1.0,0.6915028921812392,1.0,0.5982119663175339,False,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,varying_independent,100,primary,10,10,10,0,1.0,0.6915028921812392,1.0,0.808167568440288,True,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,varying_independent,300,iid_diagnostic,10,10,10,0,1.0,0.6915028921812392,1.0,0.6441630238386525,False,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"
+current_gap,varying_independent,300,primary,10,10,10,0,1.0,0.6915028921812392,1.0,0.8478765415949268,True,"pointwise target pbar; binomial CI is for Monte Carlo coverage, not pbar"

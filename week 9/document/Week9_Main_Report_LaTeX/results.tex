@@ -1,0 +1,97 @@
+\newcommand{\TrialCount}{100}
+\newcommand{\RoundCount}{2,000}
+\newcommand{\WeekEightMatch}{yes}
+\newcommand{\DiagnosisRows}{Week 8 setup (same calibration, same attacks) & 1.49 & 1.49 & 1.14 & 2.73 & 1.89 & 1.89 \\
+Each agent has its own calibration & 1.54 & 1.54 & 0.58 & 2.72 & 1.47 & 1.47 \\
+Each agent sees its own attacks & 1.49 & 1.49 & 1.14 & 2.68 & 1.74 & 1.74 \\
+Exact $H/G$ (no calibration error) & 0.90 & 0.90 & 0.37 & 2.42 & 1.39 & 1.40 \\
+Exact $H/G$ and own attacks & 0.90 & 0.90 & 0.37 & 2.36 & 1.05 & 1.05 \\}
+\newcommand{\BasePartBZero}{1.49}
+\newcommand{\BaseCentralZero}{1.14}
+\newcommand{\BasePartBThirty}{1.89}
+\newcommand{\BaseCentralThirty}{1.89}
+\newcommand{\BaseLocalThirty}{2.73}
+\newcommand{\BaseLocalZero}{1.49}
+\newcommand{\ExactIndepCentralThirty}{1.05}
+\newcommand{\ExactIndepCentralZero}{0.37}
+\newcommand{\ExactIndepPartBZero}{0.90}
+\newcommand{\ExactCentralThirty}{1.40}
+\newcommand{\IndepCentralThirty}{1.74}
+\newcommand{\PerObsCentralThirty}{1.47}
+\newcommand{\FisherInfo}{0.566}
+\newcommand{\CompleteInfo}{4.76}
+\newcommand{\InfoFraction}{12}
+\newcommand{\CRLocal}{2.37}
+\newcommand{\CRAll}{1.06}
+\newcommand{\ExactIndepLocalThirty}{2.36}
+\newcommand{\RealizedGap}{0.87}
+\newcommand{\WithinSpreadThirty}{2.67}
+\newcommand{\AcrossSDThirty}{2.36}
+\newcommand{\AtZeroShare}{38}
+\newcommand{\SmoothingRows}{Own history only & 3.65 & 7.14 & 1.49 & 2.73 & 3.20 & 6.66 \\
+Week 8: share once, not reused & 3.65 & 4.80 & 1.49 & 2.10 & 1.19 & 2.61 \\
+Smooth, then share, $\eta_t=1/t$ & 6.81 & 5.34 & 2.43 & 2.22 & 0.00 & 0.00 \\
+Smooth, then share, $\eta=0.05$ & 3.85 & 4.48 & 1.50 & 1.90 & 0.11 & 0.25 \\
+Smooth, then share, $\eta=0.01$ & 6.05 & 4.87 & 1.50 & 1.92 & 0.02 & 0.05 \\
+Online EM, then share, $\eta_t=1/t$ & 24.09 & 9.51 & 19.10 & 7.06 & 0.01 & 0.01 \\
+One-score Newton, then share, $\eta_t=1/t$ & 3.47 & 4.25 & 1.46 & 1.89 & 0.05 & 0.06 \\
+Share counts, then fit & 2.01 & 4.20 & 1.14 & 1.90 & 0.03 & 0.06 \\
+Central fit (yardstick) & 2.01 & 4.19 & 1.14 & 1.89 & 0.00 & 0.00 \\}
+\newcommand{\SmoothDecZero}{2.43}
+\newcommand{\SmoothDecThirty}{2.22}
+\newcommand{\SmoothDecZeroEarly}{6.81}
+\newcommand{\OnlineEMZero}{19.10}
+\newcommand{\OnlineEMThirty}{7.06}
+\newcommand{\NewtonThirty}{1.89}
+\newcommand{\NewtonZero}{1.46}
+\newcommand{\CountZero}{1.14}
+\newcommand{\CountThirty}{1.90}
+\newcommand{\WeekEightThirty}{2.10}
+\newcommand{\WeekEightZero}{1.49}
+\newcommand{\CountThirtyEarly}{18.77}
+\newcommand{\CentralThirtyEarly}{18.53}
+\newcommand{\SmoothGapFinal}{0.25}
+\newcommand{\SmoothGapMaxLate}{0.68}
+\newcommand{\WeekEightGapFinal}{2.61}
+\newcommand{\SmoothMAEThirty}{1.90}
+\newcommand{\PairSmoothDiff}{-0.20}
+\newcommand{\PairSmoothSE}{0.04}
+\newcommand{\PairSmoothDecDiff}{+0.95}
+\newcommand{\PairSmoothDecSE}{0.07}
+\newcommand{\PairCountDiff}{-0.35}
+\newcommand{\PairCountSE}{0.03}
+\newcommand{\ChangeCheckpoints}{667, 1,334, 2,000}
+\newcommand{\ChangingRows}{Week 8: share once, not reused & 2.67 & 30.13 & 1.90 & 2.67 & 2.20 & 1.90 \\
+Smooth, then share, $\eta_t=1/t$ & 3.24 & 50.47 & 13.65 & 3.24 & 20.47 & 13.65 \\
+Smooth, then share, $\eta=0.01$ & 2.51 & 32.73 & 1.70 & 2.51 & 3.16 & 1.70 \\
+One-score Newton, then share, $\eta_t=1/t$ & 2.36 & 30.15 & 1.70 & 2.36 & 1.92 & 1.70 \\
+One-score Newton, then share, $\eta=0.01$ & 4.02 & 3.70 & 4.57 & 4.02 & 29.11 & 4.57 \\
+Share counts, then fit & 2.35 & 30.13 & 1.70 & 2.35 & 1.93 & 1.70 \\
+Share counts with forgetting 0.99 & 4.03 & 3.68 & 4.57 & 4.03 & 29.11 & 4.57 \\
+Central fit with forgetting 0.99 & 4.01 & 3.62 & 4.56 & 4.01 & 29.11 & 4.56 \\}
+\newcommand{\PbarMid}{50}
+\newcommand{\PcurMid}{20}
+\newcommand{\SmoothDecMid}{70.5}
+\newcommand{\CountMid}{50.1}
+\newcommand{\ForgetMid}{20.9}
+\newcommand{\SmoothDecFinalChange}{13.65}
+\newcommand{\PartialRows}{Own history only & 6.92 & -- & 2.37 & -- & 2.74 \\
+Week 8: share once, not reused & 5.59 & 6.92 & 1.98 & 2.37 & 2.74 \\
+Smooth, then share, $\eta_t=1/t$ & 11.40 & 11.44 & 5.42 & 5.42 & 0.00 \\
+Smooth, then share, $\eta=0.05$ & 6.10 & 6.14 & 1.99 & 1.99 & 0.08 \\
+One-score Newton, then share, $\eta_t=1/t$ & 7.86 & 7.91 & 3.54 & 3.54 & 0.04 \\
+Share counts, then fit & 5.43 & 5.44 & 1.93 & 1.93 & 0.09 \\
+Central fit (yardstick) & 5.43 & 5.43 & 1.93 & 1.93 & 0.00 \\}
+\newcommand{\PartialWeekEightReach}{4}
+\newcommand{\PartialCountReach}{5}
+\newcommand{\PartialLocalReach}{2}
+\newcommand{\PartialCountOthers}{1.93}
+\newcommand{\PartialCentral}{1.93}
+\newcommand{\PartialLocal}{2.37}
+\newcommand{\PartialSmoothOthers}{5.42}
+\newcommand{\PartialWeekEightOthers}{2.37}
+\newcommand{\SumpeCount}{240}
+\newcommand{\SumpeOneMinusC}{0.75}
+\newcommand{\SumpeKappa}{0.962}
+\newcommand{\SumpeKappaShare}{93}
+\newcommand{\SumpeGap}{1.98}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{One history, not a mean: history 0 at true $p=0.75$.}\label{tab:individual}
+\begin{tabular}{@{}lrrrrll@{}}
+\toprule
+Case & $n$ & SuMPE & MLE & CDF & 95\% set for $p$ & SuMPE status \\
+\midrule
+Current & 100 & 0.6400 & 0.6009 & 0.6529 & [0.1982, 1.0000] & ok \\
+Current & 500 & 0.6620 & 0.6639 & 0.6765 & [0.4155, 0.9107] & ok \\
+Current & 2000 & 0.7385 & 0.7324 & 0.7412 & [0.5574, 0.9196] & ok \\
+Sep. 0.70 & 100 & -- & 0.8147 & 0.7882 & [0.6003, 0.9593] & failed \\
+Sep. 0.70 & 500 & 0.7605 & 0.7454 & 0.7492 & [0.6435, 0.8434] & ok \\
+Sep. 0.70 & 2000 & 0.8017 & 0.7535 & 0.7617 & [0.6892, 0.8186] & ok \\
+Sep. 0.80 & 100 & 0.6900 & 0.6972 & 0.6901 & [0.5074, 0.8698] & ok \\
+Sep. 0.80 & 500 & 0.7511 & 0.7467 & 0.7388 & [0.6557, 0.8130] & ok \\
+Sep. 0.80 & 2000 & 0.7395 & 0.7400 & 0.7367 & [0.6802, 0.7972] & ok \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize The same external CDF-DKW set applies to all three methods. A dash is an explicit missing estimate; no fallback is used.\par}
+\end{table}

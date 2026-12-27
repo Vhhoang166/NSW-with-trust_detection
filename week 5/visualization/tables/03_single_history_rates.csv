@@ -1,0 +1,97 @@
+Scenario,True p,Observations,History,Estimator,Estimate,Absolute error,External 95% interval for p,Interval meaning,Status
+current_gap,0.5,100,0,Calibrated CDF,0.07318033894775512,0.4268196610522449,"[0.000, 0.574]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,100,0,Calibrated histogram MLE,0.10383716011105808,0.3961628398889419,"[0.000, 0.574]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,100,0,Original TIcE-MPE,4.840851814613689e-05,0.49995159148185386,"[0.000, 0.574]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,100,0,Estimated SuMPE-TIcE,0.07008758266378512,0.4299124173362149,"[0.000, 0.574]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,500,0,Calibrated CDF,0.4670341471377092,0.03296585286229081,"[0.219, 0.762]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,500,0,Calibrated histogram MLE,0.43901302140577236,0.06098697859422764,"[0.219, 0.762]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,500,0,Original TIcE-MPE,0.038648148376207225,0.4613518516237928,"[0.219, 0.762]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,500,0,Estimated SuMPE-TIcE,0.4129601595025981,0.08703984049740188,"[0.219, 0.762]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,1000,0,Calibrated CDF,0.4998174014945017,0.00018259850549828816,"[0.300, 0.714]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,1000,0,Calibrated histogram MLE,0.4770539776332233,0.022946022366776675,"[0.300, 0.714]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,1000,0,Original TIcE-MPE,0.18152154398527143,0.3184784560147286,"[0.300, 0.714]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,1000,0,Estimated SuMPE-TIcE,0.46499999999999997,0.03500000000000003,"[0.300, 0.714]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,2000,0,Calibrated CDF,0.4652920835102339,0.03470791648976612,"[0.289, 0.670]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,2000,0,Calibrated histogram MLE,0.4555060045230659,0.04449399547693411,"[0.289, 0.670]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,2000,0,Original TIcE-MPE,0.2601979386693103,0.2398020613306897,"[0.289, 0.670]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.5,2000,0,Estimated SuMPE-TIcE,0.4627298815005524,0.03727011849944761,"[0.289, 0.670]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,100,0,Calibrated CDF,0.6529072782383232,0.09709272176167683,"[0.198, 1.000]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,100,0,Calibrated histogram MLE,0.6009160086634528,0.14908399133654715,"[0.198, 1.000]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,100,0,Original TIcE-MPE,0.10718105030505387,0.6428189496949461,"[0.198, 1.000]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,100,0,Estimated SuMPE-TIcE,0.6400405599847665,0.1099594400152335,"[0.198, 1.000]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,500,0,Calibrated CDF,0.6764774194379941,0.07352258056200589,"[0.415, 0.911]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,500,0,Calibrated histogram MLE,0.6639355680968916,0.08606443190310842,"[0.415, 0.911]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,500,0,Original TIcE-MPE,0.14573951818570408,0.6042604818142959,"[0.415, 0.911]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,500,0,Estimated SuMPE-TIcE,0.6620137956993548,0.08798620430064519,"[0.415, 0.911]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,1000,0,Calibrated CDF,0.7250152198336881,0.024984780166311893,"[0.499, 0.935]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,1000,0,Calibrated histogram MLE,0.7146671193214247,0.03533288067857532,"[0.499, 0.935]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,1000,0,Original TIcE-MPE,0.27139162295159036,0.47860837704840964,"[0.499, 0.935]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,1000,0,Estimated SuMPE-TIcE,0.724000487593131,0.02599951240686904,"[0.499, 0.935]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,2000,0,Calibrated CDF,0.7412158251899528,0.00878417481004723,"[0.557, 0.920]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,2000,0,Calibrated histogram MLE,0.7324417988340928,0.017558201165907228,"[0.557, 0.920]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,2000,0,Original TIcE-MPE,0.41694858683584657,0.33305141316415343,"[0.557, 0.920]","CDF-DKW; one history p, not mean output; shared across methods",ok
+current_gap,0.75,2000,0,Estimated SuMPE-TIcE,0.7384999999999999,0.011500000000000066,"[0.557, 0.920]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,100,0,Calibrated CDF,0.49700707540134526,0.002992924598654745,"[0.315, 0.670]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,100,0,Calibrated histogram MLE,0.4907730144188212,0.009226985581178793,"[0.315, 0.670]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,100,0,Original TIcE-MPE,0.033287932381403595,0.4667120676185964,"[0.315, 0.670]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,100,0,Estimated SuMPE-TIcE,0.5,0.0,"[0.315, 0.670]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,500,0,Calibrated CDF,0.47610563495662356,0.023894365043376442,"[0.373, 0.576]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,500,0,Calibrated histogram MLE,0.47388055612496366,0.02611944387503634,"[0.373, 0.576]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,500,0,Original TIcE-MPE,0.36352900227303453,0.13647099772696547,"[0.373, 0.576]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,500,0,Estimated SuMPE-TIcE,0.5362527156741062,0.03625271567410615,"[0.373, 0.576]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,1000,0,Calibrated CDF,0.4926318952145282,0.007368104785471785,"[0.405, 0.570]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,1000,0,Calibrated histogram MLE,0.487325023760979,0.012674976239020974,"[0.405, 0.570]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,1000,0,Original TIcE-MPE,0.42192825117712573,0.07807174882287427,"[0.405, 0.570]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,1000,0,Estimated SuMPE-TIcE,0.48749845957062954,0.012501540429370461,"[0.405, 0.570]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,2000,0,Calibrated CDF,0.47601764127787993,0.023982358722120067,"[0.408, 0.542]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,2000,0,Calibrated histogram MLE,0.476217577861994,0.02378242213800602,"[0.408, 0.542]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,2000,0,Original TIcE-MPE,0.41909009466280833,0.08090990533719167,"[0.408, 0.542]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.5,2000,0,Estimated SuMPE-TIcE,0.4820127352300888,0.017987264769911193,"[0.408, 0.542]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,100,0,Calibrated CDF,0.7882437388598561,0.0382437388598561,"[0.600, 0.959]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,100,0,Calibrated histogram MLE,0.8146902110566546,0.06469021105665462,"[0.600, 0.959]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,100,0,Original TIcE-MPE,0.2085401305136566,0.5414598694863434,"[0.600, 0.959]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,100,0,Estimated SuMPE-TIcE,,,"[0.600, 0.959]","CDF-DKW; one history p, not mean output; shared across methods",insufficient_retained_samples
+separated_070,0.75,500,0,Calibrated CDF,0.7492276679294902,0.0007723320705097514,"[0.643, 0.843]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,500,0,Calibrated histogram MLE,0.7454000531357006,0.004599946864299431,"[0.643, 0.843]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,500,0,Original TIcE-MPE,0.5166042206091505,0.23339577939084954,"[0.643, 0.843]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,500,0,Estimated SuMPE-TIcE,0.7604581506330456,0.01045815063304556,"[0.643, 0.843]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,1000,0,Calibrated CDF,0.7483118799471187,0.0016881200528813256,"[0.657, 0.820]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,1000,0,Calibrated histogram MLE,0.7403439657320776,0.009656034267922387,"[0.657, 0.820]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,1000,0,Original TIcE-MPE,0.6404889924881431,0.10951100751185694,"[0.657, 0.820]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,1000,0,Estimated SuMPE-TIcE,0.7677322542867275,0.017732254286727533,"[0.657, 0.820]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,2000,0,Calibrated CDF,0.7616865111496718,0.011686511149671786,"[0.689, 0.819]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,2000,0,Calibrated histogram MLE,0.7535241501813302,0.0035241501813302323,"[0.689, 0.819]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,2000,0,Original TIcE-MPE,0.703683614339141,0.04631638566085905,"[0.689, 0.819]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_070,0.75,2000,0,Estimated SuMPE-TIcE,0.8016802967654975,0.05168029676549746,"[0.689, 0.819]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,100,0,Calibrated CDF,0.5377293655125019,0.037729365512501944,"[0.359, 0.708]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,100,0,Calibrated histogram MLE,0.5391645925201649,0.03916459252016491,"[0.359, 0.708]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,100,0,Original TIcE-MPE,0.16189961787899276,0.33810038212100724,"[0.359, 0.708]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,100,0,Estimated SuMPE-TIcE,0.5700000000000001,0.07000000000000006,"[0.359, 0.708]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,500,0,Calibrated CDF,0.518450904564095,0.01845090456409504,"[0.421, 0.618]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,500,0,Calibrated histogram MLE,0.5194387535979287,0.019438753597928682,"[0.421, 0.618]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,500,0,Original TIcE-MPE,0.5358697193864952,0.03586971938649519,"[0.421, 0.618]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,500,0,Estimated SuMPE-TIcE,0.5585352845440056,0.058535284544005584,"[0.421, 0.618]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,1000,0,Calibrated CDF,0.5099002297242617,0.009900229724261744,"[0.439, 0.594]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,1000,0,Calibrated histogram MLE,0.5167914725306946,0.016791472530694573,"[0.439, 0.594]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,1000,0,Original TIcE-MPE,0.4371128917743372,0.06288710822566279,"[0.439, 0.594]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,1000,0,Estimated SuMPE-TIcE,0.5274982388221799,0.027498238822179943,"[0.439, 0.594]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,2000,0,Calibrated CDF,0.5167449883731231,0.016744988373123104,"[0.455, 0.577]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,2000,0,Calibrated histogram MLE,0.5176974848391197,0.017697484839119704,"[0.455, 0.577]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,2000,0,Original TIcE-MPE,0.4795249125573936,0.0204750874426064,"[0.455, 0.577]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.5,2000,0,Estimated SuMPE-TIcE,0.5234375500075926,0.023437550007592622,"[0.455, 0.577]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,100,0,Calibrated CDF,0.690110152013612,0.05988984798638797,"[0.507, 0.870]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,100,0,Calibrated histogram MLE,0.697193755645656,0.052806244354344,"[0.507, 0.870]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,100,0,Original TIcE-MPE,0.18599177660180555,0.5640082233981945,"[0.507, 0.870]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,100,0,Estimated SuMPE-TIcE,0.69,0.06000000000000005,"[0.507, 0.870]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,500,0,Calibrated CDF,0.7387970611145237,0.011202938885476299,"[0.656, 0.813]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,500,0,Calibrated histogram MLE,0.7467232344678791,0.003276765532120862,"[0.656, 0.813]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,500,0,Original TIcE-MPE,0.6246053746797002,0.12539462532029977,"[0.656, 0.813]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,500,0,Estimated SuMPE-TIcE,0.7510707479268416,0.0010707479268415865,"[0.656, 0.813]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,1000,0,Calibrated CDF,0.7353375941470242,0.014662405852975846,"[0.663, 0.808]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,1000,0,Calibrated histogram MLE,0.7384525396196718,0.011547460380328167,"[0.663, 0.808]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,1000,0,Original TIcE-MPE,0.7387268168284178,0.011273183171582213,"[0.663, 0.808]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,1000,0,Estimated SuMPE-TIcE,0.735,0.015000000000000013,"[0.663, 0.808]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,2000,0,Calibrated CDF,0.7366716583594405,0.013328341640559516,"[0.680, 0.797]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,2000,0,Calibrated histogram MLE,0.7399737586186479,0.010026241381352108,"[0.680, 0.797]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,2000,0,Original TIcE-MPE,0.7130025502357157,0.03699744976428432,"[0.680, 0.797]","CDF-DKW; one history p, not mean output; shared across methods",ok
+separated_080,0.75,2000,0,Estimated SuMPE-TIcE,0.7395052628739927,0.010494737126007347,"[0.680, 0.797]","CDF-DKW; one history p, not mean output; shared across methods",ok

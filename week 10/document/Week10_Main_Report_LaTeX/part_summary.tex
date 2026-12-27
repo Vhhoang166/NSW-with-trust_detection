@@ -1,0 +1,24 @@
+\begin{center}
+\fbox{\parbox{.94\linewidth}{\small
+\textbf{In short.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item New setting: a network of legitimate and malicious
+agents; each legitimate agent estimates the attack rate of \emph{every} agent and
+drops neighbors whose estimated rate is above $\varepsilon=5\%$.
+\item Passing values on (``relay'') reaches everyone; the one-hop rule
+leaves 31--53\% of decisions open. With detection, relay reaches 88--95\%
+correct decisions (oracle: 96--97\%).
+\item Statistics or consensus? We gave the direct observers the \emph{true}
+rates and kept everything else the same. In our three networks, with honest
+sources only, relay then left no error, so the error there (about 2\pp) comes
+from the statistics. With the real detection filter, 0.9--2.2\pp{} of error was
+left even with true rates.
+\item Rate that changes: keeping all scores is slow and did not reach the new
+rate within 2,000 rounds; smoothing makes it slower; forgetting old scores works, at the price of
+more noise.
+\item Two own ideas: listen only to neighbors closer to the target, and drop
+neighbors whose messages disagree with what I see. With true inputs, both remove
+most of the trust error. The second makes $\varepsilon$ matter much less, but with
+real (MLE) estimates it drops more honest neighbors.
+\end{itemize}}}
+\end{center}

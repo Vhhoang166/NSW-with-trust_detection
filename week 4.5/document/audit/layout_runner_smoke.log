@@ -1,0 +1,14 @@
+Week 4.5 Part 2: 250 rounds, 1 trial(s), 1 attack(s), 6 control mode(s)
+Frozen calibration thresholds: {'em_only_fallback': 0.3999999999999999, 'original_mpe': 0.06, 'sumpe_estimated': 0.21999999999999997, 'em_only': 0.27999999999999997, 'sumpe_oracle': 0.20999999999999996}
+Rate benchmark original_mpe: MAE=0.3514, coverage=100.00%, DR=60.00%, FPR(no attack)=100.00%
+Rate benchmark sumpe_estimated: MAE=0.0893, coverage=75.00%, DR=80.00%, FPR(no attack)=0.00%
+Rate benchmark em_only: MAE=0.0609, coverage=100.00%, DR=80.00%, FPR(no attack)=0.00%
+Rate benchmark sumpe_oracle: MAE=0.0448, coverage=75.00%, DR=60.00%, FPR(no attack)=0.00%
+Rate benchmark completed before NSW allocation comparison
+byzantine          none     NSW=3.1494
+byzantine          detector NSW=4.2078
+byzantine          original_mpe NSW=3.3066
+byzantine          sumpe_estimated NSW=3.3830
+byzantine          em_only  NSW=3.3830
+byzantine          oracle   NSW=4.3695
+Results and figures: /Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/output/week 4.5/outputs_layout_smoke

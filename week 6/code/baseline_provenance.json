@@ -1,0 +1,50 @@
+{
+  "meaning": "Frozen Week 5 function copies; no sibling import or source edits",
+  "files": [
+    {
+      "week6_file": "week5_estimators.py",
+      "week5_source": "code/rate_estimation.py",
+      "sha256": "1ba3320152a449312dfc87188ccde02cf728a9d6f6e4d06b30b931b021070b2a"
+    },
+    {
+      "week6_file": "trust_mpe.py",
+      "week5_source": "code/trust_mpe.py",
+      "sha256": "11bae26e32c5a32f73bf86cfab44a8974e9cbb1e712907435323426e4bef4fd3"
+    },
+    {
+      "week6_file": "trust_calibration.py",
+      "week5_source": "code/trust_calibration.py",
+      "sha256": "bc1103bac5260b38daf5817dbfff38f557c042f507462f51612c0508189dec4c"
+    },
+    {
+      "week6_file": "requirements.txt",
+      "week5_source": "code/requirements.txt",
+      "sha256": "5127d4af5ced26111970a73c3297f31a81e886c0673e6c62ee9df9c092fe7267"
+    },
+    {
+      "week6_file": "vendor/__init__.py",
+      "week5_source": "code/vendor/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week6_file": "vendor/sumpe/DEDPUL-MIT.txt",
+      "week5_source": "code/vendor/sumpe/DEDPUL-MIT.txt",
+      "sha256": "0a9d9b8facd38207e5a2e3c7542f8195cfad52a3117daf866e7c54c7548d1dbc"
+    },
+    {
+      "week6_file": "vendor/sumpe/TIcE.py",
+      "week5_source": "code/vendor/sumpe/TIcE.py",
+      "sha256": "b6e1e38f8fc0a2b057700b7ef56d729bf9a16c30865589f59ddbfbc15714c94d"
+    },
+    {
+      "week6_file": "vendor/sumpe/__init__.py",
+      "week5_source": "code/vendor/sumpe/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week6_file": "vendor/sumpe/sumpe.py",
+      "week5_source": "code/vendor/sumpe/sumpe.py",
+      "sha256": "94dff3aa838f2ec1a4d2dc601f115e12104003077cb0aff0b2aba8edf32980d1"
+    }
+  ]
+}

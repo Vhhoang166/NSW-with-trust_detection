@@ -1,0 +1,16 @@
+\begin{center}
+\fbox{\parbox{.94\linewidth}{\small
+\textbf{In short.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item We ran the fixed-rate experiment from Week 10 for 20,000 rounds instead of 2,000.
+\item \textbf{Relay with detection keeps improving long after round 2,000.} It ends at
+\AccDetectLateA, \AccDetectLateB{} and \AccDetectLateC\% correct decisions in networks A, B and C.
+\item \textbf{One hop stays below a ceiling} of \CeilingA, \CeilingB{} and \CeilingC\%. It comes from the graph, and more
+rounds do not change it.
+\item \textbf{The message check (our idea 2) gets stuck at 91--94\%} because of old lies. When agents can forget
+old values, it reaches 98--99.7\%, with no clear improvement over detection alone.
+\item \textbf{Correcting the past.} The closest paper we found is Hadjicostis and Dom\'inguez-Garc\'ia
+\cite{hadjicostis}. An agent takes back what a neighbor sent when it stops trusting it, and puts it back if
+trust returns.
+\end{itemize}}}
+\end{center}

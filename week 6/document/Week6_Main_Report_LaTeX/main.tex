@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\newcommand{\captionof}[2]{\refstepcounter{#1}\par\vspace{5pt}%
+  {\small\raggedright\textbf{\csname #1name\endcsname~\csname the#1\endcsname.} #2\par}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{plain}
+\newcommand{\setupnote}{\textbf{Estimated SuMPE; H/G means 0.63/0.52; 2,000 observations; 20 histories.}}
+\hypersetup{pdftitle={Week 6: Estimating the average attack rate},pdfauthor={}}
+\begin{document}
+\raggedright
+
+{\LARGE\bfseries Week 6: Estimating the average attack rate\par}
+\vspace{4pt}
+{\small Progress report \quad$\vert$\quad 4 November 2026\par}
+\vspace{8pt}
+
+\section*{Aim and main findings}
+Week 5 tested attack-rate estimation with a fixed probability and independent
+observations. We now ask what happens when the probability changes, or when
+observations depend on the past. Each history represents one agent. We test
+estimation on its own, before using it in the allocation game.
+
+There are three main findings. First, when the probability changes, the
+estimation target is its average over the observations collected so far.
+It is not the probability at the current round. Second, correlated trust
+noise makes individual estimates less accurate even when their mean stays
+close to the target. In the current setup, estimated SuMPE's MAE rises from
+0.0281 to 0.0629, and its SD from 0.0328 to 0.0820. Third, the old confidence
+set based on independent and identically distributed (i.i.d.) samples covers
+too few histories at some checkpoints. We have not established a valid
+single-history confidence set for dependent data.
+
+\section*{Setup}
+The distribution of a trust observation has the mixture form
+\[
+F_t=(1-p_t)H+p_tG,
+\]
+where $H$ describes trust without an attack and $G$ describes trust during
+an attack. We draw Gaussian values with mean parameters
+$(\mu_H,\mu_G)=(0.63,0.52),(0.70,0.30),(0.80,0.30)$ and standard deviation
+0.14, then clip them to $[0,1]$. The first pair is the current-gap setup.
+
+The original experiment compares three cases:
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \textbf{Independent control:} fixed attack probability 0.5, with
+independent attack labels and trust noise.
+\item \textbf{Changing rate:} probability $0.8\to0.2\to0.5$, with independent
+labels and noise. The three phases contain 667, 667 and 666 observations.
+\item \textbf{Dependent trust noise:} fixed probability 0.5 and independent
+attack labels, but Gaussian noise follows a stationary AR(1) process:
+$Z_1\sim N(0,1)$ and $Z_t=0.8Z_{t-1}+0.6\varepsilon_t$.
+\end{itemize}
+Each case has 20 independent histories per distribution pair and 2,000
+evaluation observations per history. Cases share calibration and random
+streams within each block for comparison. The original 180 case-histories
+therefore come from 60 independent blocks.
+
+Each block has independent reference $H$, labeled calibration $H$, and
+labeled calibration $G$ samples, each of size 4,000.
+Estimated SuMPE, histogram MLE and calibrated CDF use labeled $H/G$
+calibration. Original MPE uses only the mixture and reference $H$.
+The estimators do not receive evaluation labels or true rates. Their code
+is unchanged from Week 5.\footnote{Method references:
+Zhu et al.\ (2023), \emph{Mixture Proportion Estimation Beyond Irreducibility},
+\href{https://proceedings.mlr.press/v202/zhu23c.html}{ICML/PMLR};
+Hoeffding (1963), \emph{Probability Inequalities for Sums of Bounded Random Variables},
+\href{https://doi.org/10.1080/01621459.1963.10500830}{JASA};
+Aldous and Fill, \emph{Reversible Markov Chains and Random Walks on Graphs},
+\href{https://www.stat.berkeley.edu/users/aldous/RWG/Book_Ralph/Ch2.S1.html}{Chapter 2}.}
+
+\clearpage
+\section*{1. What rate are we estimating?}
+After $n$ observations, the target is
+\[
+\bar p_n=\frac{1}{n}\sum_{t=1}^{n}p_t.
+\]
+We record the realized attack fraction, $\frac{1}{n}\sum_{t=1}^{n}A_t$,
+separately. It need not equal the average of the probabilities used to
+generate the labels. At 2,000 observations, the target is 0.5 in all three cases.
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{images/target_and_estimates.png}
+\captionof{figure}{Current-gap setup, history 0 in each case. Green shows the
+cumulative target $\bar p_n$; gray shows the current probability $p_t$.
+The dotted black line is the realized attack fraction. Shading shows an
+external confidence set for independent observations at each fixed
+checkpoint. Gaps are failed estimates.}
+\end{center}
+
+All estimates use the full observed prefix. In the changing-rate case,
+they are evaluated against the green curve, not the sharp changes in the
+gray curve. This experiment tests average-rate estimation, not immediate
+tracking of changes in behavior.
+
+Changing $p_t$ does not itself make observations dependent. The changing-rate
+case remains independent, although its observations are not identically
+distributed. We test dependence separately through the AR(1) noise.
+
+\clearpage
+\section*{2. Accuracy across histories}
+{\small\setupnote\par}
+The target at the final checkpoint is 0.5.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & Mean estimate & MAE & SD & Successful \\
+\midrule
+Fixed rate, independent & 0.5140 & 0.0281 & 0.0328 & 20/20 \\
+Changing rate, independent & 0.5210 & 0.0359 & 0.0427 & 20/20 \\
+AR(1) trust noise & 0.5126 & 0.0629 & 0.0820 & 20/20 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Final estimated SuMPE results for the original three cases.}
+\end{center}
+
+MAE is the mean absolute error relative to $\bar p_n$. SD measures how much
+estimates vary across histories. With AR(1) noise, the mean is still close
+to 0.5, but MAE is more than twice that of the independent control. The mean
+alone would miss this loss of accuracy for individual histories.
+
+The original run records 18,000 checkpoint estimates, including 243 SuMPE
+failures at early prefixes of 50--500 observations. Every method succeeds
+in all 20 histories per final cell. Error summaries use successful estimates;
+failures stay in the records and are not replaced.
+
+\section*{3. Uncertainty}
+For independent evaluation observations, we construct an external confidence
+set using a finite-grid Hoeffding bound and DKW bounds for the independent
+calibration samples. It targets $\bar p_n$ with at least 95\% coverage at
+each fixed checkpoint under these assumptions. It does not require
+identically distributed evaluation samples. It is not an interval returned
+by SuMPE or a band guaranteed to cover at every checkpoint at once.
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/coverage.png}
+\captionof{figure}{Current-gap coverage, checked on 200 fresh independent
+validation blocks per cell. The primary set is unavailable under dependence.
+The old i.i.d.-DKW set is only a diagnostic outside its assumptions.}
+\end{center}
+
+For AR(1) observations, the old set covers 167/200 histories at $n=100$
+(83.5\%) and 176/200 at $n=500$ (88.0\%). Coverage rises to 195/200
+(97.5\%) at $n=2{,}000$, but that later result does not restore the
+independence assumption.
+
+An interval for mean estimator output across histories is different from
+a confidence set for one history's rate. It does not remove bias. The
+paper's i.i.d.\ guarantees have not been proved for these extensions.
+
+\clearpage
+\section*{4. Dependence in attacker actions}
+The second dependence model makes attacks persistent while keeping trust
+noise independent:
+\[
+P(A_t=1\mid A_{t-1}=1)=0.9,\qquad
+P(A_t=1\mid A_{t-1}=0)=0.1.
+\]
+Starting with $A_1\sim\mathrm{Bernoulli}(0.5)$ keeps the marginal attack
+probability at 0.5 in every round. We estimate this marginal rate; the
+conditional probabilities 0.9/0.1 and realized attack fraction are recorded
+separately.
+
+The $H/G$ laws and calibration stay unchanged. We pair this case with the
+same independent noise and uniform draws as its control, and reuse the
+earlier control and AR(1) results.
+
+{\small\setupnote\par}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & Mean estimate & MAE & SD & Successful \\
+\midrule
+Independent control & 0.5140 & 0.0281 & 0.0328 & 20/20 \\
+AR(1) trust noise & 0.5126 & 0.0629 & 0.0820 & 20/20 \\
+Markov attack labels & 0.5198 & 0.0457 & 0.0525 & 20/20 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Final estimated SuMPE results, adding the Markov-label case.}
+\end{center}
+
+Markov labels increase error and variation relative to independence here,
+but less than AR(1) noise. This ordering differs across $H/G$ pairs. Both
+models have underlying lag-one correlation 0.8; their observed trust
+correlations need not match.
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/dependence.png}
+\captionof{figure}{Mean sample autocorrelation across the 20 current-gap
+histories. Dependence is in the noise for AR(1), and in the actions for Markov.}
+\end{center}
+
+No primary confidence set is claimed for dependent labels. The old
+i.i.d.\ diagnostic covers 199/200 histories at each current-gap checkpoint,
+but only 145/200 (72.5\%) at $n=100$ with $H/G$ means 0.80/0.30. Good
+coverage in one setting does not give a general 95\% guarantee.
+
+The extension retains all 6,000 estimates, including 49 failures. Final
+SuMPE success is 20/20 in every distribution pair. Twenty histories give an
+initial comparison, not a strong claim about rare errors. Changing rates
+with dependence, justified confidence sets for dependent data, and
+allocation remain open steps.
+
+\end{document}

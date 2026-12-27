@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "pages": 4,
+  "embedded_font_count": 16,
+  "all_pdf_text_fonts_embedded": true,
+  "fonts": {
+    "/IHAIZV+LMRoman12-Bold": true,
+    "/BZIVMZ+LMRoman10-Regular": true,
+    "/IXFAWU+LMMathSymbols10-Regular": true,
+    "/TQTHRL+LMMathItalic10-Regular": true,
+    "/YEUUOC+LMMathItalic8-Regular": true,
+    "/AKHCZK+LMRoman10-Regular": true,
+    "/VDVGTR+LMRoman10-Regular": true,
+    "/CAFSZL+LMRoman10-Bold": true,
+    "/DDIEWW+LMRoman8-Regular": true,
+    "/FKPJSN+LMMathSymbols8-Regular": true,
+    "/PVTTLK+LMRoman8-Regular": true,
+    "/JAGKKY+LMRoman6-Regular": true,
+    "/NOMARO+LMRoman9-Regular": true,
+    "/KPXLOM+LMRoman9-Italic": true,
+    "/UTACNV+LMMathExtension10-Regular": true,
+    "/FZDNHS+LMMathItalic7-Regular": true
+  },
+  "method_setup_label_on_pages": [
+    3,
+    4
+  ],
+  "checked_csv_cells": [
+    "fixed_ar1",
+    "fixed_iid",
+    "varying_independent",
+    "fixed_markov_labels"
+  ],
+  "whole_word_extraction": {
+    "Week": 3,
+    "SuMPE": 8
+  },
+  "visual_review": "All four pages inspected; no clipping or irregular letter spacing seen.",
+  "source_sha256": "b1d6a894e64a50f01c4c6958a76cf9ba818cd0bc1c42752e5fe950c822da2556",
+  "pdf_sha256": "adbb3c462bdad78adbeedac8fba043741f04031ead5ec0f2c3560cba682300f2",
+  "experiments_rerun": false
+}

@@ -1,0 +1,86 @@
+{
+  "experiment_sources_sha256": {
+    "trust_mpe.py": "11bae26e32c5a32f73bf86cfab44a8974e9cbb1e712907435323426e4bef4fd3",
+    "trust_calibration.py": "bc1103bac5260b38daf5817dbfff38f557c042f507462f51612c0508189dec4c",
+    "rate_estimation_experiment.py": "02d311de3eb2484007ed2dc8d87a54538c23408ad189c780160a4c68bbd56e2d",
+    "rate_estimation.py": "1ba3320152a449312dfc87188ccde02cf728a9d6f6e4d06b30b931b021070b2a",
+    "tests/test_rate_estimation.py": "1b38eb1d4c67b7e737f5855c11968af232c1ad3ff173169e77e49bdb71c9e58e",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/sumpe/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/sumpe/DEDPUL-MIT.txt": "0a9d9b8facd38207e5a2e3c7542f8195cfad52a3117daf866e7c54c7548d1dbc",
+    "vendor/sumpe/sumpe.py": "94dff3aa838f2ec1a4d2dc601f115e12104003077cb0aff0b2aba8edf32980d1",
+    "vendor/sumpe/TIcE.py": "b6e1e38f8fc0a2b057700b7ef56d729bf9a16c30865589f59ddbfbc15714c94d"
+  },
+  "report_generator_sha256": "9e003a647b692ff3bd50b0fa34d1f96945800f400bc4ba34de55cb30b690dad5",
+  "input_sha256": {
+    "rate_estimates.csv": "7108259144a0f79740872e5f82addd7a8fc22bc2faf31830feb37df8e1f2428f",
+    "report_data.json": "427b8099b7c223f8e2af5e6f17c7f6073108a6481fd8269267bed1bca9a943cc"
+  },
+  "figures": [
+    {
+      "name": "01_distributions",
+      "caption": "Top: model densities on (0,1). Clipping also creates atoms at 0 and 1, listed in Table 1; these are not continuous-density peaks. Bottom: independent calibration and evaluation histograms for the fixed illustrative history 0 at p=0.75. Mixtures are not forced to have two modes."
+    },
+    {
+      "name": "02_true_vs_estimated",
+      "caption": "Final calibration curves at n=2,000. Points are means over successful histories only (up to 20 attempted), conditional on estimator success; error bars are \u00b11 sample SD, NOT confidence intervals for one agent. At p=1, SuMPE success is 6/20, 0/20, 0/20 in panel order; the current-gap endpoint averages only six successes, not all 20 histories. Oracle results are excluded from this main comparison."
+    },
+    {
+      "name": "03_single_history_trajectories",
+      "caption": "One preselected history (history 0), not the best-performing trial. The true p is constant. Each point reuses the earlier observations and adds new ones. Shading is the external pointwise 95% CDF-DKW confidence set for p, not a SuMPE-specific interval and not an anytime-valid confidence sequence. Missing estimates are not filled or carried forward."
+    },
+    {
+      "name": "04_error_vs_observations",
+      "caption": "MAE at each observation count, calculated across the 20 independent histories at that count. Prefixes at different n are dependent and are not pooled to inflate the trial count. Curves need not improve monotonically, and calibration size remains fixed."
+    },
+    {
+      "name": "05_rate_interval_width",
+      "caption": "Width of the external pointwise 95% confidence set for one history, averaged across fresh independent histories. Smaller widths indicate greater precision. The interval includes uncertainty from finite labeled H/G calibration. Calibration size remains fixed at 4,000 per component, so increasing evaluation n alone does not remove all uncertainty."
+    },
+    {
+      "name": "06_interval_coverage",
+      "caption": "Independent coverage validation at n=2,000, using 500 new histories per scenario/rate cell. The nominal target is at least 95%, not exactly 95%. High coverage can reflect conservatism; it must be read together with interval width. The adjacent table also gives exact binomial Monte Carlo intervals for the measured coverage."
+    },
+    {
+      "name": "07_oracle_diagnostic",
+      "caption": "Oracle acceptance is constructed using true p and the simulator laws. It is an upper-information diagnostic, not evidence that an estimator inferred an unknown rate. At p=1 its acceptance is identically zero, leaving no F samples; these failures remain missing and are not replaced with the known answer."
+    }
+  ],
+  "tables": [
+    {
+      "name": "01_distribution_parameters",
+      "rows": 6,
+      "caption": "Distribution parameters and actual moments after clipping"
+    },
+    {
+      "name": "02_final_rate_estimates",
+      "rows": 84,
+      "caption": "True rate to estimated rate at n=2,000; means across 20 histories"
+    },
+    {
+      "name": "03_single_history_rates",
+      "rows": 96,
+      "caption": "Individual-history estimates and pointwise intervals at selected observation counts"
+    },
+    {
+      "name": "04_interval_coverage_validation",
+      "rows": 63,
+      "caption": "Held-out interval coverage and exact binomial uncertainty"
+    },
+    {
+      "name": "05_failure_reasons",
+      "rows": 35,
+      "caption": "All failure categories; counts are checkpoint estimates, not independent histories"
+    },
+    {
+      "name": "06_oracle_diagnostics",
+      "rows": 21,
+      "caption": "Oracle-only final results, excluded from the main comparison"
+    },
+    {
+      "name": "07_all_checkpoint_summaries",
+      "rows": 4137,
+      "caption": "All scenario/rate/checkpoint/method summaries"
+    }
+  ]
+}

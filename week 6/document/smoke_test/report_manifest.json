@@ -1,0 +1,17 @@
+{
+  "run_type": "smoke_test",
+  "figures": [
+    "01_target_and_estimate_paths",
+    "02_error_over_observations",
+    "03_final_estimates",
+    "04_dependence_check",
+    "05_uncertainty_coverage"
+  ],
+  "generator_sha256": "d4ae17d962ea39c9f7f31c61d5b6b488aad5c511d0d3d524dd49468c767086f3",
+  "inputs_sha256": {
+    "metadata.json": "b8ce83d7d2ced61ecb3bf0cd672195f8e73961af538fc7eaa82cb5128c55c41a",
+    "rate_estimates.csv": "8e9f16ad43c2129bae45ab1ec220b8675e4301c7c80c86ff45d7d7383f6f2773",
+    "rate_summary.csv": "ffaff2e82200e000ca3e325870ae8a40a386bcef785be4d5ec86a16d0cde3de5",
+    "coverage_validation.csv": "807c2cb60d9fe2d4629e23e005d5ea5e24807b397c3ae9fe0c545a25759f140c"
+  }
+}

@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,tabularx,array}
+\usepackage{microtype,placeins,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{teal}{RGB}{17,116,106}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\phat}{\widehat p}
+\newcommand{\khat}{\widehat\kappa}
+\newcommand{\chat}{\widehat c}
+\newcommand{\reportfigure}[3]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=\linewidth]{images/#1}
+  \caption{#2}\label{#3}
+  \end{figure}}
+\title{Week 5: Attack-Rate Estimation\\[3pt]
+\large Estimation accuracy, uncertainty, and observation growth}
+\author{Trust-Aware Online Nash Social Welfare Project}
+\date{October 17, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This report evaluates whether trust observations can recover an agent's
+generating attack probability before any estimate is used in allocation.
+The model is $F=(1-p)H+pG$, where $H$ describes no-attack observations and
+$G$ describes attack observations. Seven true rates, three distributional
+separation settings, and twenty independent histories per cell give 420 main
+histories, each with up to 2,000 evaluation observations. Under the current
+mean parameters $(0.63,0.52)$ and true $p=0.75$, estimated SuMPE produces a
+mean estimate of $0.7477$, mean absolute error $0.0278$, and between-history
+standard deviation $0.0362$. A separately constructed single-history
+confidence set is substantially wider than uncertainty about the mean output.
+The report distinguishes these quantities, documents all estimation failures,
+and checks interval coverage using additional independent histories. No
+detection threshold, fallback decision, or allocation experiment is used.
+\end{abstract}
+
+\section{Research question and main answer}
+The question is: if the true attack probability is $p=0.50$ or $0.75$, does
+the estimator return a nearby value, with what bias and uncertainty, and how
+does its estimate change as observations accumulate?
+
+Table~\ref{tab:focus} answers the first part for estimated SuMPE at the final
+observation count. Each entry summarizes independent histories, not repeated
+checkpoints of one history. The current-gap result at $p=0.75$ is close to
+truth on average, but this does not imply an equally precise estimate for
+every individual history. At $p=0.50$, the same method has a positive average
+error. Greater distributional separation generally reduces the observed
+dispersion, without eliminating all finite-sample bias.
+\input{tables/focus.tex}
+
+\textbf{Interpretation of intervals.}
+The mean-output intervals in Table~\ref{tab:focus} target the expected output
+of an estimator under repeated experiments. They are not confidence intervals
+for a particular agent's true $p$. The separate single-history intervals are
+defined and evaluated in Section~\ref{sec:uncertainty}.
+
+\subsection*{A concrete example: two different interval targets}
+For the current-gap case, true $p=0.75$ and $n=2{,}000$, the saved results give:
+\begin{itemize}
+\item SuMPE mean across 20 independent histories: \textbf{0.7477}.
+The approximate 95\% interval for this mean output is
+\textbf{[0.7307, 0.7646]}.
+\item SuMPE estimate for history 0 alone: \textbf{0.7385}.
+The external pointwise 95\% CDF-DKW confidence set for this history's true
+$p$ is \textbf{[0.5574, 0.9196]}.
+\end{itemize}
+\textbf{The average estimate is close to the true rate, but uncertainty for
+one history remains substantially wider.} The second set is an added,
+external construction, not a confidence interval returned by SuMPE. The first
+interval concerns mean estimator output, not one history's generating rate.
+
+The calibrated histogram MLE estimates the same mixture weight as the
+previous EM-only method; this implementation finds the likelihood optimum
+directly. The calibrated CDF point estimator and the external CDF confidence
+set have separate roles: point estimation and uncertainty quantification.
+
+\section{Experimental model and setup}
+\subsection{Observations and true rates}
+For one history, the generating probability $p$ is held constant. For
+$t=1,\ldots,n$, generate
+\begin{align}
+ A_t &\overset{\mathrm{i.i.d.}}{\sim} \operatorname{Bernoulli}(p),\\
+ X_t\mid A_t=0 &\sim H, \qquad X_t\mid A_t=1\sim G.
+\end{align}
+Attack indicators and conditional observation streams are independent across
+rounds. Consequently, the observed sequence is i.i.d. from
+\begin{equation}\label{eq:mixture}
+ F=(1-p)H+pG,\qquad
+ p\in\{0,0.2,0.4,0.5,0.6,0.75,1\}.
+\end{equation}
+The number of attacks is random; it is not forced to equal $np$. The realized
+attack fraction is logged only as an evaluation diagnostic. Errors are
+calculated against generating $p$, not against that realized fraction.
+
+Both conditional laws use Gaussian draws clipped to $[0,1]$:
+\begin{equation}
+ X=\min\{1,\max\{0,Z\}\},\qquad
+ Z\sim\mathcal N(\mu,\sigma^2),\quad \sigma=0.14.
+\end{equation}
+The mean parameters are listed in Table~\ref{tab:setup}. These numbers are
+trust-observation means before clipping, not attack probabilities. Clipping
+changes the actual moments and creates probability atoms at 0 and 1.
+\input{tables/setup.tex}
+
+\subsection{One independent history}
+Each scenario/rate cell has 20 independent histories. A history is generated
+as follows.
+\begin{enumerate}
+\item Draw 4,000 reference observations from $H$.
+\item Independently draw labeled calibration samples from $H$ and $G$, with
+4,000 observations in each sample.
+\item Generate 2,000 evaluation observations using
+Equation~\eqref{eq:mixture}, with fresh attack indicators and conditional draws.
+\item Evaluate all applicable methods on the same observed prefixes. The
+fast calibrated estimators use every 25 observations from 50 to 2,000.
+TIcE/SuMPE use checkpoints
+\[50,75,100,150,200,300,400,500,600,800,1000,1500,2000.\]
+\item Save the point estimate, error, retention statistics, runtime,
+confidence-set endpoints, and any explicit failure status.
+\end{enumerate}
+Reference, calibration, evaluation, and inference use separate random-stream
+roles. Calibration is regenerated for every independent history, so
+between-history variation includes calibration variability. Prefixes within
+a history overlap and are \emph{not} independent replications.
+
+\subsection{Methods and permitted information}
+The notation in the SuMPE paper assigns weight $\kappa$ to reference component
+$H$~\cite{zhu2023}. Here $H$ means no attack, hence
+\begin{equation}\label{eq:complement}
+ \kappa_H=1-p,\qquad
+ \phat=1-\khat_H.
+\end{equation}
+Five outputs are evaluated, with the oracle kept separate from the main
+comparison.
+\begin{description}
+\item[Original TIcE-MPE.] Uses evaluation $F$ and reference $H$ only. It
+estimates the maximal reference-component proportion and then complements it.
+\item[Estimated SuMPE-TIcE.] Uses the same $F$ and reference $H$, plus
+independently labeled $H/G$ calibration. A 32-bin histogram model includes
+dedicated endpoint-atom bins and smoothing 0.5. Its target prior maximizes
+the concave histogram likelihood. Direct score-root solving finds the same
+optimum as the preceding EM implementation. The resulting estimated
+no-attack posterior supplies the acceptance probabilities.
+\item[Calibrated histogram MLE.] Reports that histogram likelihood estimate
+directly. It is a separate comparator, never a fallback for failed SuMPE.
+\item[Calibrated CDF.] Fits $p$ by least squares to
+$\widehat F\approx\widehat H+p(\widehat G-\widehat H)$ on 65 fixed thresholds,
+subject to a supported-separation check. It also supplies the external
+confidence-set inputs described below. Least-squares point estimation and
+the CDF-DKW uncertainty construction are distinct procedures.
+\item[Oracle SuMPE.] Constructs acceptance using true $p$ and the simulator
+laws. It is a diagnostic, not evidence of learning an unknown rate.
+\end{description}
+Only the oracle is given true $p$ or simulator means. Non-oracle estimators
+receive observations and their stated reference/calibration data, not
+evaluation attack labels or agent identities. Labeled calibration methods
+therefore have more information than Original MPE. Their comparison is not a
+claim of improvement with identical inputs.
+
+For SuMPE, retain $X_t$ when an independent uniform draw satisfies
+$U_t\leq\widehat\alpha(X_t)$. Preserve reference $H$ unchanged and compute
+\begin{equation}\label{eq:sumpe}
+ \chat=\frac{n_{\mathrm{retained}}}{n},\qquad
+ \phat_{\mathrm{SuMPE}}
+ =1-\chat\,\khat(\widetilde F\mid H).
+\end{equation}
+The correction must be applied \emph{before} complementation. TIcE settings
+remain $k=10$, 10 folds, internal $\delta=0.2$, at most 500 splits, and
+\texttt{n\_splits}=40. Its internal delta is not a reported 95\% attack-rate
+confidence interval. Fewer than 30 retained mixture observations is an
+explicit failure, not a returned rate.
+
+\section{Observation distributions}
+Figure~\ref{fig:distributions} displays the conditional laws and mixture at
+$p=0.75$, followed by actual calibration/evaluation histograms from the
+preselected history 0. The upper panels show interior densities only;
+clipping atoms are not represented as continuous-density peaks. The lower
+panels include endpoint observations in their histograms.
+
+The current means produce strongly overlapping observations. The separated
+cases provide more information about mixture weight. A visible two-peak
+mixture is not required for rate estimation, and no bimodality constraint is
+imposed.
+\reportfigure{01_distributions.png}{Conditional observation laws and mixture
+at $p=0.75$. Top: interior model densities. Bottom: independent labeled
+calibration and the recorded evaluation history 0. All Gaussian generation
+SDs are 0.14; observations are clipped to $[0,1]$.}{fig:distributions}
+\FloatBarrier
+
+\section{True versus estimated rates}
+Figure~\ref{fig:calibration} compares all non-oracle methods at $n=2{,}000$.
+For successful estimates $\phat_r$ from $R$ independent histories, use
+\begin{align}
+ \overline p&=\frac1R\sum_{r=1}^R\phat_r,&
+ \operatorname{bias}&=\frac1R\sum_{r=1}^R(\phat_r-p),\\
+ \operatorname{MAE}&=\frac1R\sum_{r=1}^R|\phat_r-p|,&
+ \operatorname{RMSE}&=\sqrt{\frac1R\sum_{r=1}^R(\phat_r-p)^2}.
+\end{align}
+The SD is the sample standard deviation across histories. Error summaries
+are conditional on success; attempted and failed counts remain explicit.
+Complete final tables for all seven true rates appear in the appendix.
+
+At current-gap $p=0.75$, Original MPE has mean estimate approximately
+$0.4708$, whereas estimated SuMPE has mean $0.7477$. Calibrated histogram
+MLE and CDF means are approximately $0.7411$ and $0.7507$. These values show
+the importance of the estimator and its information regime, not just the
+number of observations. The separated cases reduce the observed error of
+Original MPE as well, but it remains distinguishable from the calibrated
+methods.
+\reportfigure{02_true_vs_estimated.png}{Final estimated-rate curves at
+$n=2{,}000$. Points are means over up to 20 independent successful histories.
+Error bars are $\pm1$ between-history SD, not confidence intervals for one
+agent. The dashed line is the true rate. At $p=1$, SuMPE success counts are
+6/20, 0/20, and 0/20 in panel order; the current-gap endpoint averages only
+the six successes. No mean exists for the other two endpoints.}{fig:calibration}
+\textbf{Boundary warning beside Figure~\ref{fig:calibration}.}
+At $p=1$, the point near 0.96 in the current-gap panel represents
+\textbf{6 successful histories out of 20 attempted}, not all 20 histories.
+Each separated case has \textbf{0/20 successes}. Conditional means cannot
+substitute for the failure rate, and a missing endpoint is not evidence of
+correct estimation. With only 20 histories per cell, and sometimes very few
+successes, these results do not support strong claims about tails or the
+coverage of an approximate mean-output interval.
+
+\textbf{What changing the means achieves.}
+At $p=0.75$, the mean external single-history interval width falls from
+\textbf{0.3345 to 0.1299 to 0.1154} across the current, separated-0.70,
+and separated-0.80 cases. At $p=0.50$, SuMPE means are
+\textbf{0.5263, 0.5185, and 0.5198}, respectively: all remain above 0.50.
+Greater separation improves observed precision in these runs, but does not
+remove all bias from the pipeline.
+\FloatBarrier
+
+\section{How estimates evolve with observations}
+Figure~\ref{fig:trajectories} uses history 0 in each case, chosen without
+selecting the best-looking trial. The true probability stays fixed. Each
+checkpoint adds observations to the same history, so its estimate need not
+move monotonically toward truth. No estimate is inserted at $n=0$.
+\reportfigure{03_single_history_trajectories.png}{Estimated rates along a
+single history at true $p=0.50$ and $0.75$. Shading is the external
+pointwise 95\% CDF-DKW confidence set for $p$, not a method-specific SuMPE
+interval or an anytime-valid band. Missing estimates are not filled or
+carried forward.}{fig:trajectories}
+
+The across-history MAE curves in Figure~\ref{fig:learning} complement those
+individual examples. At a fixed $n$, histories are independent; different
+$n$ values are not pooled as additional trials. More evaluation observations
+can reduce sampling noise, but do not alone fix calibration error,
+finite-sample TIcE bias, or an invalid posterior upper bound. Calibration
+size remains fixed in this experiment.
+\reportfigure{04_error_vs_observations.png}{MAE versus evaluation sample
+size, calculated separately at each checkpoint over successful independent
+histories. Correlated prefixes are not counted as independent trials.}{fig:learning}
+\FloatBarrier
+
+\section{Uncertainty and confidence intervals}\label{sec:uncertainty}
+\subsection{Three distinct uncertainty quantities}
+\begin{enumerate}
+\item \textbf{Between-history SD} describes variability of point estimates
+over repeated histories, including fresh calibration. It is not an interval.
+\item \textbf{A mean-output interval} is approximated by
+\begin{equation}\label{eq:meanci}
+ \overline p\ \pm\ t_{0.975,R-1}\frac{s_{\phat}}{\sqrt R}.
+\end{equation}
+It targets the expected estimator output, not one agent's true $p$, and does
+not remove bias. Skewness, boundaries, few successes, or zero observed SD can
+make a simplistic interpretation misleading.
+\item \textbf{A single-history confidence set} targets the generating $p$
+of one history. The construction below includes finite calibration
+uncertainty. It is separate from SuMPE and need not be centered on its point
+estimate.
+\end{enumerate}
+Table~\ref{tab:individual} illustrates the third quantity using one
+prespecified history, rather than a mean across histories.
+\input{tables/individual.tex}
+
+\subsection{What the SuMPE paper provides}
+Theorem 4.1 of Zhu et al.~\cite{zhu2023} gives a conditional,
+high-probability asymptotic rate of order
+\begin{equation}
+ O\!\left(\sqrt{\frac{\log m}{m}}+
+          \sqrt{\frac{\log n}{n}}\right),
+\end{equation}
+with an unspecified constant and additional minimum-attainment assumptions.
+It is not an immediately computable finite-sample 95\% interval for this
+TIcE adapter. A concentration bound for the retention fraction $c$ alone is
+not an interval for $p$.
+
+\subsection{Added pointwise CDF-DKW confidence set}
+Here $F(x)$, $H(x)$, and $G(x)$ denote cumulative distribution functions.
+Let their empirical versions be based on evaluation $F$ and independently
+labeled calibration $H/G$ of sizes $n,m_H,m_G$. For fixed $n$ and
+$\delta=0.05$, allocate $\delta/3$ to each sample and set
+\begin{equation}
+ \epsilon_S=\sqrt{\frac{\log(6/\delta)}{2n_S}},\qquad
+ S\in\{F,H,G\}.
+\end{equation}
+The DKW inequality with Massart's constant~\cite{massart1990} and a union
+bound imply that all three empirical CDF errors are bounded by their
+respective $\epsilon_S$ with probability at least $1-\delta$. On that event,
+the true mixture identity and triangle inequality give, for every $x$,
+\begin{equation}\label{eq:cdfbound}
+ \left|\widehat F(x)-\widehat H(x)
+      -p[\widehat G(x)-\widehat H(x)]\right|
+ \leq \epsilon_F+(1-p)\epsilon_H+p\epsilon_G.
+\end{equation}
+Define the confidence set by substituting candidate $q$ for $p$:
+\begin{equation}\label{eq:confset}
+ \begin{split}
+ C_n=\bigl\{q\in[0,1]:\ &
+ |\widehat F(x)-\widehat H(x)-q[\widehat G(x)-\widehat H(x)]|\\
+ &\leq\epsilon_F+(1-q)\epsilon_H+q\epsilon_G
+ \quad\text{for all }x\in\mathcal X_{65}\bigr\}.
+ \end{split}
+\end{equation}
+Each two-sided constraint is linear in $q$ after separating its signs.
+Their intersection is an interval, possibly empty. Restricting constraints
+to 65 fixed thresholds cannot reduce coverage; it can make the set wider.
+DKW also permits discrete distributions, so clipping atoms do not invalidate
+this argument. Under the stated sampling and calibration assumptions,
+\begin{equation}
+ \Pr\{p\in C_n\}\geq0.95
+ \qquad\text{at each fixed checkpoint }n.
+\end{equation}
+This construction is an added analysis, not an interval supplied by the
+SuMPE paper. It is unconditional over fresh calibration. It is not a
+simultaneous guarantee across repeatedly inspected checkpoints or an
+anytime-valid confidence sequence. Empty sets are reported explicitly.
+
+Figure~\ref{fig:width} shows how precision changes with sample size and
+separation. For current-gap $p=0.75$, mean interval width at $n=2{,}000$ is
+about $0.3345$, compared with $0.1299$ and $0.1154$ in the two separated
+main experiments. These intervals remain wider than uncertainty about mean
+estimator output. Fixed calibration creates uncertainty that growing
+evaluation $n$ alone does not remove.
+\reportfigure{05_rate_interval_width.png}{Mean width of the external
+single-history, pointwise 95\% CDF-DKW confidence set. The average is over
+independent histories; it is not a confidence interval for their mean.}{fig:width}
+
+\subsection{Independent coverage validation}
+A separate seed namespace generates 500 new histories per scenario/rate
+cell, for 10,500 additional histories. Coverage is checked separately at
+$n=100,500,2{,}000$. Reusing a validation history's prefixes does not create
+new independent trials. Across these 63 cells, empirical coverage ranges
+from 99.4\% to 100\%, consistent with a conservative construction.
+Figure~\ref{fig:coverage} shows the final-checkpoint results; selected
+coverage statistics appear in Table~\ref{tab:coverage}. The binomial
+intervals quantify Monte Carlo uncertainty about \emph{coverage}, not about
+an individual agent's $p$. The inequality supplies the coverage argument;
+simulation checks the implementation rather than proving universal validity.
+\input{tables/coverage.tex}
+\reportfigure{06_interval_coverage.png}{Independent coverage validation at
+$n=2{,}000$ with 500 histories per scenario/rate cell. Coverage should be
+read together with interval width: high coverage can reflect conservatism.}{fig:coverage}
+\FloatBarrier
+
+\section{Independence and the scope of the paper's guarantee}
+Algorithm 1 and Appendix A.5 of Zhu et al.~\cite{zhu2023} specify i.i.d.
+samples, not merely independent observations with changing marginal laws.
+Week 5 satisfies the stationary-mixture setup by fixing $p$, using
+independent Bernoulli attack indicators, and keeping the conditional laws
+unchanged. Reference/calibration streams are independent of evaluation.
+
+This does not automatically describe the older game. Burst probabilities
+vary by round, while mimicry and poisoning depend on accumulated state.
+Independent Gaussian noise conditional on an attack does not make those
+adaptive sequences i.i.d. from a fixed $F$. They are deliberately excluded
+from the present benchmark.
+
+There are two further distinctions.
+\begin{itemize}
+\item Theorem 3.2 requires a valid, sufficiently tight posterior upper
+bound; Corollary 3.3 still requires a valid upper bound. Restricting an
+estimated acceptance to $[0,1]$ does not establish either condition.
+The learned acceptance here is not certified as such a bound.
+\item Estimated SuMPE fits its target prior on the same evaluation prefix
+used for subsampling. Conditioning on that data-adaptive acceptance does
+not automatically give the paper's fixed-acceptance i.i.d. argument.
+The observed results are empirical, not an automatic invocation of the
+theorem. The external CDF set does not use retained SuMPE data and avoids
+this particular issue.
+\end{itemize}
+The calibrated comparators additionally assume labeled $H/G$ calibration
+transfers to evaluation: the conditional distributions stay the same while
+mixture weight may differ. Without additional information, $F$ and $H$
+alone need not identify $p$. With clipping, the Gaussian conditional laws
+have positive density or mass throughout their common bounded support, so
+strict irreducibility is not automatically available. Original MPE can then
+underestimate $p$ by estimating $1-\kappa(F\mid H)$.
+
+\section{Failures, boundaries, and conclusion}
+The saved run contains 82,740 attempted checkpoint estimates and 2,228
+explicit failures. These are workload counts, not independent trial counts.
+Most failures occur at small $n$ or $p=1$, when rejection sampling leaves
+zero or fewer than 30 mixture observations. At $n=2{,}000$, estimated SuMPE
+fails for 54 of the 60 $p=1$ histories across the three cases; oracle SuMPE
+fails for all 60. A conditional mean from the few remaining successes must
+not be interpreted as reliable all-history performance. At $p=0.75$ and
+$n=2{,}000$, estimated SuMPE succeeds in all 20 histories in every case.
+\input{tables/failures.tex}
+
+\textbf{Conclusion.}
+The current-gap setup can produce near-correct average estimates for
+$p=0.75$, while uncertainty for an individual history remains appreciable.
+Increasing observation count generally improves empirical precision, and
+greater separation reduces observed dispersion. These findings are
+conditional on the stated observation and calibration model. They do not
+establish perfect recovery in every history, certify learned posterior
+bounds, or identify individual malicious actions. Estimation behavior is
+evaluated before making any allocation or detection decision.
+
+\section{Reproducibility and available outputs}
+The main experiment uses seed 20261017, two workers, and the frozen results
+already present in the Week 5 folder. Its recorded runtime is approximately
+283 seconds. This LaTeX report reuses saved results and existing PNG figures;
+it does not rerun simulation, inference, or allocation.
+
+Within \path{week 5/visualization/rate_estimation/}, the key records are
+\path{rate_estimates.csv}, \path{rate_summary.csv},
+\path{estimation_failures.csv}, \path{interval_coverage_validation.csv},
+\path{history_provenance.json}, and \path{metadata.json}. The full HTML
+report and uncertainty notes remain in \path{week 5/document/}.
+The standalone LaTeX project includes copies of the seven existing figures
+and generated table fragments. It can be compiled independently of the
+experiment code.
+
+\subsection*{Standalone validation and historical provenance}
+The revised Week 5 ZIP includes package-local executed-source snapshots,
+the previous report manifest, and a current file-integrity manifest. It does
+not depend on the repository-root migration file. Historical execution
+hashes in \path{metadata.json} are preserved, not rewritten to match newer
+files. The current runner hash differs because its directory root and
+output/report defaults changed. Validation checks that its calculation AST
+matches the archived executed runner after ignoring only those path settings;
+all other recorded execution sources must match exactly. The revised report
+generator is checked against the active report manifest, with the earlier
+generator and manifest retained separately. Therefore, a passing audit does
+\emph{not} mean that every current source hash equals its execution-time hash.
+
+To allow cross-version Student-$t$ quantile roundoff, only the two mean-output
+CI endpoints use absolute tolerance $10^{-10}$. Other floating-point summary
+statistics retain $10^{-12}$; counts and hashes are checked exactly.
+Run \path{python3 validate_outputs.py} from the extracted package's
+\path{code/} directory; no sibling project folders are required.
+The file checksums detect changes, but are not a signature or external
+authentication of the experiment.
+
+\clearpage
+\appendix
+\section{Complete final non-oracle estimates}
+Tables~\ref{tab:all-current}--\ref{tab:all-080} list all seven rates at
+$n=2{,}000$. Means, SD, bias, and MAE use successful histories only. The
+failure column retains the full denominator of 20 attempted histories.
+Method abbreviations are: Original (TIcE-MPE), SuMPE (estimated SuMPE-TIcE),
+MLE (calibrated histogram likelihood), and CDF (calibrated CDF). Mean-output
+intervals must not be read as individual-rate intervals.
+\input{tables/all_final.tex}
+
+\section{Oracle diagnostic only}
+The oracle acceptance is built from the true rate and conditional laws,
+so its accuracy is not evidence that an unknown rate was inferred. At
+$p=1$, acceptance is identically zero and no mixture observations remain;
+the pipeline therefore fails rather than substituting the known answer.
+\reportfigure{07_oracle_diagnostic.png}{Oracle acceptance diagnostic,
+separate from the main comparison. Means are conditional on success.
+Missing endpoint results are failures, not imputed estimates.}{fig:oracle}
+\FloatBarrier
+
+\begin{thebibliography}{9}
+\bibitem{zhu2023}
+Y. Zhu, A. Fjeldsted, D. Holland, G. Landon, A. Lintereur, and C. Scott.
+\newblock Mixture Proportion Estimation Beyond Irreducibility.
+\newblock In \emph{Proceedings of the 40th International Conference on
+Machine Learning}, PMLR 202, pp. 42962--42982, 2023.
+\newblock \url{https://proceedings.mlr.press/v202/zhu23c.html}.
+
+\bibitem{massart1990}
+P. Massart.
+\newblock The Tight Constant in the Dvoretzky--Kiefer--Wolfowitz Inequality.
+\newblock \emph{The Annals of Probability}, 18(3):1269--1283, 1990.
+\newblock \url{https://doi.org/10.1214/aop/1176990746}.
+\end{thebibliography}
+\end{document}

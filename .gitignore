@@ -18,14 +18,14 @@ env/
 *.swo
 
 # Generated document render scratch folders
-.report_build/
-docs/rendered_*/
-docs/archive/rendered_report_drafts/
-docs/**/quicklook_pages/
-docs/**/quicklook_selected/
-docs/**/selected_pages/
-docs/**/ql_test/
-docs/**/sips_test/
+old week/code/report_build/
+*/document/rendered_*/
+*/document/archive/rendered_report_drafts/
+*/document/**/quicklook_pages/
+*/document/**/quicklook_selected/
+*/document/**/selected_pages/
+*/document/**/ql_test/
+*/document/**/sips_test/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -35,3 +35,7 @@ build/
 dist/
 *.egg-info/
 *.egg
+
+# Generated Week 4 / Week 4.5 runs (sources live under each week/code/)
+/week 4/visualization/outputs_*/
+/week 4.5/visualization/outputs_*/

@@ -1,0 +1,12 @@
+Week 4.5 Part 2: 500 rounds, 3 trial(s), 1 attack(s), 5 control mode(s)
+Frozen calibration thresholds: {'original_mpe': 0.09, 'sumpe_estimated': 0.13, 'sumpe_oracle': 0.14999999999999997}
+Rate benchmark original_mpe: MAE=0.2446, coverage=100.00%, DR=53.33%, FPR(no attack)=20.00%
+Rate benchmark sumpe_estimated: MAE=0.0575, coverage=100.00%, DR=93.33%, FPR(no attack)=0.00%
+Rate benchmark sumpe_oracle: MAE=0.0224, coverage=100.00%, DR=100.00%, FPR(no attack)=0.00%
+Rate benchmark completed before NSW allocation comparison
+byzantine          none     NSW=6.8902
+byzantine          detector NSW=9.0044
+byzantine          original_mpe NSW=7.3229
+byzantine          sumpe_estimated NSW=7.7540
+byzantine          oracle   NSW=9.1706
+Results and figures: /Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4.5/outputs_week45

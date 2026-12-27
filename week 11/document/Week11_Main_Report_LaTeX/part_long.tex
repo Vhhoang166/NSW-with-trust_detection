@@ -1,0 +1,46 @@
+\section*{1. Do the curves settle?}
+The networks (Figure~1), attack rates, lies and rules are those of Week 10 \cite{week10}, with \TrialCount{} trials.
+Agents choose whom to listen to in two ways:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Detect:} drop a neighbor if its estimated attack rate is above 5\%.
+\item \textbf{Detect + check:} also drop a neighbor if its reports differ from the agent's own estimates by more than
+20 percentage points (pp) on average.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=.93\linewidth]{images/networks.png}
+\end{center}
+{\small\textbf{Figure 1.} The three networks. Blue: legitimate agents; red: malicious agents
+with their attack rate.\par}
+
+\textbf{One hop and relay.} In network A, only T2 sees M1. T2 is linked to T1, and T1 to T3.
+With one hop, T2 tells T1 about M1 and it ends there, so T3 never hears about M1. With relay, T1 passes the value on to T3.
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/long_run.png}
+\end{center}
+{\small\textbf{Figure 2.} Correct decisions up to round 20,000. Closer: relay from closer neighbors (idea 1). Oracle: drop exactly the
+malicious neighbors. Having no estimate counts as wrong.\par}
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Correct decisions (\%) at round} & \\
+\cmidrule(lr){3-6}
+Net. & Sharing, trust & 2,000 & 5,000 & 10,000 & 20,000 & \shortstack[r]{Long-run\\estimate}\\
+\midrule
+\LongRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} $\pm$: 95\% interval. Long-run estimate: we set each agent's own estimates to their long-run values,
+continue from round 20,000 for 200 more rounds and average the last 20. This is not a proof of convergence.\par}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Relay with detect} changes by \LastQuarterA, \LastQuarterB{} and \LastQuarterC\pp{} from round 15,000 to 20,000
+(A, B, C). A and B look settled; C may still be rising.
+\item \textbf{It is slow because early estimates are noisy.} In C, \HonestDroppedDetectEarlyC\% of honest neighbors are dropped by
+mistake at round 2,000, and \HonestDroppedDetectLateC\% at round 20,000. The closer rule is faster.
+\item \textbf{One hop} is low because many agents have no estimate. When they have one, \HopAnsweredA, \HopAnsweredB{} and
+\HopAnsweredC\% of decisions are correct at round 20,000. The ceiling counts the pairs where the agent, or an honest neighbor, sees the target.
+\end{itemize}

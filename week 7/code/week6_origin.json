@@ -1,0 +1,15 @@
+{
+  "meaning": "Original Week 6 source hashes before Week 7 changes",
+  "sources_sha256": {
+    "rate_estimation_setup.py": "a38864ce244d8ae525d31008d7ac12dfa3e9256993a1271d3a990f28bb2b2bb8",
+    "rate_estimation_experiment.py": "d1c54058d089ca86a18cd46c14982878eb02babf6dbafa860a04974f7050553c",
+    "validate_outputs.py": "794cdbf6719b9b6947174161054a6c4c101a27c7b1247a9aa4dec3620991675e",
+    "week5_estimators.py": "1ba3320152a449312dfc87188ccde02cf728a9d6f6e4d06b30b931b021070b2a",
+    "trust_mpe.py": "11bae26e32c5a32f73bf86cfab44a8974e9cbb1e712907435323426e4bef4fd3",
+    "trust_calibration.py": "bc1103bac5260b38daf5817dbfff38f557c042f507462f51612c0508189dec4c",
+    "requirements.txt": "5127d4af5ced26111970a73c3297f31a81e886c0673e6c62ee9df9c092fe7267",
+    "baseline_provenance.json": "9a5e195d1acbe7fae7c5f6995370ece6673bb88c8fad8d41f3c8cd87de635838",
+    "tests/test_week6.py": "e9db1771c748030d687b4b6fe493e63ef3d6356def9223afd0ab0a03667b5f60",
+    "tests/test_validator_portability.py": "fd997674a31178d91f5879287e526d3e2d1f1af678cfdeb96b5f717369725022"
+  }
+}

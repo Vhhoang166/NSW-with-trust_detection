@@ -1,0 +1,48 @@
+{
+  "raw_csv_and_mean_hashes_unchanged": true,
+  "hashes": {
+    "observations.csv": "e7d79210263485878c0bc38e9b4f8e2f311e603992fadb995e6da8ac3f719597",
+    "ground_truth.csv": "e8577050dc8874868240b2c6f0710ebe0a6b34c00a42bdd74f8c99497e36245d",
+    "agent_trace.csv": "9705485588f1e739f16e6314525e180316a1e2275f6b3db1a6fb5d902773f56b",
+    "trial_summary.csv": "3d648adede699b05aab7e1cf38a15299eb4be79c573c328faf9958d21f0b581b",
+    "paired_comparison.csv": "960f3f2be986dfb547345b0e8520a62e79c2b991a6b5142d1bfb01d2d241495e",
+    "means_sha256": "0bf88c1727250a4981d47cb06c98a4070008384b9e44e4f4866ac150824225ab"
+  },
+  "final_statistics": {
+    "none": {
+      "trials": 3,
+      "mean_final_nsw_ratio": 0.5091754594987282,
+      "student_t_ci95_half_width": 0.006755423093872199,
+      "cumulative_false_exclusions_mean": 0.0,
+      "final_fpr_mean": 0.0
+    },
+    "detector": {
+      "trials": 3,
+      "mean_final_nsw_ratio": 0.6653894250851105,
+      "student_t_ci95_half_width": 0.016888335310468815,
+      "cumulative_false_exclusions_mean": 42.333333333333336,
+      "final_fpr_mean": 0.0
+    },
+    "original_mpe": {
+      "trials": 3,
+      "mean_final_nsw_ratio": 0.5412091065694009,
+      "student_t_ci95_half_width": 0.09589666376224662,
+      "cumulative_false_exclusions_mean": 334.6666666666667,
+      "final_fpr_mean": 0.13333333333333333
+    },
+    "sumpe_estimated": {
+      "trials": 3,
+      "mean_final_nsw_ratio": 0.5730921821726506,
+      "student_t_ci95_half_width": 0.03294012208074871,
+      "cumulative_false_exclusions_mean": 234.0,
+      "final_fpr_mean": 0.06666666666666667
+    },
+    "oracle": {
+      "trials": 3,
+      "mean_final_nsw_ratio": 0.6776778477470312,
+      "student_t_ci95_half_width": 0.00294242252565177,
+      "cumulative_false_exclusions_mean": 0.0,
+      "final_fpr_mean": 0.0
+    }
+  }
+}

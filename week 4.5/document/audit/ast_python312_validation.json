@@ -1,0 +1,16 @@
+{
+  "python": "3.12.11 (main, Jun  3 2025, 15:41:47) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "status": "passed",
+  "checks": {
+    "seeded_rng": true,
+    "generate_valuations": true,
+    "generate_predictions": true,
+    "MaliciousAgent": true,
+    "compute_nsw": true,
+    "frank_wolfe_offline_nsw": true,
+    "offline_optimal_nsw": true,
+    "compute_allocation_min_price_sec74": true,
+    "trusted_online_allocation": true
+  },
+  "scope": "stdlib AST regression only; scientific suite tested on Python 3.13"
+}

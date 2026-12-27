@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "week": 7,
+  "started_at": "2026-11-16T16:50:51.006689-05:00",
+  "configuration": {
+    "trials": 2,
+    "observations": 300,
+    "calibration_size": 4000,
+    "rho": 0.8,
+    "checkpoint_step": 100,
+    "coverage_trials": 10,
+    "workers": 2,
+    "seed": 20261102,
+    "smoke": true,
+    "output_dir": "/private/tmp/week7-build.DrKlko/week 7/visualization/smoke_test",
+    "report_dir": "/private/tmp/week7-build.DrKlko/week 7/document/smoke_test"
+  },
+  "scenarios": [
+    {
+      "name": "current_gap",
+      "mu_h": 0.63,
+      "mu_g": 0.52,
+      "sigma": 0.14
+    }
+  ],
+  "regimes": [
+    "fixed_iid",
+    "varying_independent",
+    "fixed_ar1",
+    "varying_ar1"
+  ],
+  "methods": [
+    "original_mpe",
+    "sumpe_estimated",
+    "histogram_mle",
+    "cdf_calibrated"
+  ],
+  "checkpoints": [
+    50,
+    100,
+    101,
+    200,
+    201,
+    300
+  ],
+  "phase_means": [
+    0.8,
+    0.2,
+    0.5
+  ],
+  "target": "pbar(n)=sum(p_t)/n; generating probability, not realized attack fraction",
+  "dependence": "stationary AR(1) Gaussian observation noise; attack labels stay independent",
+  "pairing": "reference, calibration, label uniforms, and noise innovations shared within each scenario/history block",
+  "independent_main_blocks": 2,
+  "case_histories": 8,
+  "run_type": "smoke_test",
+  "sources_sha256": {
+    "trust_mpe.py": "11bae26e32c5a32f73bf86cfab44a8974e9cbb1e712907435323426e4bef4fd3",
+    "rate_estimation_setup.py": "16876431318e7434fd48fbaa8057f3ced3d363349bbdf83342a984db7f95704f",
+    "requirements.txt": "5127d4af5ced26111970a73c3297f31a81e886c0673e6c62ee9df9c092fe7267",
+    "trust_calibration.py": "bc1103bac5260b38daf5817dbfff38f557c042f507462f51612c0508189dec4c",
+    "validate_outputs.py": "d0f46d6b450fcf2f21d584b6c6970ccf2da3b3dba623ca6c5a8b1bfe23ab0c37",
+    "week5_estimators.py": "1ba3320152a449312dfc87188ccde02cf728a9d6f6e4d06b30b931b021070b2a",
+    "rate_estimation_experiment.py": "1b205e0926870422c8cf36522446711f3a863587dc0f7333fe6dfd998463afcd",
+    "week6_origin.json": "d572e6a5ef0688fa4a8b4884032c64d697d206dcb8f023d3073d8c3f9c000387",
+    "baseline_provenance.json": "9a5e195d1acbe7fae7c5f6995370ece6673bb88c8fad8d41f3c8cd87de635838",
+    "tests/test_week6.py": "e9db1771c748030d687b4b6fe493e63ef3d6356def9223afd0ab0a03667b5f60",
+    "tests/test_week7.py": "545e473d2c35c6f0ef5c3f295a954b92c0343aa660c921f71fea25f5ec0f2201",
+    "tests/test_validator_portability.py": "fd997674a31178d91f5879287e526d3e2d1f1af678cfdeb96b5f717369725022",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/sumpe/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/sumpe/DEDPUL-MIT.txt": "0a9d9b8facd38207e5a2e3c7542f8195cfad52a3117daf866e7c54c7548d1dbc",
+    "vendor/sumpe/sumpe.py": "94dff3aa838f2ec1a4d2dc601f115e12104003077cb0aff0b2aba8edf32980d1",
+    "vendor/sumpe/TIcE.py": "b6e1e38f8fc0a2b057700b7ef56d729bf9a16c30865589f59ddbfbc15714c94d"
+  },
+  "python": "3.13.2 (v3.13.2:4f8bb3947cf, Feb  4 2025, 11:51:10) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "elapsed_seconds": 2.2510791670065373,
+  "estimate_rows": 192,
+  "failed_estimates": 13
+}

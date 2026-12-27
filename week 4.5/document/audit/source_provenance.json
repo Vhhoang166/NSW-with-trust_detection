@@ -1,0 +1,35 @@
+{
+  "modules": [
+    {
+      "source": "/Users/tam1611/Desktop/Sarper Aydin/Mixture Proportion/SuMPE/TIcE.py",
+      "vendored": "/Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4.5/vendor/sumpe/TIcE.py",
+      "sha256": "b6e1e38f8fc0a2b057700b7ef56d729bf9a16c30865589f59ddbfbc15714c94d"
+    },
+    {
+      "source": "/Users/tam1611/Desktop/Sarper Aydin/Mixture Proportion/SuMPE/sumpe.py",
+      "vendored": "/Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4.5/vendor/sumpe/sumpe.py",
+      "sha256": "94dff3aa838f2ec1a4d2dc601f115e12104003077cb0aff0b2aba8edf32980d1"
+    }
+  ],
+  "dedpul": {
+    "repository": "https://github.com/dimonenka/DEDPUL",
+    "commit": "04c028101a509b2efe3d55de457b5df92439bb59",
+    "files": {
+      "TIcE.py": "b41a54f208e5e51e07282de012a7055bc184a4e0d5d05cc30e19fa10a4e6cc07",
+      "KMPE.py": "8e1d4f39d148efdd8851eb5c074c71a9672a90563ffccd98c3cadaad6749c3ac",
+      "inductive.py": "565384ac1834570a80dfc910e4eb0502331560220cf31a60a76e749519d37f29"
+    }
+  },
+  "paper": {
+    "path": "Paper/Mixture Proportion Estimation Beyond Irreducibility.pdf",
+    "pages": 21,
+    "version": "arXiv:2306.01253v1, 2 June 2023",
+    "sha256": "155d606b47227854669f0022a556954e72c8396e7dad52d0dfb9e20254261a39",
+    "baseline_source": "audit/baseline-provenance.json",
+    "note": "Table KM column does not explicitly specify variant. Comparison uses KM1(rate-based threshold); both variants are retained in trials.csv."
+  },
+  "week4_sources": {
+    "NSW_FrankWolfe.py": "75c3e35a17d8c237a6c98f1b43ecb3757fb78e1a14ec50e791ef17d06008eafe",
+    "NSW_FrankWolfe_experiment.py": "b43d486b3bf282a9ba7f493339208fbf50f8f6acfd03d3c87a0e13f5deb57e32"
+  }
+}

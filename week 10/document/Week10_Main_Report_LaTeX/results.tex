@@ -1,0 +1,287 @@
+\newcommand{\TrialCount}{100}
+\newcommand{\RoundCount}{2,000}
+\newcommand{\Seed}{20261214}
+\newcommand{\NetworkRows}{A & 4 & 5 & 11 & 10, 20, 30, 40, 50 & 1, 1, 1, 1, 2 \\
+B & 8 & 4 & 16 & 10, 20, 30, 40 & 2, 1, 2, 1 \\
+C & 12 & 6 & 29 & 8, 10, 20, 30, 40, 50 & 1, 3, 1, 1, 2, 2 \\}
+\newcommand{\WeightEarlyRows}{T2$^\ast$ & 1 & 0 & 0 & 0 & 0 & 0.0 \\
+T3$^\ast$ & 1 & 0 & 0 & 0 & 0 & 7.9 \\
+T4 & 0 & 0 & 1 & 0 & 0 & 37.5 \\
+M1 & 0 & 0 & 1 & 0 & 0 & 31.6 \\
+M2 & 0 & 0 & 1 & 0 & 0 & 0.0 \\
+M3$^\ast$ & 1 & 0 & 0 & 0 & 0 & 100.0 \\
+M4 & 0 & 0 & 1 & 0 & 0 & 23.0 \\
+M5 & 0 & 0 & 1 & 0 & 0 & 16.0 \\}
+\newcommand{\WeightEarlyRound}{10}
+\newcommand{\WeightEarlyKeep}{T2: kept (0.0\%), T3: dropped (7.9\%), M3: dropped (100.0\%)}
+\newcommand{\WeightLateRows}{T2$^\ast$ & 1 & 0 & 0 & 0 & 0 & 0.1 \\
+T3$^\ast$ & 1 & 0 & 0 & 0 & 0 & 0.0 \\
+T4 & 0 & 0 & 0.5 & 0.5 & 0 & 1.3 \\
+M1 & 0 & 0 & 0.5 & 0.5 & 0 & 8.6 \\
+M2 & 0 & 0 & 0.5 & 0.5 & 0 & 22.6 \\
+M3$^\ast$ & 1 & 0 & 0 & 0 & 0 & 30.7 \\
+M4 & 0 & 0 & 0.5 & 0.5 & 0 & 39.3 \\
+M5 & 0 & 0 & 0.5 & 0.5 & 0 & 51.3 \\}
+\newcommand{\WeightLateRound}{2,000}
+\newcommand{\WeightLateKeep}{T2: kept (0.1\%), T3: kept (0.0\%), M3: dropped (30.7\%)}
+\newcommand{\WeightSmoothRows}{T2$^\ast$ & 1 & 0 & 0 & 0 & 0 & 0.1 \\
+T3$^\ast$ & 1 & 0 & 0 & 0 & 0 & 0.0 \\
+T4 & 0 & 0.95 & 0.025 & 0.025 & 0 & 1.6 \\
+M1 & 0 & 0.95 & 0.025 & 0.025 & 0 & 9.2 \\
+M2 & 0 & 0.95 & 0.025 & 0.025 & 0 & 22.5 \\
+M3$^\ast$ & 1 & 0 & 0 & 0 & 0 & 30.7 \\
+M4 & 0 & 0.95 & 0.025 & 0.025 & 0 & 38.8 \\
+M5 & 0 & 0.95 & 0.025 & 0.025 & 0 & 51.8 \\}
+\newcommand{\WeightSmoothRound}{2,000}
+\newcommand{\WeightSmoothKeep}{T2: kept (0.1\%), T3: kept (0.0\%), M3: dropped (30.7\%)}
+\newcommand{\WeightCloserRows}{T2$^\ast$ & 1 & 0 & 0 & 0 & 0 & 0.1 \\
+T3$^\ast$ & 1 & 0 & 0 & 0 & 0 & 0.0 \\
+T4 & 0 & 0 & 0 & 1 & 0 & 1.4 \\
+M1 & 0 & 0 & 1 & 0 & 0 & 8.6 \\
+M2 & 0 & 0 & 1 & 0 & 0 & 22.7 \\
+M3$^\ast$ & 1 & 0 & 0 & 0 & 0 & 30.7 \\
+M4 & 0 & 0 & 0 & 1 & 0 & 39.3 \\
+M5 & 0 & 0 & 0 & 1 & 0 & 51.2 \\}
+\newcommand{\WeightCloserRound}{2,000}
+\newcommand{\WeightCloserKeep}{T2: kept (0.1\%), T3: kept (0.0\%), M3: dropped (30.7\%)}
+\newcommand{\WeightHeader}{Target & own new & own old & T2 & T3 & M3 & value (\%) \\}
+\newcommand{\RuleRows}{One hop & 66.2 & 66.2 & 68.9 & 47.1 & 47.1 & 49.1 & 44.0 & 44.1 & 45.7 \\
+Relay & 94.6 & 87.9 & 96.1 & 93.7 & 89.5 & 96.9 & 87.8 & 89.2 & 95.7 \\
+Relay, $\eta=0.05$ & 94.5 & 84.1 & 96.3 & 91.6 & 82.4 & 97.0 & 81.7 & 80.3 & 95.1 \\
+Relay from closer & 94.9 & 88.2 & 96.1 & 94.4 & 90.7 & 95.5 & 93.2 & 90.7 & 95.2 \\}
+\newcommand{\DetailRows}{One hop & 3.3 & 65.8 & 53.6 & 1.60 & 2.55 & 1.98 \\
+Relay & 10.6 & 7.7 & 2.0 & 5.53 & 7.22 & 13.81 \\
+Relay, $\eta=0.05$ & 18.0 & 16.2 & 3.9 & 11.62 & 15.34 & 30.20 \\
+Relay from closer & 9.3 & 6.5 & 1.6 & 4.56 & 6.04 & 11.04 \\}
+\newcommand{\TrustRows}{A & Oracle & 0.0 & 0.0 & 0.30 & 9.1 & 0.8 & 96.1 \\
+ & Detect + check & 19.3 & 0.0 & 9.12 & 14.8 & 10.3 & 87.9 \\
+ & Detect & 8.2 & 0.7 & 1.61 & 11.0 & 2.0 & 94.6 \\
+ & Trust everyone & 0.0 & 100.0 & 25.04 & 54.1 & 32.2 & 59.6 \\
+\addlinespace
+B & Oracle & 0.0 & 0.0 & 0.42 & 4.5 & 0.6 & 96.9 \\
+ & Detect + check & 14.4 & 0.0 & 5.62 & 12.6 & 6.3 & 89.5 \\
+ & Detect & 8.2 & 1.0 & 1.49 & 9.4 & 1.0 & 93.7 \\
+ & Trust everyone & 0.0 & 100.0 & 27.29 & 73.8 & 44.0 & 37.0 \\
+\addlinespace
+C & Oracle & 0.0 & 0.0 & 0.45 & 5.5 & 2.2 & 95.7 \\
+ & Detect + check & 11.7 & 0.0 & 4.90 & 10.6 & 7.7 & 89.2 \\
+ & Detect & 6.6 & 2.4 & 2.62 & 16.5 & 4.3 & 87.8 \\
+ & Trust everyone & 0.0 & 100.0 & 27.15 & 78.8 & 44.1 & 33.4 \\}
+\newcommand{\ExactErrOracleA}{0.00}
+\newcommand{\EstErrOracleA}{2.34}
+\newcommand{\ExactAccOracleA}{100.0}
+\newcommand{\ExactHundredOracleA}{0.00}
+\newcommand{\EstHundredOracleA}{8.62}
+\newcommand{\ExactErrDetectA}{1.12}
+\newcommand{\EstErrDetectA}{3.52}
+\newcommand{\ExactAccDetectA}{98.5}
+\newcommand{\ExactHundredDetectA}{10.57}
+\newcommand{\EstHundredDetectA}{17.08}
+\newcommand{\ExactErrCheckA}{0.75}
+\newcommand{\EstErrCheckA}{10.73}
+\newcommand{\ExactAccCheckA}{98.6}
+\newcommand{\ExactHundredCheckA}{3.46}
+\newcommand{\EstHundredCheckA}{19.65}
+\newcommand{\ExactErrTrusteveryoneA}{25.41}
+\newcommand{\EstErrTrusteveryoneA}{25.59}
+\newcommand{\ExactAccTrusteveryoneA}{59.4}
+\newcommand{\ExactHundredTrusteveryoneA}{25.41}
+\newcommand{\EstHundredTrusteveryoneA}{25.80}
+\newcommand{\ExactErrCloserCheckA}{0.75}
+\newcommand{\ExactErrSmoothA}{1.24}
+\newcommand{\ExactErrOracleSmoothA}{0.00}
+\newcommand{\ExactErrCloserA}{0.42}
+\newcommand{\ExactErrOracleCloserA}{0.00}
+\newcommand{\ExactErrOneHopA}{0.00}
+\newcommand{\ExactErrOracleOneHopA}{0.00}
+\newcommand{\ExactErrOracleB}{0.00}
+\newcommand{\EstErrOracleB}{1.97}
+\newcommand{\ExactAccOracleB}{100.0}
+\newcommand{\ExactHundredOracleB}{0.00}
+\newcommand{\EstHundredOracleB}{6.92}
+\newcommand{\ExactErrDetectB}{0.88}
+\newcommand{\EstErrDetectB}{2.83}
+\newcommand{\ExactAccDetectB}{97.9}
+\newcommand{\ExactHundredDetectB}{14.38}
+\newcommand{\EstHundredDetectB}{18.60}
+\newcommand{\ExactErrCheckB}{0.31}
+\newcommand{\EstErrCheckB}{6.88}
+\newcommand{\ExactAccCheckB}{99.4}
+\newcommand{\ExactHundredCheckB}{2.00}
+\newcommand{\EstHundredCheckB}{17.48}
+\newcommand{\ExactErrTrusteveryoneB}{28.00}
+\newcommand{\EstErrTrusteveryoneB}{28.32}
+\newcommand{\ExactAccTrusteveryoneB}{37.5}
+\newcommand{\ExactHundredTrusteveryoneB}{28.00}
+\newcommand{\EstHundredTrusteveryoneB}{29.01}
+\newcommand{\ExactErrCloserCheckB}{0.32}
+\newcommand{\ExactErrSmoothB}{1.57}
+\newcommand{\ExactErrOracleSmoothB}{0.00}
+\newcommand{\ExactErrCloserB}{0.38}
+\newcommand{\ExactErrOracleCloserB}{0.00}
+\newcommand{\ExactErrOneHopB}{0.08}
+\newcommand{\ExactErrOracleOneHopB}{0.00}
+\newcommand{\ExactErrOracleC}{0.00}
+\newcommand{\EstErrOracleC}{1.88}
+\newcommand{\ExactAccOracleC}{100.0}
+\newcommand{\ExactHundredOracleC}{0.00}
+\newcommand{\EstHundredOracleC}{6.81}
+\newcommand{\ExactErrDetectC}{2.19}
+\newcommand{\EstErrDetectC}{3.88}
+\newcommand{\ExactAccDetectC}{92.6}
+\newcommand{\ExactHundredDetectC}{16.69}
+\newcommand{\EstHundredDetectC}{20.17}
+\newcommand{\ExactErrCheckC}{0.05}
+\newcommand{\EstErrCheckC}{6.16}
+\newcommand{\ExactAccCheckC}{99.6}
+\newcommand{\ExactHundredCheckC}{1.92}
+\newcommand{\EstHundredCheckC}{15.41}
+\newcommand{\ExactErrTrusteveryoneC}{27.78}
+\newcommand{\EstErrTrusteveryoneC}{28.13}
+\newcommand{\ExactAccTrusteveryoneC}{35.3}
+\newcommand{\ExactHundredTrusteveryoneC}{27.78}
+\newcommand{\EstHundredTrusteveryoneC}{28.96}
+\newcommand{\ExactErrCloserCheckC}{0.00}
+\newcommand{\ExactErrSmoothC}{3.52}
+\newcommand{\ExactErrOracleSmoothC}{0.00}
+\newcommand{\ExactErrCloserC}{0.49}
+\newcommand{\ExactErrOracleCloserC}{0.00}
+\newcommand{\ExactErrOneHopC}{0.44}
+\newcommand{\ExactErrOracleOneHopC}{0.00}
+\newcommand{\ExactRows}{A & Relay, oracle & 0.00 & 2.34 & 100.0 & 96.1 \\
+ & Relay, detect & 1.12 & 3.52 & 98.5 & 94.6 \\
+ & Relay, detect + check & 0.75 & 10.73 & 98.6 & 87.9 \\
+ & Closer, detect & 0.42 & 3.15 & 99.3 & 94.9 \\
+ & Closer, detect + check & 0.75 & 9.27 & 98.6 & 88.2 \\
+ & Relay, trust everyone & 25.41 & 25.59 & 59.4 & 59.6 \\
+\addlinespace
+B & Relay, oracle & 0.00 & 1.97 & 100.0 & 96.9 \\
+ & Relay, detect & 0.88 & 2.83 & 97.9 & 93.7 \\
+ & Relay, detect + check & 0.31 & 6.88 & 99.4 & 89.5 \\
+ & Closer, detect & 0.38 & 2.39 & 99.2 & 94.4 \\
+ & Closer, detect + check & 0.32 & 5.65 & 99.4 & 90.7 \\
+ & Relay, trust everyone & 28.00 & 28.32 & 37.5 & 37.0 \\
+\addlinespace
+C & Relay, oracle & 0.00 & 1.88 & 100.0 & 95.7 \\
+ & Relay, detect & 2.19 & 3.88 & 92.6 & 87.8 \\
+ & Relay, detect + check & 0.05 & 6.16 & 99.6 & 89.2 \\
+ & Closer, detect & 0.49 & 2.78 & 99.0 & 93.2 \\
+ & Closer, detect + check & 0.00 & 5.11 & 99.9 & 90.7 \\
+ & Relay, trust everyone & 27.78 & 28.13 & 35.3 & 33.4 \\}
+\newcommand{\HonestDroppedA}{8.2}
+\newcommand{\LiarKeptA}{0.7}
+\newcommand{\HonestDroppedEarlyA}{34.7}
+\newcommand{\LiarKeptCheckA}{0.0}
+\newcommand{\HonestDroppedCheckA}{19.3}
+\newcommand{\AccCheckA}{87.9}
+\newcommand{\FalseCheckA}{14.8}
+\newcommand{\MissCheckA}{10.3}
+\newcommand{\ConsCheckA}{9.12}
+\newcommand{\AccCloserCheckA}{88.2}
+\newcommand{\AccHundredCheckA}{67.9}
+\newcommand{\AccHundredA}{66.6}
+\newcommand{\AccRelayA}{94.6}
+\newcommand{\AccOneHopA}{66.2}
+\newcommand{\UndOneHopA}{30.8}
+\newcommand{\AccCloserA}{94.9}
+\newcommand{\AccSmoothA}{94.5}
+\newcommand{\AccOracleA}{96.1}
+\newcommand{\AccNoneA}{59.6}
+\newcommand{\FalseRelayA}{11.0}
+\newcommand{\MissRelayA}{2.0}
+\newcommand{\FalseNoneA}{54.1}
+\newcommand{\StatPartA}{2.27}
+\newcommand{\DirectMalA}{2.58}
+\newcommand{\ConsOracleA}{0.30}
+\newcommand{\ConsDetectA}{1.61}
+\newcommand{\ConsCloserA}{1.18}
+\newcommand{\ConsNoneA}{25.04}
+\newcommand{\SpreadRelayA}{2.66}
+\newcommand{\SpreadSmoothA}{2.84}
+\newcommand{\HonestDroppedB}{8.2}
+\newcommand{\LiarKeptB}{1.0}
+\newcommand{\HonestDroppedEarlyB}{34.6}
+\newcommand{\LiarKeptCheckB}{0.0}
+\newcommand{\HonestDroppedCheckB}{14.4}
+\newcommand{\AccCheckB}{89.5}
+\newcommand{\FalseCheckB}{12.6}
+\newcommand{\MissCheckB}{6.3}
+\newcommand{\ConsCheckB}{5.62}
+\newcommand{\AccCloserCheckB}{90.7}
+\newcommand{\AccHundredCheckB}{61.0}
+\newcommand{\AccHundredB}{50.3}
+\newcommand{\AccRelayB}{93.7}
+\newcommand{\AccOneHopB}{47.1}
+\newcommand{\UndOneHopB}{49.8}
+\newcommand{\AccCloserB}{94.4}
+\newcommand{\AccSmoothB}{91.6}
+\newcommand{\AccOracleB}{96.9}
+\newcommand{\AccNoneB}{37.0}
+\newcommand{\FalseRelayB}{9.4}
+\newcommand{\MissRelayB}{1.0}
+\newcommand{\FalseNoneB}{73.8}
+\newcommand{\StatPartB}{1.93}
+\newcommand{\DirectMalB}{2.65}
+\newcommand{\ConsOracleB}{0.42}
+\newcommand{\ConsDetectB}{1.49}
+\newcommand{\ConsCloserB}{1.21}
+\newcommand{\ConsNoneB}{27.29}
+\newcommand{\SpreadRelayB}{3.13}
+\newcommand{\SpreadSmoothB}{4.56}
+\newcommand{\HonestDroppedC}{6.6}
+\newcommand{\LiarKeptC}{2.4}
+\newcommand{\HonestDroppedEarlyC}{33.9}
+\newcommand{\LiarKeptCheckC}{0.0}
+\newcommand{\HonestDroppedCheckC}{11.7}
+\newcommand{\AccCheckC}{89.2}
+\newcommand{\FalseCheckC}{10.6}
+\newcommand{\MissCheckC}{7.7}
+\newcommand{\ConsCheckC}{4.90}
+\newcommand{\AccCloserCheckC}{90.7}
+\newcommand{\AccHundredCheckC}{60.2}
+\newcommand{\AccHundredC}{43.6}
+\newcommand{\AccRelayC}{87.8}
+\newcommand{\AccOneHopC}{44.0}
+\newcommand{\UndOneHopC}{53.4}
+\newcommand{\AccCloserC}{93.2}
+\newcommand{\AccSmoothC}{81.7}
+\newcommand{\AccOracleC}{95.7}
+\newcommand{\AccNoneC}{33.4}
+\newcommand{\FalseRelayC}{16.5}
+\newcommand{\MissRelayC}{4.3}
+\newcommand{\FalseNoneC}{78.8}
+\newcommand{\StatPartC}{1.85}
+\newcommand{\DirectMalC}{2.60}
+\newcommand{\ConsOracleC}{0.45}
+\newcommand{\ConsDetectC}{2.62}
+\newcommand{\ConsCloserC}{1.47}
+\newcommand{\ConsNoneC}{27.15}
+\newcommand{\SpreadRelayC}{6.65}
+\newcommand{\SpreadSmoothC}{8.76}
+\newcommand{\LowRateAgent}{M1}
+\newcommand{\LowRateValue}{8}
+\newcommand{\LowRateFlagged}{77.8}
+\newcommand{\OtherMalFlagged}{99.2}
+\newcommand{\EpsilonRows}{3\% & 22.4 & 0.8 & 75.7 & 27.5 & 0.0 & 77.2 \\
+5\% & 6.6 & 2.4 & 87.8 & 11.7 & 0.0 & 89.2 \\
+8\% & 0.5 & 10.6 & 75.3 & 5.8 & 0.0 & 90.9 \\
+10\% & 0.0 & 21.2 & 60.9 & 5.0 & 0.0 & 88.6 \\}
+\newcommand{\SleeperFalseCheckKeepAll}{25.5}
+\newcommand{\SleeperEndKeepAll}{14.0}
+\newcommand{\SleeperKeptKeepAll}{13.7}
+\newcommand{\SleeperKeptCheckKeepAll}{0.0}
+\newcommand{\SleeperFalseKeepAll}{37.2}
+\newcommand{\SleeperFalseCheckForgetSlow}{29.2}
+\newcommand{\SleeperEndForgetSlow}{28.6}
+\newcommand{\SleeperKeptForgetSlow}{13.5}
+\newcommand{\SleeperKeptCheckForgetSlow}{0.0}
+\newcommand{\SleeperFalseForgetSlow}{39.8}
+\newcommand{\SleeperFalseCheckForgetFast}{33.2}
+\newcommand{\SleeperEndForgetFast}{28.3}
+\newcommand{\SleeperKeptForgetFast}{13.3}
+\newcommand{\SleeperKeptCheckForgetFast}{0.1}
+\newcommand{\SleeperFalseForgetFast}{42.9}
+\newcommand{\SleeperRows}{Keep all scores & 238 & 595 & 316 & 713 & 229 & $>$1000 & 37.2 & 25.5 \\
+Forget 0.995/round & 56 & 220 & 111 & 325 & 50 & 698 & 39.8 & 29.2 \\
+Forget 0.99/round & 35 & 169 & 53 & 241 & 36 & 290 & 42.9 & 33.2 \\}
+\newcommand{\SleeperSwitch}{1,000}

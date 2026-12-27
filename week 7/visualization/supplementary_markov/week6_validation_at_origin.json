@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "independent_blocks": 60,
+  "estimate_rows": 6000,
+  "failed_estimates": 49,
+  "coverage_replayed": true,
+  "primary_dependent_interval": "unavailable",
+  "exact_labels_and_counts": true,
+  "raw_float_atol": 1e-14,
+  "raw_float_rtol": 1e-13
+}

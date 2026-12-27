@@ -1,0 +1,38 @@
+{
+  "source": "Existing Week 5 results; no experiment rerun",
+  "source_data_sha256": "427b8099b7c223f8e2af5e6f17c7f6073108a6481fd8269267bed1bca9a943cc",
+  "source_raw_csv_sha256": "7108259144a0f79740872e5f82addd7a8fc22bc2faf31830feb37df8e1f2428f",
+  "figures": [
+    {
+      "name": "01_distributions.png",
+      "sha256": "0819ebeabfbbacc044ed8e0f02170b16b5d6ebeee386c9822405022a1ce9d74f"
+    },
+    {
+      "name": "02_true_vs_estimated.png",
+      "sha256": "00bc5ae28ed73d4175e3ab920b10a3a996106616b3553abf7705225975621722"
+    },
+    {
+      "name": "03_single_history_trajectories.png",
+      "sha256": "8de73694a64380e829bf09587afe9d6b27f385cc83d609947b12f1994d53a214"
+    },
+    {
+      "name": "04_error_vs_observations.png",
+      "sha256": "86693cb4aa8e6072b4f10c4f09b4ae546da0d584bf1c59b7f42abcd6561c9020"
+    },
+    {
+      "name": "05_rate_interval_width.png",
+      "sha256": "986529965913b0103925b6736f5b12506624e6cb4987f04dc121c5b8755b0c57"
+    },
+    {
+      "name": "06_interval_coverage.png",
+      "sha256": "35663909e4542996761599e68a7e4b4a7009635db929090da7324ded6701b2bc"
+    },
+    {
+      "name": "07_oracle_diagnostic.png",
+      "sha256": "5997b48ec230ccd3e014289a482c6b7567f4a4575521db37146c4a850b4e39fc"
+    }
+  ],
+  "main_histories": 420,
+  "table_fragments": 6,
+  "note": "All tabular statistics are taken from saved results; single-history rows use the preselected history 0."
+}

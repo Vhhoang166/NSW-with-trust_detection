@@ -1,0 +1,348 @@
+[
+  {
+    "from": "code/week 4/outputs_central_byzantine",
+    "to": "output/week 4/outputs_central_byzantine",
+    "files": [
+      {
+        "relative": "07_truthful_report_control.png",
+        "sha256": "4cb6d24d4719d069dd07d714c1f3e7b84002443767199f8a451d1aafea1277a9"
+      },
+      {
+        "relative": "agent_trace.csv",
+        "sha256": "d02246f0d66f0448c81775dbfef43ce0ed2f81016c5d088b020a78e89fc88ec7"
+      },
+      {
+        "relative": "09_observation_histograms.png",
+        "sha256": "3cbcf1c61b0d0f6994cea23408b2091d7c60e6f5ce69da7b9d48e467310c820e"
+      },
+      {
+        "relative": "03_detection_byzantine.png",
+        "sha256": "e3623d03e0d75498bbaa839f062f2ffec0d503aaf3e59f09dc8589539e260a00"
+      },
+      {
+        "relative": "online_progress.csv",
+        "sha256": "de2ccb0a0736441f72fa54d72994bae3a152d724a6f08d83c6c5897698acc759"
+      },
+      {
+        "relative": "ground_truth.csv",
+        "sha256": "6cd7592106237016945bc1a2022be4bf5f9f87ca3e3ae007a828d44cd331a658"
+      },
+      {
+        "relative": "run_metadata.json",
+        "sha256": "1a1fd8ef8bf373bb204bbf657575cacb8e7ffc00e469870e731df6003d38a892"
+      },
+      {
+        "relative": "02_malicious_allocation_by_gate.png",
+        "sha256": "c5069e7bd4004669ea39c26c96aa458f922dd848085c71eabd635af10fb230be"
+      },
+      {
+        "relative": "trial_summary.csv",
+        "sha256": "2339ff1c31bcab6a756d44e1cca80c53998973ded2b6bf20033003b22b7b946c"
+      },
+      {
+        "relative": "expected_beta.csv",
+        "sha256": "89690aafb696c2d9487581493708445e8e4b1249b4fcac1b9a03770814616775"
+      },
+      {
+        "relative": "10_expected_beta.png",
+        "sha256": "416cc7a905407477e8634a86453dd9a6a50346b6eae1e86d6c56551735643d64"
+      },
+      {
+        "relative": "04_final_allocation_performance.png",
+        "sha256": "3a965e55069868b9a9a7e8ac1105949b43e940f752046a83824812b41c3fbd37"
+      },
+      {
+        "relative": "01_nsw_ratio_by_gate.png",
+        "sha256": "cb13d9119b0422233c7adb56743ee7161e1483796350f35bb4bea05d9f41f6a4"
+      },
+      {
+        "relative": "06_central_beta_gap_threshold.png",
+        "sha256": "a20fd54afe3fa6e4e09cc3b60d1eac87367fbb656e8595203eb50fe9d4432508"
+      },
+      {
+        "relative": "08_reported_vs_true_greedy_utility.png",
+        "sha256": "2bb587989a4bd8a5b0e39d9fb0c516be8317abc4eca32a219b93d11b46f08ba8"
+      },
+      {
+        "relative": "11_cumulative_false_exclusions.png",
+        "sha256": "81052d7af107b4539737a3281ccfbcb013000ca70113c757c668af41b779d36b"
+      },
+      {
+        "relative": "observation_histogram.csv",
+        "sha256": "b4e0eda67eef8336ee81db2ea4e3b77afc439f6dd1146632eef26243508c365a"
+      },
+      {
+        "relative": "paired_comparison.csv",
+        "sha256": "eee4f0ab50ebf44b41820c07c1fd8c58774378c1e174fed51767dfabdbdeee1a"
+      },
+      {
+        "relative": "expectation_validation.json",
+        "sha256": "3084bbf9980dff13dd51500f164feb35a0c7bc70724788576201dd850330f78b"
+      },
+      {
+        "relative": "05_detection_milestones_by_trial.png",
+        "sha256": "35671fba62347a5a74b215b934bf20d5fab9c80fd64b405de6bc2f12729ea5d9"
+      },
+      {
+        "relative": "observations.csv",
+        "sha256": "bcdf0757e706bbbb794f1ab8fd0c4e4f67c79d449449583e7c359da7106da99e"
+      },
+      {
+        "relative": "online_progress_legacy_population_ci.csv",
+        "sha256": "7730dc0d127b1af4e4e412b077070ce3d12a1e8d67da37b9a333bcff515c5764"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4/outputs_smoke",
+    "to": "output/week 4/outputs_smoke",
+    "files": [
+      {
+        "relative": "07_truthful_report_control.png",
+        "sha256": "ae927b1a25f647de1dc74e0059529e5b5ce4ee5ff9c1cfa01e2f11a30be26b49"
+      },
+      {
+        "relative": "agent_trace.csv",
+        "sha256": "b1e5a39ace1c4a5d0eb4a79ab3c5b3c76dd370b9caa7250b2d850d194cec56f5"
+      },
+      {
+        "relative": "03_detection_byzantine.png",
+        "sha256": "2a78ef1906fb4c11dfdec4dc9850565c4adf058c493e3ebad6f4d2993cd7d077"
+      },
+      {
+        "relative": "online_progress.csv",
+        "sha256": "fba84f449016fb55e17232d4bf0932e2a4015d6f6570eb3a54ad1c11971a925c"
+      },
+      {
+        "relative": "ground_truth.csv",
+        "sha256": "8b08ad820ccaa2b12f2740e47a6fe8b6fdeb30def1b9f9c79905c1181a461e15"
+      },
+      {
+        "relative": "run_metadata.json",
+        "sha256": "2d37095d3e6e91c07b207c2359f3c1ee6c2b47a34875b2ea52cc9f2cb7ae3a5e"
+      },
+      {
+        "relative": "02_malicious_allocation_by_gate.png",
+        "sha256": "d27d2a4657e273d85abc4022a55ff43d2c52cad1e1d364180125aaed861266d0"
+      },
+      {
+        "relative": "trial_summary.csv",
+        "sha256": "84fe0a4a49517feb282b541aa6f527017641b61eaa635d541c0b358dd4ba5a3b"
+      },
+      {
+        "relative": "04_final_allocation_performance.png",
+        "sha256": "857f9b9c08fec337b21058addc3df4e0121d27c7f7e96a803d6c98d3e6ceb5a0"
+      },
+      {
+        "relative": "01_nsw_ratio_by_gate.png",
+        "sha256": "b8f27a171323a2b7823464468260fc7af295089a47a9e4dc723f7604514a3fa6"
+      },
+      {
+        "relative": "06_central_beta_gap_threshold.png",
+        "sha256": "ae4f494ddbb3100ab43f9a6c3f50c4660e7aab4bdb92566fa528e19a9496f6d3"
+      },
+      {
+        "relative": "08_reported_vs_true_greedy_utility.png",
+        "sha256": "42be73eceef70b177c1904c5913d02abe6755095bf6b9b4fcaf9dcfcf1d37f42"
+      },
+      {
+        "relative": "paired_comparison.csv",
+        "sha256": "c640aa4a9eea85adc543aac330ebc26ee6babca1bdd64a72aef22424ac46c907"
+      },
+      {
+        "relative": "05_detection_milestones_by_trial.png",
+        "sha256": "8c8b4c4160f6bc67b07c1e1f386d2ce13f7d3985f092f73a1d9188f6c440188e"
+      },
+      {
+        "relative": "observations.csv",
+        "sha256": "22e986f83e099a5099ef89e22a6b5944530780f1323d6963a7fd3622a488f7d3"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4/outputs_standalone_smoke",
+    "to": "output/week 4/outputs_standalone_smoke",
+    "files": [
+      {
+        "relative": "07_truthful_report_control.png",
+        "sha256": "4d8d39fa79a57bf91509ac56cf34fdafef82fe75cb7576eb349225171c0932e8"
+      },
+      {
+        "relative": "agent_trace.csv",
+        "sha256": "b1e5a39ace1c4a5d0eb4a79ab3c5b3c76dd370b9caa7250b2d850d194cec56f5"
+      },
+      {
+        "relative": "09_observation_histograms.png",
+        "sha256": "2c21e6cfee4d8d14aebaad7c96f68e4f1d2d9c1671831877bb288eb646c5dded"
+      },
+      {
+        "relative": "03_detection_byzantine.png",
+        "sha256": "e1bae9a3c7e1a319536ae009e6296019e0662c140a3b4c013fcd882a217ed1d0"
+      },
+      {
+        "relative": "online_progress.csv",
+        "sha256": "3f0933c9e4a887660edd2cd503ca7900a5e10caf3824225ff07d0f546df2a766"
+      },
+      {
+        "relative": "ground_truth.csv",
+        "sha256": "8b08ad820ccaa2b12f2740e47a6fe8b6fdeb30def1b9f9c79905c1181a461e15"
+      },
+      {
+        "relative": "run_metadata.json",
+        "sha256": "3888ad2d4d11ee9904331c920972b05aac7b1e9449a5f3f42ff735c6cae5f117"
+      },
+      {
+        "relative": "02_malicious_allocation_by_gate.png",
+        "sha256": "54a13e9be405b56fe7d36f80df82a35465f61c00b79e66c3551df22e04eb4a78"
+      },
+      {
+        "relative": "trial_summary.csv",
+        "sha256": "84fe0a4a49517feb282b541aa6f527017641b61eaa635d541c0b358dd4ba5a3b"
+      },
+      {
+        "relative": "expected_beta.csv",
+        "sha256": "86611d6bfc7a862684e8c32847095b928c5c2b034be7867f4a1f270591ce0dbf"
+      },
+      {
+        "relative": "10_expected_beta.png",
+        "sha256": "4511dc85e9598fa039ac2789fd6bbdae13567364856b38c04bcaaef553521c1d"
+      },
+      {
+        "relative": "04_final_allocation_performance.png",
+        "sha256": "62ab68de96812af8ba5a80b1838a932f56f61c46fbf1fcff688ded17fa99a0fe"
+      },
+      {
+        "relative": "01_nsw_ratio_by_gate.png",
+        "sha256": "494167be89f0908fc89133b1546e00dba20f10709b4a69c66f3cdc52ba31a440"
+      },
+      {
+        "relative": "06_central_beta_gap_threshold.png",
+        "sha256": "ae4f494ddbb3100ab43f9a6c3f50c4660e7aab4bdb92566fa528e19a9496f6d3"
+      },
+      {
+        "relative": "08_reported_vs_true_greedy_utility.png",
+        "sha256": "42be73eceef70b177c1904c5913d02abe6755095bf6b9b4fcaf9dcfcf1d37f42"
+      },
+      {
+        "relative": "11_cumulative_false_exclusions.png",
+        "sha256": "62f6d17325b9859249a592b4abc4db67bf1aa3dbebeb783f084929ba3c073085"
+      },
+      {
+        "relative": "observation_histogram.csv",
+        "sha256": "b79291e7d79510fdc0d54c5705c8ecf7ca9354b7d101e9b8f619677f3d9f8779"
+      },
+      {
+        "relative": "paired_comparison.csv",
+        "sha256": "c640aa4a9eea85adc543aac330ebc26ee6babca1bdd64a72aef22424ac46c907"
+      },
+      {
+        "relative": "expectation_validation.json",
+        "sha256": "9299d72d002b22421effe2aec2bc06c546068a7ef82d48719f836a31499f407a"
+      },
+      {
+        "relative": "05_detection_milestones_by_trial.png",
+        "sha256": "8c8b4c4160f6bc67b07c1e1f386d2ce13f7d3985f092f73a1d9188f6c440188e"
+      },
+      {
+        "relative": "observations.csv",
+        "sha256": "22e986f83e099a5099ef89e22a6b5944530780f1323d6963a7fd3622a488f7d3"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4/README.md",
+    "to": "docs/week 4/README.md",
+    "files": [
+      {
+        "relative": "",
+        "sha256": "8279722f03ce19c7530e2f92d8fc88aa031456929c4a78c86d5c4e7ecc39a702"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4/audit",
+    "to": "docs/week 4/audit",
+    "files": [
+      {
+        "relative": "tests_python313_ast_fix.log",
+        "sha256": "6f38d80260933b4f9b6f8253c7b9d9f0b2ad859007fa5094d49fbd98b21944ba"
+      },
+      {
+        "relative": "full_output_validation.json",
+        "sha256": "108f6f2cff805d60a9cbb0d523b63a180704bca9d20d3afa12f8576be17ef26e"
+      },
+      {
+        "relative": "standalone_package_validation.json",
+        "sha256": "ce146772c18c74bf22ba401d530dda0110334c1be87cfd11d224d7128b95cc10"
+      },
+      {
+        "relative": "AST_COMPATIBILITY_REPORT.md",
+        "sha256": "88221426fcce40e2b1638aa22926c7aaa740efbbe52ba733c9cb51162f8ef391"
+      },
+      {
+        "relative": "zip_check_1.log",
+        "sha256": "b66a6971fab4e107aa271e4f4aca9a925ebcb78ef8722de74fbbdf1bbc3089b6"
+      },
+      {
+        "relative": "tests_ast_python312.log",
+        "sha256": "53af35659529f0c693f21d38ba0e84fd3b65419126bad3af261ed1886fa2594a"
+      },
+      {
+        "relative": "STANDALONE_STATISTICS_REPORT.md",
+        "sha256": "c996c26f2b4a0cae2bcc8bee820e71db38bd61b3d94a80240d1bb684d0ef9681"
+      },
+      {
+        "relative": "zip_check_2.log",
+        "sha256": "cf90da31d4875f04124015f2f1cd5acaa66d6c102206d73088df5f9794af0f2b"
+      },
+      {
+        "relative": "zip_check_3.log",
+        "sha256": "fb115c6e98f63cf33f2bbe484c122344e529290544da77fa40313174c1db5a9d"
+      },
+      {
+        "relative": "standalone_smoke.log",
+        "sha256": "28aa5bfee244ada6647fe2d490c6953fdced4456a33bc5d31f9851e69a9bdefe"
+      },
+      {
+        "relative": "zip_check_4.log",
+        "sha256": "108f6f2cff805d60a9cbb0d523b63a180704bca9d20d3afa12f8576be17ef26e"
+      },
+      {
+        "relative": "smoke.log",
+        "sha256": "03dbc07f8cd21954d13be885de72f670fcf604132cd724b4a13372b06c8b4ac5"
+      },
+      {
+        "relative": "figures_statistics_refresh.log",
+        "sha256": "72d7d78fd83fc1edb67a22fc1a340a7200b65ab70e18755b2877f077394b9c44"
+      },
+      {
+        "relative": "statistics_refresh_validation.json",
+        "sha256": "54aa354c60cb2e742cca4956cf06edf8468a42f1bc2613e4c300f5b9412fddf2"
+      },
+      {
+        "relative": "full_output_validation_standalone.json",
+        "sha256": "108f6f2cff805d60a9cbb0d523b63a180704bca9d20d3afa12f8576be17ef26e"
+      },
+      {
+        "relative": "figures_only.log",
+        "sha256": "d05eedd989e8b239fc59e02b14b7ce591ae2015dd0fe6e988460bbc41e7d5ea8"
+      },
+      {
+        "relative": "tests.log",
+        "sha256": "252e7bdea00f2dd27989db9b382096e1b237386b7e90c597fd76468c3bd5b72c"
+      },
+      {
+        "relative": "full_run.log",
+        "sha256": "42f758ac4f32667c56dafaa000897c8fb2fb11c3d664237275ee575ea08fc808"
+      },
+      {
+        "relative": "VALIDATION_REPORT.md",
+        "sha256": "d64a24e7d2163e146285c65ffd971fdd56df92495f0a89492d0dd9b8208483c4"
+      },
+      {
+        "relative": "tests_standalone.log",
+        "sha256": "d5effe54a77b1414150d501fd357aaad2d2509fcddca5f47e295142d709b6664"
+      }
+    ]
+  }
+]

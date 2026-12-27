@@ -1,0 +1,474 @@
+{
+  "date": "2026-10-17",
+  "scope": "/Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection",
+  "layout": "<week>/{code,document,visualization}",
+  "moves": [
+    {
+      "from": "docs/old weeks/combined_full_4500_summary",
+      "to": "old week/visualization/combined_full_4500_summary"
+    },
+    {
+      "from": "code/week 3/outputs_with_diagnostics",
+      "to": "week 3/visualization/outputs_with_diagnostics"
+    },
+    {
+      "from": ".report_build/split_graph_render_2",
+      "to": "old week/visualization/report_previews/split_graph_render_2"
+    },
+    {
+      "from": ".report_build/split_story_render_2",
+      "to": "old week/visualization/report_previews/split_story_render_2"
+    },
+    {
+      "from": ".report_build/split_graph_render",
+      "to": "old week/visualization/report_previews/split_graph_render"
+    },
+    {
+      "from": ".report_build/split_story_render",
+      "to": "old week/visualization/report_previews/split_story_render"
+    },
+    {
+      "from": ".report_build/story_render_3",
+      "to": "old week/visualization/report_previews/story_render_3"
+    },
+    {
+      "from": ".report_build/story_render_2",
+      "to": "old week/visualization/report_previews/story_render_2"
+    },
+    {
+      "from": ".report_build/story_render_1",
+      "to": "old week/visualization/report_previews/story_render_1"
+    },
+    {
+      "from": ".report_build/rendered_final",
+      "to": "old week/visualization/report_previews/rendered_final"
+    },
+    {
+      "from": ".report_build/rendered",
+      "to": "old week/visualization/report_previews/rendered"
+    },
+    {
+      "from": "docs/week 5/figures",
+      "to": "week 5/visualization/figures"
+    },
+    {
+      "from": "docs/week 5/tables",
+      "to": "week 5/visualization/tables"
+    },
+    {
+      "from": "output/old weeks",
+      "to": "old week/visualization"
+    },
+    {
+      "from": "code/__pycache__",
+      "to": "old week/code/legacy_module_cache"
+    },
+    {
+      "from": "output/.DS_Store",
+      "to": "old week/document/layout_artifacts/output_.DS_Store"
+    },
+    {
+      "from": "Report/.DS_Store",
+      "to": "old week/document/layout_artifacts/Report_.DS_Store"
+    },
+    {
+      "from": "output/week 4.5",
+      "to": "week 4.5/visualization"
+    },
+    {
+      "from": "code/old weeks",
+      "to": "old week/code"
+    },
+    {
+      "from": "docs/old weeks",
+      "to": "old week/document"
+    },
+    {
+      "from": "code/.DS_Store",
+      "to": "old week/document/layout_artifacts/code_.DS_Store"
+    },
+    {
+      "from": "docs/.DS_Store",
+      "to": "old week/document/layout_artifacts/docs_.DS_Store"
+    },
+    {
+      "from": "output/week 1",
+      "to": "week 1/visualization"
+    },
+    {
+      "from": "output/week 2",
+      "to": "week 2/visualization"
+    },
+    {
+      "from": "output/week 3",
+      "to": "week 3/visualization"
+    },
+    {
+      "from": "output/week 4",
+      "to": "week 4/visualization"
+    },
+    {
+      "from": "code/week 4.5",
+      "to": "week 4.5/code"
+    },
+    {
+      "from": "docs/week 4.5",
+      "to": "week 4.5/document"
+    },
+    {
+      "from": "output/week 5",
+      "to": "week 5/visualization"
+    },
+    {
+      "from": "Report/week 1",
+      "to": "week 1/document"
+    },
+    {
+      "from": "Report/Week 2",
+      "to": "week 2/document"
+    },
+    {
+      "from": ".report_build",
+      "to": "old week/code/report_build"
+    },
+    {
+      "from": "code/week 1",
+      "to": "week 1/code"
+    },
+    {
+      "from": "docs/week 1",
+      "to": "week 1/document"
+    },
+    {
+      "from": "code/week 2",
+      "to": "week 2/code"
+    },
+    {
+      "from": "docs/week 2",
+      "to": "week 2/document"
+    },
+    {
+      "from": "code/week 3",
+      "to": "week 3/code"
+    },
+    {
+      "from": "docs/week 3",
+      "to": "week 3/document"
+    },
+    {
+      "from": "code/week 4",
+      "to": "week 4/code"
+    },
+    {
+      "from": "docs/week 4",
+      "to": "week 4/document"
+    },
+    {
+      "from": "code/week 5",
+      "to": "week 5/code"
+    },
+    {
+      "from": "docs/week 5",
+      "to": "week 5/document"
+    },
+    {
+      "from": "__pycache__",
+      "to": "old week/code/root_cache"
+    }
+  ],
+  "updated_files": {
+    ".gitignore": {
+      "old_path": ".gitignore",
+      "previous_sha256": "73d2ffcd38da138731fb53f0ee19e81f81156fbd72f617c13027ab962441945a",
+      "current_sha256": "0ee7bb548e67a3653f20805a67a7016654a37ce64167502edd3d3eb2c1af3988",
+      "reason": "directory/output/asset paths only"
+    },
+    "FOLDER_LAYOUT.md": {
+      "old_path": "FOLDER_LAYOUT.md",
+      "previous_sha256": "a6d82b65269e884eb8fca508dc5fa4a1f3f465f667c356af793031ee4297f2c7",
+      "current_sha256": "79a5d27d19aefb029fcb770ff455b91f883d8c67d9c86584f80726a83d17749d",
+      "reason": "directory/output/asset paths only"
+    },
+    "old week/code/report_build/build_project_story_report.py": {
+      "old_path": ".report_build/build_project_story_report.py",
+      "previous_sha256": "484fd2d21d4c93e788df394c094e720540c728758f2052c3f0efb19ec6bf9a1b",
+      "current_sha256": "9ea25d14dcb44253ad3c1a5938781224eb98f41c5de263806f0df94de8bc0bfb",
+      "reason": "directory/output/asset paths only"
+    },
+    "old week/code/report_build/build_split_reports.py": {
+      "old_path": ".report_build/build_split_reports.py",
+      "previous_sha256": "7d978bf64360ebe598fbac249684cd56b2016ddab2b98cde3d7d3e42e3238327",
+      "current_sha256": "6157af844d4820cc43abdb295b67c3e9da549862093253ce12a1fcb702d5babb",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/README.md": {
+      "old_path": "code/week 4.5/README.md",
+      "previous_sha256": "083960baba035543f0d06a1da79b3ef7292311abab4a2bfa9f4ebfb090a48c7d",
+      "current_sha256": "de245daf0cacb4c18629b384f1ac019f176a05537818c0ffbfe8f4df5492bebf",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/project_paths.py": {
+      "old_path": "code/week 4.5/project_paths.py",
+      "previous_sha256": "a246ed9d2aef2be8701388e873f2c0be99240b9dd1a0f1c1448f4bf80eb9e202",
+      "current_sha256": "215fbdb3f1ca647fe2487b22954807d2138c7af656c0f0c4a99092cbc0029763",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/document/README.md": {
+      "old_path": "docs/week 4.5/README.md",
+      "previous_sha256": "a79f820364335953ecce0acb5d2d37b365d2dd578ec4395752da7497e62d958e",
+      "current_sha256": "2cec76ccc74eb9b4f4119e5462f66f5f7f1636463d477f858141e5d8b120c86f",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/pyftsubset": {
+      "old_path": "code/week 4.5/.venv/bin/pyftsubset",
+      "previous_sha256": "9f5106e7ff28df307fbb33a7a3658213f26d5bbdd1f15eaf5fac190241e50bca",
+      "current_sha256": "314499d034fd0df21002a46e6eb842de090f70885ab865a809b842180df4f7d5",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/ttx": {
+      "old_path": "code/week 4.5/.venv/bin/ttx",
+      "previous_sha256": "d83a529d73ddfaac20cb653e6b60c6004e5a3c3d9b8f2bfeddfd28c55de2339b",
+      "current_sha256": "af67090bffef8365e453dc244157373e6bff729b6082e519fd25a1112af20765",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/pip3.13": {
+      "old_path": "code/week 4.5/.venv/bin/pip3.13",
+      "previous_sha256": "77f5a7cf9164bf81df09d9c31a2274f062e2240c891eee8198dd1ef82227d8fd",
+      "current_sha256": "e9cd1a59aa83e79b2f95b9a1889841ac44bfa8f412088725bb1754038cb9473b",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/pip3": {
+      "old_path": "code/week 4.5/.venv/bin/pip3",
+      "previous_sha256": "77f5a7cf9164bf81df09d9c31a2274f062e2240c891eee8198dd1ef82227d8fd",
+      "current_sha256": "e9cd1a59aa83e79b2f95b9a1889841ac44bfa8f412088725bb1754038cb9473b",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/activate.fish": {
+      "old_path": "code/week 4.5/.venv/bin/activate.fish",
+      "previous_sha256": "cf2b917fe0f8a56f9c410ff35b6557a989d9aabbdbf31e9a6e66e2df0e08fefc",
+      "current_sha256": "586eb379c8609c8eb1e6f8ea66e833b9b5967c712c66c54c4ca429051175d5a4",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/fonttools": {
+      "old_path": "code/week 4.5/.venv/bin/fonttools",
+      "previous_sha256": "90fd44068a6570bc6f7c57bc831526de485ca7ef1410a032a7586c09f390d3ad",
+      "current_sha256": "51698c2221b3e33f3f849735a8e33f502464f65407e0aba31349314feaa060b7",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/f2py": {
+      "old_path": "code/week 4.5/.venv/bin/f2py",
+      "previous_sha256": "c426ba55208bd7256285531d34b7acf6c4a7b0c7da2431fc5dca4f6756a860d8",
+      "current_sha256": "8f92430296d6f2266e1d0e0e0734d12862dd9689571d1d677d9f9ec3632dd929",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/pip": {
+      "old_path": "code/week 4.5/.venv/bin/pip",
+      "previous_sha256": "77f5a7cf9164bf81df09d9c31a2274f062e2240c891eee8198dd1ef82227d8fd",
+      "current_sha256": "e9cd1a59aa83e79b2f95b9a1889841ac44bfa8f412088725bb1754038cb9473b",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/activate": {
+      "old_path": "code/week 4.5/.venv/bin/activate",
+      "previous_sha256": "6f7d765df43527a8234b8841e73bda709070beddc1a822d90a947f1300195053",
+      "current_sha256": "5450822f8ade24b84bbcda32f9416d43fc22b32f54325a99884d7341fff22236",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/numpy-config": {
+      "old_path": "code/week 4.5/.venv/bin/numpy-config",
+      "previous_sha256": "782764e7894a45c1fe2aae6bea6e653ff9627b53cce9391cdfd1476e0596da7b",
+      "current_sha256": "ab8465474bb81b46ac29a46b95b7f538094c83ece432930362e89a59fde87f17",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/pyftmerge": {
+      "old_path": "code/week 4.5/.venv/bin/pyftmerge",
+      "previous_sha256": "6ee46855d2176aad37ebe3680d382287cc52044f48f88724dab0749e168a4c08",
+      "current_sha256": "fb30bbc58e2691d77b5ba97f6efdfdb4236aa5d2982ac63731387b659fec29ff",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4.5/code/.venv/bin/activate.csh": {
+      "old_path": "code/week 4.5/.venv/bin/activate.csh",
+      "previous_sha256": "d291ab94936993a1b2dda628f6749dbf78e1f71754b876485b1b2c4d94654148",
+      "current_sha256": "f4eb15ef922e082c0636ff9bbc20de20d0829dca60a549e03abb2ca388bac83a",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 3/code/NSW_FrankWolfe_experiment.py": {
+      "old_path": "code/week 3/NSW_FrankWolfe_experiment.py",
+      "previous_sha256": "6471470451bc7e43e9a89eeccd6049ac3726d9c809ee7119f81a5e2853fe36bc",
+      "current_sha256": "e6b2f11d0ad9afaf0379e54109ebc35e4ad2e7991a7fa523dec2ff26a881a27f",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/README.md": {
+      "old_path": "code/week 4/README.md",
+      "previous_sha256": "586a8677f51e8f3f373a91d9b7cebbe11b322c8464403b506a9873941b46d0fb",
+      "current_sha256": "3ddd9a11c379af2bd26455f2d3d90f690bbc4ad6ccc6646d711cf0bd38dae192",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/project_paths.py": {
+      "old_path": "code/week 4/project_paths.py",
+      "previous_sha256": "a246ed9d2aef2be8701388e873f2c0be99240b9dd1a0f1c1448f4bf80eb9e202",
+      "current_sha256": "215fbdb3f1ca647fe2487b22954807d2138c7af656c0f0c4a99092cbc0029763",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/document/README.md": {
+      "old_path": "docs/week 4/README.md",
+      "previous_sha256": "71af46650df5a39e9a7bfd1e9eb842ae422348a7f760741a034fba7cc381bdb5",
+      "current_sha256": "5fd390ad2d030f9a272be3a95c2b5c52f8a57ab2e438590a528f1341fc05354d",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/pyftsubset": {
+      "old_path": "code/week 4/.venv/bin/pyftsubset",
+      "previous_sha256": "953d629c48d2ea393aa9271b95199f06ca9957c9fbefb01a03b1afdd305be0c2",
+      "current_sha256": "a42c088b379c3e845a210dadf1440904c1b1126e2ff9d2cc155ddef7f6b3aafc",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/ttx": {
+      "old_path": "code/week 4/.venv/bin/ttx",
+      "previous_sha256": "d684a95ff5adf2a690d8701b2e187be225cfbf2976c174ada95c6e4ae8fed396",
+      "current_sha256": "e1a7133df76db82f9a8a4f4c920957d379afad472f9b84394e2e2db1c760f53d",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/pip3.13": {
+      "old_path": "code/week 4/.venv/bin/pip3.13",
+      "previous_sha256": "6d74478ea91a7c9f2fdc6d0a5507283a1d78c46451a69761b23fd5f18a2b9baf",
+      "current_sha256": "feeb39ce1f28e408034626fc1143e198e916f90fd9e8a5623ecc53350e874bc4",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/pip3": {
+      "old_path": "code/week 4/.venv/bin/pip3",
+      "previous_sha256": "6d74478ea91a7c9f2fdc6d0a5507283a1d78c46451a69761b23fd5f18a2b9baf",
+      "current_sha256": "feeb39ce1f28e408034626fc1143e198e916f90fd9e8a5623ecc53350e874bc4",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/activate.fish": {
+      "old_path": "code/week 4/.venv/bin/activate.fish",
+      "previous_sha256": "cf0043bd8cacac7dbfc4ae64570e6669435fefc3f68f7b865aaafdc08104042a",
+      "current_sha256": "2501cac4fa7d3ccebb263016d375a514d8188495b22c158b0cf9700f97c9275f",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/fonttools": {
+      "old_path": "code/week 4/.venv/bin/fonttools",
+      "previous_sha256": "d6d02a599f17b86865bf0d2563c63cc5b56b9690583095aa3c5d7e4248cad099",
+      "current_sha256": "1ad3cca1784f7c4b8800467f0757244aac3af14599b754ce64d4dbefc0e7ed6f",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/f2py": {
+      "old_path": "code/week 4/.venv/bin/f2py",
+      "previous_sha256": "fd7b570540ceec1ec40f47f2fb892dc340e3668d8e7f6b3f22465b4d00559f4b",
+      "current_sha256": "4b985c2f240d965e4e7848cce52bad8ae3175e08119ba1614d6b1059ce189065",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/pip": {
+      "old_path": "code/week 4/.venv/bin/pip",
+      "previous_sha256": "6d74478ea91a7c9f2fdc6d0a5507283a1d78c46451a69761b23fd5f18a2b9baf",
+      "current_sha256": "feeb39ce1f28e408034626fc1143e198e916f90fd9e8a5623ecc53350e874bc4",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/activate": {
+      "old_path": "code/week 4/.venv/bin/activate",
+      "previous_sha256": "cc394bfb6f7422ec7a87fd314b6dd16bb0ccf2b3e801a18095b5dd5939c3ef9d",
+      "current_sha256": "fc8ae682d0121f2ebd6020cfcb0184b3a2e9e614cea0f6cb4817580af3b95d35",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/numpy-config": {
+      "old_path": "code/week 4/.venv/bin/numpy-config",
+      "previous_sha256": "5cbfef601f8f70ba686ebe956dcf51d9e1232c62b7bab876a447e7387c1e8604",
+      "current_sha256": "2488f2f748198af175543abdf94c592bf790734682ffbfa08b0f3a22fe93439b",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/pyftmerge": {
+      "old_path": "code/week 4/.venv/bin/pyftmerge",
+      "previous_sha256": "5bfd73a6ef15ed46c5ddfbe0b1b8928967e256457f05de8bc3865a095096becb",
+      "current_sha256": "d3fe936586c812ea7e6bbe4e07738932765a4e045a5954766305d63757fb2a35",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/.venv/bin/activate.csh": {
+      "old_path": "code/week 4/.venv/bin/activate.csh",
+      "previous_sha256": "f62ce7dcaa6c95f4b4c74109d8374d14b8859ac7e1ce6b2b01a57f85fc74dd91",
+      "current_sha256": "57cfd263a823f918bdacc5fadfb376b964b5ac7b6c60d498a2cbf3238e07f883",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 5/code/validate_outputs.py": {
+      "old_path": "code/week 5/validate_outputs.py",
+      "previous_sha256": "a7ebf186aca4d1c730ff9e009f7dd021a5055a4c96615a46958d3431882a741c",
+      "current_sha256": "ae820bb7b57b123289d537f404985b2a40f4bd11c12e3670cf58726c0abe84dc",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 5/code/rate_estimation_report.py": {
+      "old_path": "code/week 5/rate_estimation_report.py",
+      "previous_sha256": "a6462918cd770ce6db3ace7d6e5cf78d1f608b9496272b4d6c86ef282ea4faa8",
+      "current_sha256": "03e80f97983d4b5d172425737b967179b6d290d1a4376901e8c978ff5dfa7702",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 5/code/rate_estimation_experiment.py": {
+      "old_path": "code/week 5/rate_estimation_experiment.py",
+      "previous_sha256": "02d311de3eb2484007ed2dc8d87a54538c23408ad189c780160a4c68bbd56e2d",
+      "current_sha256": "8d84e264f2c330d74ca3f5019822bb0ec7739046c60a276a9be7e413cec0a448",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 5/code/README.md": {
+      "old_path": "code/week 5/README.md",
+      "previous_sha256": "00d147dc0f0f895ce30f29ee03b165e6ae29ebd93aa65c5e88bf51e24321a574",
+      "current_sha256": "008d41f2a81c8335d404c6e90c2ed04fb818022975a4f3f546cf786c01ef2863",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 5/document/README.md": {
+      "old_path": "docs/week 5/README.md",
+      "previous_sha256": "e9a7778cc015c1527288a89504c8a48af55817b2dc6ba9bba4af1b71c45895da",
+      "current_sha256": "84330b426949977c568f0b379bba8cfaaae2138de0ef5ced6ff3258cb6285dd8",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 5/document/Week5_Attack_Rate_Estimation_Report.html": {
+      "old_path": "docs/week 5/Week5_Attack_Rate_Estimation_Report.html",
+      "previous_sha256": "365ff4b3d4f11cda00acf487d6da8a14989332eb25988bb83aefd56e6f76fb2f",
+      "current_sha256": "0bd625fecba454224416815698939793821315906290a3f25d1798db123b6ba9",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 2/code/NSW_Moradi_FrankWolfe_EasierTrust.py": {
+      "old_path": "code/week 2/NSW_Moradi_FrankWolfe_EasierTrust.py",
+      "previous_sha256": "27935380a70fd4af064339672a82f57daa09bd5373a35e96f169671336654563",
+      "current_sha256": "546a49b4be5d0c2b6a96431c64b91beaf2e7d9078008225857666c2ea3edb130",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 1/code/compare_offline_solvers_500.py": {
+      "old_path": "code/week 1/compare_offline_solvers_500.py",
+      "previous_sha256": "10e85b64671e29c2c3681b176c015422f7aa207e15394b1ac79c6f2d8eebae46",
+      "current_sha256": "317add16ef57419411ad916dde5817355673b7bfbc885b7fbb86a80b47b63b9a",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 1/code/NSW_Moradi_FrankWolfe.py": {
+      "old_path": "code/week 1/NSW_Moradi_FrankWolfe.py",
+      "previous_sha256": "3ded2d861352fc701c8e614be8b0c1ea520355b9aeb9c5a0fbdda13566201639",
+      "current_sha256": "4bf1060815335cb3f03f8763d0c522e96f1c8b9237640bb77304a9442b413c05",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 1/code/NSW_Moradi_FrankWolfe_NoDetection.py": {
+      "old_path": "code/week 1/NSW_Moradi_FrankWolfe_NoDetection.py",
+      "previous_sha256": "bc824a64658a6d924de13ea2ad4de13d10c6b0dc76e318270c2dd15a4dcac1ae",
+      "current_sha256": "ea3d041f52bb0bc5e49220d9c5678da60f72a307d056e2ac24fd720ce0b5456b",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 1/document/trust_aware_online_nsw_manuscript.html": {
+      "old_path": "docs/week 1/trust_aware_online_nsw_manuscript.html",
+      "previous_sha256": "b200a32c73fe47ec772a00b47d92ddb74f851f7c02c4c178e289a8749878df4e",
+      "current_sha256": "bae11a58ea81673907fa60342acd0fa05f8725be027b2a953d6d087d5e926e65",
+      "reason": "directory/output/asset paths only"
+    },
+    "week 4/code/tests/test_central_detector.py": {
+      "old_path": "code/week 4/tests/test_central_detector.py",
+      "previous_sha256": "7b726c0bee3fbe5a5ada49b65842f354a6f3dc54743d7ba59b9e12a23f7ce7a9",
+      "current_sha256": "eadaf222f4ce39271b348d106b32c619e62565f4621500ffe22e2b46db94f971",
+      "reason": "test assertion updated to requested week/visualization layout"
+    },
+    "week 4.5/code/tests/test_central_detector.py": {
+      "old_path": "code/week 4.5/tests/test_central_detector.py",
+      "previous_sha256": "e4beb70a02cb8a8e8e52a98f306715cda672829b9efc08d59833045f2a7d1ed1",
+      "current_sha256": "fbe569c8040c5d191f1ef495f55c181c17260055f5580222d11dc7c0c8123537",
+      "reason": "test assertion updated to requested week/visualization layout"
+    }
+  },
+  "verified_original_files": 13892,
+  "moved_files": 13889,
+  "byte_preserved_data_and_media_files": 722,
+  "original_text_backup": "old week/document/layout_migration_backup.zip",
+  "policy": "Historical metadata, numerical tables, plots, PDFs, Word files and original Moradi_Final preserved. No experiments rerun. Paper and Mixture Proportion untouched."
+}

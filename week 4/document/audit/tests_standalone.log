@@ -1,0 +1,41 @@
+test_all_agents_observed_and_beta_is_raw_sum (test_central_detector.CentralDetectorTests.test_all_agents_observed_and_beta_is_raw_sum) ... ok
+test_bad_round_rejected_before_any_state_mutation (test_central_detector.CentralDetectorTests.test_bad_round_rejected_before_any_state_mutation) ... ok
+test_replaying_observations_reproduces_inference_without_labels (test_central_detector.CentralDetectorTests.test_replaying_observations_reproduces_inference_without_labels) ... ok
+test_strict_gap_rule_and_flags_can_clear (test_central_detector.CentralDetectorTests.test_strict_gap_rule_and_flags_can_clear) ... ok
+test_threshold_matches_documented_round_index (test_central_detector.CentralDetectorTests.test_threshold_matches_documented_round_index) ... ok
+test_frozen_defaults_retained (test_central_detector.FrozenWeek4RegressionTests.test_frozen_defaults_retained) ... ok
+test_unchanged_allocation_controls_match_frozen_rounds (test_central_detector.FrozenWeek4RegressionTests.test_unchanged_allocation_controls_match_frozen_rounds) ... ok
+test_valuation_allocation_and_attacker_code_is_unchanged (test_central_detector.FrozenWeek4RegressionTests.test_valuation_allocation_and_attacker_code_is_unchanged) ... ok
+test_default_runner_is_byzantine_and_separate_week4_outputs (test_central_detector.RunnerTests.test_default_runner_is_byzantine_and_separate_week4_outputs) ... ok
+test_exported_csv_invariants_and_truth_separation (test_central_detector.RunnerTests.test_exported_csv_invariants_and_truth_separation) ... ok
+test_empty_eligible_set_holds_whole_budget (test_central_detector.SimulationTests.test_empty_eligible_set_holds_whole_budget) ... ok
+test_exactly_one_generator_call_per_agent_per_round (test_central_detector.SimulationTests.test_exactly_one_generator_call_per_agent_per_round) ... ok
+test_excluded_agents_keep_receiving_observations_and_zero_allocation (test_central_detector.SimulationTests.test_excluded_agents_keep_receiving_observations_and_zero_allocation) ... ok
+test_ground_truth_is_actual_prefix_fraction_and_never_an_estimate (test_central_detector.SimulationTests.test_ground_truth_is_actual_prefix_fraction_and_never_an_estimate) ... ok
+test_no_attacks_equal_trust_has_no_flags (test_central_detector.SimulationTests.test_no_attacks_equal_trust_has_no_flags) ... ok
+test_non_byzantine_scenarios_are_deferred (test_central_detector.SimulationTests.test_non_byzantine_scenarios_are_deferred) ... ok
+test_paired_allocation_controls_share_observations_and_attack_draws (test_central_detector.SimulationTests.test_paired_allocation_controls_share_observations_and_attack_draws) ... ok
+test_reproducible_same_seed (test_central_detector.SimulationTests.test_reproducible_same_seed) ... ok
+test_rounds_cannot_be_skipped_or_repeated_and_run_resumes (test_central_detector.SimulationTests.test_rounds_cannot_be_skipped_or_repeated_and_run_resumes) ... ok
+test_truthful_control_has_zero_attack_probability_and_fraction (test_central_detector.SimulationTests.test_truthful_control_has_zero_attack_probability_and_fraction) ... ok
+test_actual_core_generator_matches_theoretical_beta_expectation (test_expectation.ExpectationTests.test_actual_core_generator_matches_theoretical_beta_expectation) ... byzantine          none     NSW=0.1545
+byzantine          detector NSW=0.1662
+byzantine          oracle   NSW=0.2293
+byzantine          truthful NSW=0.1698
+Expectation diagnostic: 100/300 independent histories
+Expectation diagnostic: 200/300 independent histories
+Expectation diagnostic: 300/300 independent histories
+ok
+test_clipped_means_and_variances_match_independent_integration (test_expectation.ExpectationTests.test_clipped_means_and_variances_match_independent_integration) ... ok
+test_mixture_endpoints_use_clipped_conditional_means (test_expectation.ExpectationTests.test_mixture_endpoints_use_clipped_conditional_means) ... ok
+test_zero_sd_and_invalid_inputs (test_expectation.ExpectationTests.test_zero_sd_and_invalid_inputs) ... ok
+test_equal_replicated_outcomes_have_zero_observed_variance (test_statistics.IntervalTests.test_equal_replicated_outcomes_have_zero_observed_variance) ... ok
+test_invalid_sample_rejected (test_statistics.IntervalTests.test_invalid_sample_rejected) ... ok
+test_legacy_conversion_is_once_only_and_preserves_mean_strings (test_statistics.IntervalTests.test_legacy_conversion_is_once_only_and_preserves_mean_strings) ... ok
+test_sample_sd_and_student_t_with_three_trials (test_statistics.IntervalTests.test_sample_sd_and_student_t_with_three_trials) ... ok
+test_single_trial_is_not_a_zero_width_confidence_interval (test_statistics.IntervalTests.test_single_trial_is_not_a_zero_width_confidence_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 2.094s
+
+OK

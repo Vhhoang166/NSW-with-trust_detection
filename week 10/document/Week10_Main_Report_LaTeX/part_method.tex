@@ -1,0 +1,53 @@
+\section*{2. What each agent does in each round}
+Notation: $N(i)$ is the set of $i$'s neighbors. $r_{ij}(t)$ is $i$'s own estimate
+of neighbor $j$.
+$x_{ik}(t)$ is what $i$ believes about target $k$. $s_{jk}(t)$ is what $j$
+sends about $k$. $\varepsilon=5\%$. Errors are in percentage points (pp): an error of
+2\pp{} means the estimate is 0.02 away from the true rate.
+
+\textbf{Own estimate (histogram MLE).} Agent $i$ sorts its scores of $j$ into 34
+bins; $c_{ij,b}(t)$ is the number of scores in bin $b$ so far. $h_{i,b}$ and
+$g_{i,b}$ are the shares of bin $b$ without and with attack, which agent $i$ learns
+once, before the run, from its own calibration sample (4,000 scores of each kind). Then
+\[r_{ij}(t)=\arg\max_{r\in[0,1]}\ \sum_b c_{ij,b}(t)\,\log\big((1-r)\,h_{i,b}+r\,g_{i,b}\big).\]
+
+\begin{center}
+\fbox{\parbox{.94\linewidth}{\small
+Every round $t$, every legitimate agent $i$:\\
+\hspace*{1em}1.\ \textbf{Observe.} Get one new trust score about each neighbor $j\in N(i)$ and add it to the bin counts.\\
+\hspace*{1em}2.\ \textbf{Fit.} Compute $r_{ij}(t)$ for each neighbor $j$.\\
+\hspace*{1em}3.\ \textbf{Choose whom to listen to.} Keep neighbor $j$ only if $r_{ij}(t)\le\varepsilon$
+(set $W_{ij}=0$ otherwise). This is checked again every round.\\
+\hspace*{1em}4.\ \textbf{Update beliefs.} For a neighbor $k$: $x_{ik}(t)=r_{ik}(t)$ (A4). For any other target $k$:
+\[x_{ik}(t)=(1-\eta)\,x_{ik}(t-1)+\eta\,\frac{1}{|S_{ik}(t)|}\sum_{j\in S_{ik}(t)} s_{jk}(t),\]
+\hspace*{1em}\phantom{4.\ }where $S_{ik}(t)$ is the set of kept neighbors that send a value about $k$.\\
+\hspace*{1em}5.\ \textbf{Send.} For each target $k$, send $s_{ik}(t)=r_{ik}(t)$ if $k$ is a neighbor, and $x_{ik}(t)$ otherwise.\\
+\hspace*{1em}6.\ \textbf{Decide.} Say ``$k$ is malicious'' if $x_{ik}(t)>\varepsilon$.\\[2pt]
+Messages sent in round $t$ are read in round $t+1$, except that a neighbor's \emph{direct} estimate is read in the same round.
+Malicious agents skip all this and send the false values above.}}
+\end{center}
+
+\textbf{Four sharing rules} differ only in step 4:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{One hop:} listen only to neighbors that observe $k$
+themselves (known from A1), $\eta=1$, and keep nothing for the next round. Agents
+two or more hops away from every observer of $k$ get no value.
+\item \textbf{Relay:} listen to all kept neighbors, $\eta=1$ (no smoothing).
+Values travel one hop per round.
+\item \textbf{Relay with smoothing:} the same with $\eta=0.05$.
+\item \textbf{Relay from closer neighbors} (our idea 1): listen only to kept
+neighbors closer to $k$ (in the graph, avoiding agents believed malicious), so
+values do not bounce back. If there is none, listen to all kept neighbors.
+\end{itemize}
+\textbf{Four trust modes} differ only in step 3:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Detect:} the rule in the box ($W_{ij}=0$ if $r_{ij}>\varepsilon$).
+\item \textbf{Detect + message check} (our idea 2): also drop neighbor $j$ if its
+messages disagree with what I see myself:
+\[\frac{1}{|K_{ij}|}\sum_{k\in K_{ij}}\big|s_{jk}(t)-r_{ik}(t)\big|>0.20,\]
+where $K_{ij}$ is the set of my neighbors other than $j$ that $j$ sends a value
+about. Then I drop $j$ for this round. This can catch a liar that attacks rarely
+or never, which step 3 alone cannot do reliably.
+\item \textbf{Oracle:} drop exactly the malicious neighbors.
+\item \textbf{Trust everyone:} never drop anyone.
+\end{itemize}

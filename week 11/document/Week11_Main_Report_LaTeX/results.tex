@@ -1,0 +1,150 @@
+\newcommand{\TrialCount}{100}
+\newcommand{\RestartEvery}{100}
+\newcommand{\CeilingA}{71.9}
+\newcommand{\NeverHopA}{28.1}
+\newcommand{\HopAnsweredA}{99.3}
+\newcommand{\HonestDroppedDetectEarlyA}{8.2}
+\newcommand{\HonestDroppedDetectLateA}{1.2}
+\newcommand{\HonestDroppedCheckEarlyA}{19.3}
+\newcommand{\HonestDroppedCheckLateA}{12.7}
+\newcommand{\LiarKeptDetectEarlyA}{0.7}
+\newcommand{\LiarKeptDetectLateA}{0.2}
+\newcommand{\LiarKeptCheckEarlyA}{0.0}
+\newcommand{\LiarKeptCheckLateA}{0.0}
+\newcommand{\LimitCheckKeepA}{91.3}
+\newcommand{\LimitCheckEraseA}{99.2}
+\newcommand{\LimitDetectKeepA}{99.7}
+\newcommand{\LimitDetectEraseA}{99.2}
+\newcommand{\BadHonestLinksA}{0.67}
+\newcommand{\BadLiarLinksA}{0.00}
+\newcommand{\AccDetectEarlyA}{94.6}
+\newcommand{\AccDetectLateA}{99.2}
+\newcommand{\AccCloserEarlyA}{94.9}
+\newcommand{\AccCloserLateA}{99.3}
+\newcommand{\AccCheckEarlyA}{87.9}
+\newcommand{\AccCheckLateA}{91.2}
+\newcommand{\CeilingB}{52.3}
+\newcommand{\NeverHopB}{47.7}
+\newcommand{\HopAnsweredB}{99.7}
+\newcommand{\HonestDroppedDetectEarlyB}{8.2}
+\newcommand{\HonestDroppedDetectLateB}{0.4}
+\newcommand{\HonestDroppedCheckEarlyB}{14.4}
+\newcommand{\HonestDroppedCheckLateB}{6.9}
+\newcommand{\LiarKeptDetectEarlyB}{1.0}
+\newcommand{\LiarKeptDetectLateB}{0.0}
+\newcommand{\LiarKeptCheckEarlyB}{0.0}
+\newcommand{\LiarKeptCheckLateB}{0.0}
+\newcommand{\LimitCheckKeepB}{94.3}
+\newcommand{\LimitCheckEraseB}{99.8}
+\newcommand{\LimitDetectKeepB}{100.0}
+\newcommand{\LimitDetectEraseB}{99.8}
+\newcommand{\BadHonestLinksB}{0.25}
+\newcommand{\BadLiarLinksB}{0.00}
+\newcommand{\AccDetectEarlyB}{93.7}
+\newcommand{\AccDetectLateB}{99.9}
+\newcommand{\AccCloserEarlyB}{94.4}
+\newcommand{\AccCloserLateB}{99.7}
+\newcommand{\AccCheckEarlyB}{89.5}
+\newcommand{\AccCheckLateB}{93.9}
+\newcommand{\CeilingC}{48.0}
+\newcommand{\NeverHopC}{52.0}
+\newcommand{\HopAnsweredC}{99.7}
+\newcommand{\HonestDroppedDetectEarlyC}{6.6}
+\newcommand{\HonestDroppedDetectLateC}{0.4}
+\newcommand{\HonestDroppedCheckEarlyC}{11.7}
+\newcommand{\HonestDroppedCheckLateC}{5.7}
+\newcommand{\LiarKeptDetectEarlyC}{2.4}
+\newcommand{\LiarKeptDetectLateC}{0.2}
+\newcommand{\LiarKeptCheckEarlyC}{0.0}
+\newcommand{\LiarKeptCheckLateC}{0.0}
+\newcommand{\LimitCheckKeepC}{94.4}
+\newcommand{\LimitCheckEraseC}{99.8}
+\newcommand{\LimitDetectKeepC}{100.0}
+\newcommand{\LimitDetectEraseC}{99.8}
+\newcommand{\BadHonestLinksC}{0.21}
+\newcommand{\BadLiarLinksC}{0.00}
+\newcommand{\AccDetectEarlyC}{87.8}
+\newcommand{\AccDetectLateC}{99.1}
+\newcommand{\AccCloserEarlyC}{93.2}
+\newcommand{\AccCloserLateC}{99.5}
+\newcommand{\AccCheckEarlyC}{89.2}
+\newcommand{\AccCheckLateC}{94.1}
+\newcommand{\LongRows}{A & Relay, oracle & 96.1 & 98.5 & 99.2 & 99.5\,{\scriptsize$\pm$0.4} & 99.7 \\
+ & Closer, detect & 94.9 & 98.2 & 99.0 & 99.3\,{\scriptsize$\pm$0.6} & 99.7 \\
+ & Relay, detect & 94.6 & 97.9 & 98.9 & 99.2\,{\scriptsize$\pm$0.7} & 99.7 \\
+ & Relay, detect + check & 87.9 & 90.0 & 90.8 & 91.2\,{\scriptsize$\pm$2.7} & 91.3 \\
+ & Relay, trust everyone & 59.6 & 60.3 & 60.7 & 60.6\,{\scriptsize$\pm$0.4} & 60.8 \\
+ & One hop, oracle & 68.9 & 70.8 & 71.2 & 71.4\,{\scriptsize$\pm$0.3} & 71.6 \\
+ & One hop, detect & 66.2 & 69.6 & 70.4 & 71.0\,{\scriptsize$\pm$0.7} & 71.5 \\
+\addlinespace
+B & Relay, oracle & 96.9 & 99.0 & 99.7 & 99.9\,{\scriptsize$\pm$0.1} & 100.0 \\
+ & Closer, detect & 94.4 & 98.2 & 99.3 & 99.7\,{\scriptsize$\pm$0.3} & 99.9 \\
+ & Relay, detect & 93.7 & 98.1 & 99.7 & 99.9\,{\scriptsize$\pm$0.2} & 100.0 \\
+ & Relay, detect + check & 89.5 & 93.0 & 93.7 & 93.9\,{\scriptsize$\pm$2.4} & 94.3 \\
+ & Relay, trust everyone & 37.0 & 37.9 & 38.2 & 38.5\,{\scriptsize$\pm$0.2} & 38.2 \\
+ & One hop, oracle & 49.1 & 51.2 & 51.8 & 52.1\,{\scriptsize$\pm$0.2} & 52.2 \\
+ & One hop, detect & 47.1 & 50.5 & 51.5 & 52.0\,{\scriptsize$\pm$0.3} & 52.1 \\
+\addlinespace
+C & Relay, oracle & 95.7 & 98.1 & 99.0 & 99.7\,{\scriptsize$\pm$0.2} & 100.0 \\
+ & Closer, detect & 93.2 & 97.3 & 98.5 & 99.5\,{\scriptsize$\pm$0.4} & 99.9 \\
+ & Relay, detect & 87.8 & 94.1 & 97.4 & 99.1\,{\scriptsize$\pm$0.9} & 100.0 \\
+ & Relay, detect + check & 89.2 & 92.3 & 93.5 & 94.1\,{\scriptsize$\pm$1.5} & 94.4 \\
+ & Relay, trust everyone & 33.4 & 34.4 & 34.7 & 34.9\,{\scriptsize$\pm$0.1} & 35.0 \\
+ & One hop, oracle & 45.7 & 47.1 & 47.5 & 47.9\,{\scriptsize$\pm$0.1} & 48.0 \\
+ & One hop, detect & 44.0 & 46.3 & 47.2 & 47.8\,{\scriptsize$\pm$0.2} & 47.9 \\}
+\newcommand{\FixRows}{Detect + check & keep (Week 10) & 87.9 & 91.2 & 89.5 & 93.9 & 89.2 & 94.1 \\
+ & forget & 91.8 & 98.4 & 94.1 & 99.7 & 93.2 & 99.4 \\
+\addlinespace
+Detect & keep (Week 10) & 94.6 & 99.2 & 93.7 & 99.9 & 87.8 & 99.1 \\
+ & forget & 91.5 & 98.3 & 92.2 & 99.7 & 87.4 & 98.9 \\}
+\newcommand{\VsDetectEarlyA}{$-2.8\pm1.5$}
+\newcommand{\VsDetectLateA}{$-0.8\pm0.9$}
+\newcommand{\LastQuarterA}{$0.0\pm0.2$}
+\newcommand{\VsDetectEarlyB}{$+0.4\pm1.5$}
+\newcommand{\VsDetectLateB}{$-0.1\pm0.2$}
+\newcommand{\LastQuarterB}{$0.0\pm0.1$}
+\newcommand{\VsDetectEarlyC}{$+5.5\pm2.1$}
+\newcommand{\VsDetectLateC}{$+0.2\pm0.7$}
+\newcommand{\LastQuarterC}{$1.0\pm1.0$}
+\newcommand{\GainCheckEarlyA}{4.0}
+\newcommand{\LossCheckEarlyA}{-4.0}
+\newcommand{\GainHalfCheckEarlyA}{3.1}
+\newcommand{\GainCheckLateA}{7.2}
+\newcommand{\LossCheckLateA}{-7.2}
+\newcommand{\GainHalfCheckLateA}{2.9}
+\newcommand{\GainDetectEarlyA}{-3.1}
+\newcommand{\LossDetectEarlyA}{3.1}
+\newcommand{\GainHalfDetectEarlyA}{1.4}
+\newcommand{\GainDetectLateA}{-0.9}
+\newcommand{\LossDetectLateA}{0.9}
+\newcommand{\GainHalfDetectLateA}{0.9}
+\newcommand{\GainCheckEarlyB}{4.6}
+\newcommand{\LossCheckEarlyB}{-4.6}
+\newcommand{\GainHalfCheckEarlyB}{2.6}
+\newcommand{\GainCheckLateB}{5.8}
+\newcommand{\LossCheckLateB}{-5.8}
+\newcommand{\GainHalfCheckLateB}{2.5}
+\newcommand{\GainDetectEarlyB}{-1.4}
+\newcommand{\LossDetectEarlyB}{1.4}
+\newcommand{\GainHalfDetectEarlyB}{0.7}
+\newcommand{\GainDetectLateB}{-0.1}
+\newcommand{\LossDetectLateB}{0.1}
+\newcommand{\GainHalfDetectLateB}{0.2}
+\newcommand{\GainCheckEarlyC}{4.0}
+\newcommand{\LossCheckEarlyC}{-4.0}
+\newcommand{\GainHalfCheckEarlyC}{1.7}
+\newcommand{\GainCheckLateC}{5.3}
+\newcommand{\LossCheckLateC}{-5.3}
+\newcommand{\GainHalfCheckLateC}{1.6}
+\newcommand{\GainDetectEarlyC}{-0.4}
+\newcommand{\LossDetectEarlyC}{0.4}
+\newcommand{\GainHalfDetectEarlyC}{0.9}
+\newcommand{\GainDetectLateC}{-0.3}
+\newcommand{\LossDetectLateC}{0.3}
+\newcommand{\GainHalfDetectLateC}{0.3}
+\newcommand{\SecondHandA}{59}
+\newcommand{\SecondHandB}{82}
+\newcommand{\SecondHandC}{73}
+\newcommand{\TraceRows}{A & 2.6 & 2.5 & 7.4 & 12.5 & 9.5 & 19.1 & 17.0 \\
+B & 1.4 & 1.3 & 11.8 & 14.4 & 9.4 & 25.8 & 24.3 \\
+C & 3.4 & 2.5 & 16.2 & 22.2 & 12.2 & 31.3 & 29.9 \\}

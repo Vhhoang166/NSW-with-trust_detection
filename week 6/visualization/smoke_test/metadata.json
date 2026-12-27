@@ -1,0 +1,76 @@
+{
+  "status": "complete",
+  "week": 6,
+  "started_at": "2026-11-02T02:25:06.425900-05:00",
+  "configuration": {
+    "trials": 2,
+    "observations": 300,
+    "calibration_size": 4000,
+    "rho": 0.8,
+    "checkpoint_step": 100,
+    "coverage_trials": 10,
+    "workers": 2,
+    "seed": 20261102,
+    "smoke": true,
+    "output_dir": "/private/tmp/week6-build.w7j1Tk/week 6/visualization/smoke_test",
+    "report_dir": "/private/tmp/week6-build.w7j1Tk/week 6/document/smoke_test"
+  },
+  "scenarios": [
+    {
+      "name": "current_gap",
+      "mu_h": 0.63,
+      "mu_g": 0.52,
+      "sigma": 0.14
+    }
+  ],
+  "regimes": [
+    "fixed_iid",
+    "varying_independent",
+    "fixed_ar1"
+  ],
+  "methods": [
+    "original_mpe",
+    "sumpe_estimated",
+    "histogram_mle",
+    "cdf_calibrated"
+  ],
+  "checkpoints": [
+    50,
+    100,
+    101,
+    200,
+    201,
+    300
+  ],
+  "phase_means": [
+    0.8,
+    0.2,
+    0.5
+  ],
+  "target": "pbar(n)=sum(p_t)/n; generating probability, not realized attack fraction",
+  "dependence": "stationary AR(1) Gaussian observation noise; attack labels stay independent",
+  "pairing": "reference, calibration, label uniforms, and noise innovations shared within each scenario/history block",
+  "independent_main_blocks": 2,
+  "case_histories": 6,
+  "run_type": "smoke_test",
+  "sources_sha256": {
+    "trust_mpe.py": "11bae26e32c5a32f73bf86cfab44a8974e9cbb1e712907435323426e4bef4fd3",
+    "rate_estimation_setup.py": "a38864ce244d8ae525d31008d7ac12dfa3e9256993a1271d3a990f28bb2b2bb8",
+    "requirements.txt": "5127d4af5ced26111970a73c3297f31a81e886c0673e6c62ee9df9c092fe7267",
+    "trust_calibration.py": "bc1103bac5260b38daf5817dbfff38f557c042f507462f51612c0508189dec4c",
+    "validate_outputs.py": "7e3180895348f93022809a221528d008f931f24bcdde64352ce653653b527c8c",
+    "rate_estimation_report.py": "d4ae17d962ea39c9f7f31c61d5b6b488aad5c511d0d3d524dd49468c767086f3",
+    "week5_estimators.py": "1ba3320152a449312dfc87188ccde02cf728a9d6f6e4d06b30b931b021070b2a",
+    "rate_estimation_experiment.py": "d1c54058d089ca86a18cd46c14982878eb02babf6dbafa860a04974f7050553c",
+    "tests/test_week6.py": "e9db1771c748030d687b4b6fe493e63ef3d6356def9223afd0ab0a03667b5f60",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/sumpe/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/sumpe/DEDPUL-MIT.txt": "0a9d9b8facd38207e5a2e3c7542f8195cfad52a3117daf866e7c54c7548d1dbc",
+    "vendor/sumpe/sumpe.py": "94dff3aa838f2ec1a4d2dc601f115e12104003077cb0aff0b2aba8edf32980d1",
+    "vendor/sumpe/TIcE.py": "b6e1e38f8fc0a2b057700b7ef56d729bf9a16c30865589f59ddbfbc15714c94d"
+  },
+  "python": "3.13.2 (v3.13.2:4f8bb3947cf, Feb  4 2025, 11:51:10) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "elapsed_seconds": 1.7815665829693899,
+  "estimate_rows": 144,
+  "failed_estimates": 10
+}

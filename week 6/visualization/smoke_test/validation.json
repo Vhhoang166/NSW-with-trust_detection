@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "case_histories": 6,
+  "independent_blocks": 2,
+  "estimate_rows": 144,
+  "failures_retained": 10,
+  "raw_arrays_reproduced": true,
+  "targets_recomputed": true,
+  "summaries_recomputed": 72,
+  "intervals_recomputed": 36,
+  "coverage_replayed": true,
+  "presentation_sources_changed_after_execution": [],
+  "dependence_has_no_false_95pct_claim": true
+}

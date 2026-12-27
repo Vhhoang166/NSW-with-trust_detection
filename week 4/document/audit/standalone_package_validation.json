@@ -1,0 +1,65 @@
+{
+  "status": "pass",
+  "archive": "week 4.zip",
+  "isolated_extraction": "/var/folders/_l/74wxsc2d4vb8bfxvjdqf9grh0000gn/T/week4-standalone-_ym9d2ni",
+  "sibling_folders": [],
+  "runtime": "own Week 4 venv, Python 3.13; dependencies from requirements; no sibling source imports",
+  "tests_passed": 29,
+  "commands": [
+    {
+      "arguments": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "log": "zip_check_1.log"
+    },
+    {
+      "arguments": [
+        "NSW_FrankWolfe_experiment.py",
+        "--quick",
+        "--output-dir",
+        "isolated_new_results"
+      ],
+      "returncode": 0,
+      "log": "zip_check_2.log"
+    },
+    {
+      "arguments": [
+        "validate_outputs.py",
+        "isolated_new_results"
+      ],
+      "returncode": 0,
+      "log": "zip_check_3.log"
+    },
+    {
+      "arguments": [
+        "validate_outputs.py",
+        "outputs_central_byzantine"
+      ],
+      "returncode": 0,
+      "log": "zip_check_4.log"
+    }
+  ],
+  "single_trial_ci_columns_empty": true,
+  "quick_run_metadata_complete": true,
+  "source_hashes_only_local_files": true,
+  "core_sha256": "75c3e35a17d8c237a6c98f1b43ecb3757fb78e1a14ec50e791ef17d06008eafe",
+  "full_packaged_csv_validation": {
+    "status": "passed",
+    "runs": 40,
+    "completed_rounds_across_runs": 80000,
+    "rows_per_agent_table": 1120000,
+    "observations_per_agent_min": 2000,
+    "observations_per_agent_max": 2000,
+    "max_beta_sum_error": 0.0,
+    "max_round_budget_error": 1.1102230246251565e-16,
+    "excluded_agent_rounds_checked": 159943,
+    "excluded_nonzero_allocation_rows": 0,
+    "ground_truth_columns_in_observations": false
+  }
+}

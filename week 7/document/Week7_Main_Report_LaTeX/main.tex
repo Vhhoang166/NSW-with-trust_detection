@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\captionof}[2]{\refstepcounter{#1}\par\vspace{3pt}%
+ {\small\raggedright\textbf{\csname #1name\endcsname~\csname the#1\endcsname.} #2\par}}
+\hypersetup{pdftitle={Week 7: Average attack rates with changing probabilities and correlated noise},pdfauthor={}}
+\begin{document}
+\raggedright
+{\LARGE\bfseries Week 7: Estimating the average attack rate\par}
+{\small Progress report \quad$\vert$\quad 18 November 2026\par}
+
+\section*{Aim}
+Can we estimate the average attack probability when the attack chance
+changes and trust noise is correlated across rounds? In Case 4 with the
+original trust-score means, the average SuMPE estimate after 2,000 observations
+was 0.5125 versus a target of 0.50, but individual estimates still varied.
+
+\section*{Four controlled cases}
+AR(1) stands for first-order autoregressive. Here it means that each
+round's trust noise carries over part of the previous round's noise and
+adds fresh random noise.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule Attack probability & Independent noise & AR(1) noise \\
+\midrule
+Fixed at 0.5 & Case 1 & Case 3 \\
+Changing: $0.8\to0.2\to0.5$ & Case 2 & Case 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Case 4 takes the probability schedule from Case 2 and the noise process
+from Case 3. The chance of an attack changes, but attack actions are still
+drawn independently of each other and of the noise.
+
+We use $H$ for the distribution of trust scores without an attack and $G$
+for the distribution of trust scores during an attack. Each history has
+2,000 trust observations from one agent. We generate 20 independent
+blocks per $H/G$ pair; the four cases are paired within each block.
+
+\section*{One model for all four cases}
+Let $A_t=1$ mean an attack in round $t$, and let $p_t$ be its probability.
+For the changing-rate cases, the three phases last 667, 667 and 666 rounds.
+\[
+A_t\sim\operatorname{Bernoulli}(p_t),\qquad Z_1\sim N(0,1),\qquad
+Z_t=\rho Z_{t-1}+\sqrt{1-\rho^2}\,\epsilon_t,\quad
+\epsilon_t\overset{\mathrm{iid}}{\sim}N(0,1)\quad(t\ge2).
+\]
+The noise $Z_t$ is independent of the attack labels. We use $\rho=0$
+for independent noise and $\rho=0.8$ for AR(1), giving $0.6\epsilon_t$
+as the fresh noise term. The noise variance is one in both cases \cite{ar1}.
+\[
+\alpha_t=\operatorname{clip}(\mu_{A_t}+0.14Z_t,0,1),
+\qquad \mu_0=\mu_H,\quad\mu_1=\mu_G.
+\]
+The pairs $(\mu_H,\mu_G)$ are $(0.63,0.52)$, $(0.70,0.30)$ and $(0.80,0.30)$,
+with means specified before clipping. SuMPE \cite{sumpe}, histogram MLE and
+calibrated CDF use labeled $H/G$ calibration. Original MPE uses only the
+mixture and reference $H$. The reference and calibration samples each have
+4,000 scores and are separate from evaluation. No method sees the true
+rates or evaluation labels.
+
+\clearpage
+\section*{1. The target is a cumulative average}
+At checkpoint $n$, the target is the average probability used so far:
+\[
+\bar p_n=\frac{1}{n}\sum_{t=1}^n p_t.
+\]
+This differs from the current probability $p_t$ and the realized attack
+fraction $n^{-1}\sum_{t=1}^n A_t$. The final target is 0.5 in all four cases.
+\begin{center}
+\includegraphics[width=0.96\linewidth]{images/01_four_case_paths.png}
+\captionof{figure}{Current-gap setup, history 0 in every case. The panels
+show $p_t$, the cumulative target, the realized attack fraction and three
+estimates. Shading is an external pointwise confidence set for independent
+observations only. Cases 3 and 4 have no confidence shading. Gaps are failures.}
+\end{center}
+At each checkpoint, we use all trust observations collected so far. We evaluate them against
+$\bar p_n$, not against the jumps in $p_t$. The same history index was
+chosen in advance for all panels.
+
+\clearpage
+\section*{2. Accuracy across histories}
+{\small\textbf{Estimated SuMPE; $H/G$ means 0.63/0.52; 2,000 observations;
+20 histories per case. Target: 0.5.}\par}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Case & Mean estimate & MAE & SD & Successful \\
+\midrule
+1 --- Fixed rate + independent noise & 0.5140 & 0.0281 & 0.0328 & 20/20 \\
+2 --- Changing rate + independent noise & 0.5210 & 0.0359 & 0.0427 & 20/20 \\
+3 --- Fixed rate + AR(1) noise & 0.5126 & 0.0629 & 0.0820 & 20/20 \\
+4 --- Changing rate + AR(1) noise & 0.5125 & 0.0539 & 0.0639 & 20/20 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Final estimated SuMPE results for the four main cases.}
+\end{center}
+MAE is the mean absolute error from $\bar p_n$. SD measures variation
+between histories. A mean close to 0.5 can therefore hide substantial
+individual-history error.
+
+At 2,000 observations, correlated noise showed a clearer effect on error
+than the change in attack probability. With AR(1) noise already present,
+we did not find a clear difference in final error between the fixed and
+changing rates. Supplement C gives the paired comparisons by method.
+
+{\small\textbf{Case 4; $H/G$ means 0.63/0.52; 2,000 observations; 20 histories.}\par}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Method & Mean estimate & MAE & SD & Successful \\
+\midrule
+Estimated SuMPE & 0.5125 & 0.0539 & 0.0639 & 20/20 \\
+Histogram MLE & 0.4909 & 0.0590 & 0.0698 & 20/20 \\
+Calibrated CDF & 0.4930 & 0.0613 & 0.0723 & 20/20 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The three calibrated estimators in the combined case.
+They receive the same observations and calibration samples.}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{images/02_error_and_variation.png}
+\captionof{figure}{Estimated SuMPE in the current-gap setup. MAE and SD are
+shown only when at least five histories had successful estimates. The
+bottom panel shows all success counts; at $n=100$, Cases 1--4 had
+17/20, 2/20, 10/20, 5/20 successful estimates, respectively.}
+\end{center}
+{\small The run retains all 24,000 checkpoint estimates, including 401 SuMPE failures. Errors and SD use successful outputs; failures are counted, not replaced. The full failure records remain available.\par}
+
+\clearpage
+\section*{3. Where is dependence introduced?}
+\begin{center}
+\includegraphics[width=\linewidth]{images/03_noise_and_attack_labels.png}
+\captionof{figure}{\textbf{Left:} With AR(1), noise is more strongly related
+between nearby rounds. \textbf{Right:} Attack actions in Cases 1 and 3 show
+little correlation between rounds. In Case 3, the dependence comes from
+the noise, not the attack actions.
+``Rounds apart'' is the distance between the rounds being compared.
+A value near zero means little correlation at that distance.
+Curves average 20 current-gap histories.}
+\end{center}
+The fixed-probability control and AR(1) case have exactly the same attack
+labels, so the right panel shows one shared curve. Their noise differs,
+which explains the two curves on the left.
+
+Case 4 uses exactly the same AR(1) noise as Case 3 and exactly the same
+attack labels as Case 2. Its labels remain independent, even though their
+probabilities change. We do not use the raw sample correlation of changing-rate
+labels as evidence of dependence: a changing mean can itself create a pattern
+in that plot. AR(1) correlation and lag are described in \cite{ar1}.
+
+\section*{4. Uncertainty and interpretation}
+For the independent cases, the external confidence set combines a finite-grid
+Hoeffding bound \cite{hoeffding} for evaluation with DKW bounds \cite{massart}
+for independent calibration. This construction targets $\bar p_n$ at each
+fixed checkpoint. It allows independent, non-identically distributed
+evaluation observations. It is not an interval returned by SuMPE or a band
+that is guaranteed to cover at all checkpoints at once.
+
+That independence argument does not apply to Cases 3 and 4. We leave their
+primary confidence sets unavailable and do not add a new 95\% claim.
+The old i.i.d.-DKW calculation is stored only as a diagnostic. Intervals
+for mean output across independent histories are a different quantity:
+they do not give uncertainty about one agent's rate or remove bias.
+
+The calibrated methods' mean estimates remain close to the target in these experiments,
+but the table and error curves show the limits of that statement.
+Correlated noise can affect individual-history accuracy much more than
+the final mean suggests.
+The numerical comparison concerns these distributions, this schedule and
+this dependence model; it does not establish convergence or a universal
+ordering of the four cases. Twenty histories are an initial study, not
+a strong test of rare errors. No allocation game or adaptive attack is run.
+
+\clearpage
+\begin{thebibliography}{9}
+\small
+\bibitem{sumpe} Yilun Zhu, Aaron Fjeldsted, Darren Holland, George Landon,
+Azaree Lintereur, and Clayton Scott (2023).
+Mixture Proportion Estimation Beyond Irreducibility.
+In \emph{Proceedings of the 40th International Conference on Machine Learning},
+\emph{Proceedings of Machine Learning Research}, 202, pp.~42962--42982.
+\url{https://proceedings.mlr.press/v202/zhu23c.html}.
+
+\bibitem{hoeffding} Wassily Hoeffding (1963).
+Probability Inequalities for Sums of Bounded Random Variables.
+\emph{Journal of the American Statistical Association}, 58(301), pp.~13--30.
+\url{https://doi.org/10.1080/01621459.1963.10500830}.
+
+\bibitem{massart} Pascal Massart (1990).
+The Tight Constant in the Dvoretzky--Kiefer--Wolfowitz Inequality.
+\emph{The Annals of Probability}, 18(3), pp.~1269--1283.
+\url{https://doi.org/10.1214/aop/1176990746}.
+
+\bibitem{ar1} The Pennsylvania State University, Department of Statistics (n.d.).
+Time Series Basics, Section 1.2: Sample ACF and Properties of AR(1) Model.
+\emph{STAT 510: Applied Time Series Analysis}, online course notes.
+\url{https://online.stat.psu.edu/stat510/Lesson01}.
+Accessed 16 November 2026.
+
+\bibitem{markov} David Aldous and James Allen Fill (2002; recompiled 2014).
+\emph{Reversible Markov Chains and Random Walks on Graphs}.
+Unfinished monograph, Chapter 2, General Markov Chains.
+\url{https://www.stat.berkeley.edu/~aldous/RWG/book.html}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Supplement A. Other distribution pairs}
+All entries use 2,000 observations and 20 attempted histories per cell;
+the final target is 0.5. Error summaries are conditional on success.
+SuMPE, histogram MLE and CDF use labeled calibration. Original MPE uses
+only the mixture and reference $H$, so its calibration information differs.
+For reference, original MPE in the current-gap combined case has mean 0.3016, MAE 0.2068, SD 0.1128, and 20/20 successful outputs. The near-target mean statement in the main text concerns the three calibrated methods, not this reference-only comparator.
+
+\begingroup\small
+\textbf{$H/G$ mean parameters 0.70/0.30.}
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule Case & Method & Mean & MAE & SD & Successful \\
+\midrule
+Case 1 & SuMPE & 0.5174 & 0.0229 & 0.0362 & 20/20 \\
+Case 1 & Hist. MLE & 0.5007 & 0.0121 & 0.0147 & 20/20 \\
+Case 1 & CDF & 0.5007 & 0.0120 & 0.0147 & 20/20 \\
+Case 1 & Original MPE & 0.4575 & 0.0540 & 0.0424 & 20/20 \\
+Case 2 & SuMPE & 0.5198 & 0.0223 & 0.0277 & 20/20 \\
+Case 2 & Hist. MLE & 0.5014 & 0.0083 & 0.0108 & 20/20 \\
+Case 2 & CDF & 0.5015 & 0.0085 & 0.0110 & 20/20 \\
+Case 2 & Original MPE & 0.4479 & 0.0555 & 0.0346 & 20/20 \\
+Case 3 & SuMPE & 0.5256 & 0.0314 & 0.0322 & 20/20 \\
+Case 3 & Hist. MLE & 0.5023 & 0.0143 & 0.0194 & 20/20 \\
+Case 3 & CDF & 0.5024 & 0.0154 & 0.0215 & 20/20 \\
+Case 3 & Original MPE & 0.4803 & 0.0420 & 0.0495 & 20/20 \\
+Case 4 & SuMPE & 0.5262 & 0.0299 & 0.0331 & 20/20 \\
+Case 4 & Hist. MLE & 0.5016 & 0.0114 & 0.0180 & 20/20 \\
+Case 4 & CDF & 0.5021 & 0.0136 & 0.0199 & 20/20 \\
+Case 4 & Original MPE & 0.4643 & 0.0475 & 0.0412 & 20/20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{$H/G$ mean parameters 0.80/0.30.}
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule Case & Method & Mean & MAE & SD & Successful \\
+\midrule
+Case 1 & SuMPE & 0.5119 & 0.0175 & 0.0192 & 20/20 \\
+Case 1 & Hist. MLE & 0.5034 & 0.0098 & 0.0114 & 20/20 \\
+Case 1 & CDF & 0.5039 & 0.0098 & 0.0116 & 20/20 \\
+Case 1 & Original MPE & 0.4623 & 0.0444 & 0.0359 & 20/20 \\
+Case 2 & SuMPE & 0.5173 & 0.0218 & 0.0300 & 20/20 \\
+Case 2 & Hist. MLE & 0.4992 & 0.0077 & 0.0091 & 20/20 \\
+Case 2 & CDF & 0.4998 & 0.0077 & 0.0085 & 20/20 \\
+Case 2 & Original MPE & 0.4660 & 0.0425 & 0.0337 & 20/20 \\
+Case 3 & SuMPE & 0.5289 & 0.0326 & 0.0332 & 20/20 \\
+Case 3 & Hist. MLE & 0.5033 & 0.0109 & 0.0123 & 20/20 \\
+Case 3 & CDF & 0.5044 & 0.0151 & 0.0177 & 20/20 \\
+Case 3 & Original MPE & 0.4766 & 0.0361 & 0.0379 & 20/20 \\
+Case 4 & SuMPE & 0.5216 & 0.0258 & 0.0263 & 20/20 \\
+Case 4 & Hist. MLE & 0.4992 & 0.0082 & 0.0102 & 20/20 \\
+Case 4 & CDF & 0.5003 & 0.0128 & 0.0157 & 20/20 \\
+Case 4 & Original MPE & 0.4733 & 0.0374 & 0.0351 & 20/20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+Changing the separation can change the relative error of the four cases.
+The current-gap comparison alone should not be treated as a general ranking.
+
+\clearpage
+\section*{Supplement B. Markov attack labels}
+This is the separate Week 6 extension, not the fourth main case.
+Here $P(A_t=1\mid A_{t-1}=1)=0.9$ and
+$P(A_t=1\mid A_{t-1}=0)=0.1$, with
+$A_1\sim\operatorname{Bernoulli}(0.5)$ and independent observation noise.
+Stationary initialization keeps the marginal attack probability at 0.5
+\cite{markov}. The conditional transition probabilities are not the target.
+
+The Markov data below are reused from Week 6; no new Markov-label experiment
+was run for Week 7. The independent and AR(1) controls use the matched Week 7
+replications. All rows describe estimated SuMPE, $H/G$ means 0.63/0.52,
+2,000 observations and 20 histories.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Case & Mean estimate & MAE & SD & Successful \\
+\midrule
+Case 1 & 0.5140 & 0.0281 & 0.0328 & 20/20 \\
+Case 3 & 0.5126 & 0.0629 & 0.0820 & 20/20 \\
+Markov attack labels & 0.5198 & 0.0457 & 0.0525 & 20/20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{images/S1_markov_dependence.png}
+\captionof{figure}{Supplementary mechanism check. Left: noise correlation.
+Right: correlation of attack actions. A value near zero means little
+correlation at that distance. Markov labels show persistence in actions,
+whereas AR(1) introduces persistence in noise. Neither panel measures
+estimation accuracy.}
+\end{center}
+Matching the underlying lag-one correlation at 0.8 does not match the
+correlation in trust observations or their effective sample sizes.
+No primary dependent-sample confidence set is claimed for either model.
+The Markov extension is useful context, but it does not replace the combined
+changing-probability/AR(1)-noise experiment.
+
+\clearpage
+\section*{Supplement C. Paired differences in final error}
+Each comparison uses the same 20 paired histories at 2,000 observations
+with $H/G$ means 0.63/0.52. For each pair, we subtract the second case's
+absolute error from the first case's absolute error. A positive mean
+difference means more error in the first case.
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule Method & Comparison & Mean difference & Paired 95\% interval \\
+\midrule
+Estimated SuMPE & Case 3 $-$ Case 1 & $0.0348$ & $[0.0082,\ 0.0615]$ \\
+Estimated SuMPE & Case 4 $-$ Case 2 & $0.0180$ & $[-0.0027,\ 0.0388]$ \\
+Estimated SuMPE & Case 2 $-$ Case 1 & $0.0078$ & $[-0.0024,\ 0.0180]$ \\
+Estimated SuMPE & Case 4 $-$ Case 3 & $-0.0090$ & $[-0.0317,\ 0.0136]$ \\
+Histogram MLE & Case 3 $-$ Case 1 & $0.0331$ & $[0.0195,\ 0.0467]$ \\
+Histogram MLE & Case 4 $-$ Case 2 & $0.0358$ & $[0.0239,\ 0.0477]$ \\
+Histogram MLE & Case 2 $-$ Case 1 & $-0.0009$ & $[-0.0051,\ 0.0032]$ \\
+Histogram MLE & Case 4 $-$ Case 3 & $0.0017$ & $[-0.0025,\ 0.0059]$ \\
+Calibrated CDF & Case 3 $-$ Case 1 & $0.0365$ & $[0.0222,\ 0.0507]$ \\
+Calibrated CDF & Case 4 $-$ Case 2 & $0.0376$ & $[0.0258,\ 0.0494]$ \\
+Calibrated CDF & Case 2 $-$ Case 1 & $-0.0007$ & $[-0.0049,\ 0.0035]$ \\
+Calibrated CDF & Case 4 $-$ Case 3 & $0.0004$ & $[-0.0037,\ 0.0045]$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Differences in mean absolute error. The paired Student-$t$
+intervals are approximate and are reported separately for each comparison.}
+\end{center}
+
+For SuMPE, Case 4 had lower observed MAE than Case 3, but the interval
+allows either a decrease or an increase in mean error. Comparing Cases 4
+and 2 gives clearer evidence of higher error for histogram MLE and calibrated
+CDF; the corresponding SuMPE interval includes zero.
+
+These intervals describe differences in average error across independent
+paired blocks. They are not confidence sets for an individual agent's
+attack probability. We still do not have a validated confidence set for
+the attack rate in Cases 3 and 4.
+\end{document}

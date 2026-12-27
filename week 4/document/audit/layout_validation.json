@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-13",
+  "status": "passed",
+  "week": "week 4",
+  "layout": {
+    "code": "code/week 4",
+    "output": "output/week 4",
+    "docs": "docs/week 4"
+  },
+  "historical_files_preserved_sha256": 78,
+  "historical_output_files_preserved_sha256": 58,
+  "core_bytes_unchanged": true,
+  "unit_tests_passed": 33,
+  "standalone_unit_tests_passed": 33,
+  "validators": {
+    "layout_default_validation.json": {
+      "status": "passed",
+      "runs": 40,
+      "completed_rounds_across_runs": 80000,
+      "rows_per_agent_table": 1120000,
+      "observations_per_agent_min": 2000,
+      "observations_per_agent_max": 2000,
+      "max_beta_sum_error": 0.0,
+      "max_round_budget_error": 1.1102230246251565e-16,
+      "excluded_agent_rounds_checked": 159943,
+      "excluded_nonzero_allocation_rows": 0,
+      "ground_truth_columns_in_observations": false
+    },
+    "layout_smoke_validation.json": {
+      "status": "passed",
+      "runs": 4,
+      "completed_rounds_across_runs": 80,
+      "rows_per_agent_table": 1120,
+      "observations_per_agent_min": 20,
+      "observations_per_agent_max": 20,
+      "max_beta_sum_error": 0.0,
+      "max_round_budget_error": 1.1102230246251565e-16,
+      "excluded_agent_rounds_checked": 174,
+      "excluded_nonzero_allocation_rows": 0,
+      "ground_truth_columns_in_observations": false
+    }
+  },
+  "old_outputs_recomputed": false,
+  "historical_metadata_unchanged": true,
+  "source_changes": "default output routing only; project_paths.py is local to each week",
+  "README_changes": "updated working-directory instructions and links"
+}

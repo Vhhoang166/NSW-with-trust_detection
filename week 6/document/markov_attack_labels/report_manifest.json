@@ -1,0 +1,14 @@
+{
+  "generator_sha256": "6ba8a51fa168033837c804f6bce03904c26efbe7239777e047cae124f42a2007",
+  "figures": [
+    "01_markov_target_and_estimates",
+    "02_markov_mae_over_observations",
+    "03_markov_dependence_location"
+  ],
+  "inputs_sha256": {
+    "metadata.json": "2990fc1cb6b55be0bb354e408dbbc41f2ca24f38099e1a7ca9c5abf5257a16ab",
+    "rate_estimates.csv": "68370bfbf52a9530873449a9ca0d2fd1c1547349a97a0c539bb119f124216d13",
+    "comparison_summary.csv": "21a3720004adead74a8fe8d2d3cb4798c3d2d0e75dab69bee1833441329ce66d",
+    "coverage_validation.csv": "7f58b3da026c441d62647ca3508d7c85c0a1ec093e0f02348bb3a827089b25ec"
+  }
+}

@@ -1,0 +1,9 @@
+test_all_nine_frozen_nodes_match_on_this_python_version (test_ast_fingerprint.ASTFingerprintTests.test_all_nine_frozen_nodes_match_on_this_python_version) ... ok
+test_comments_whitespace_and_locations_do_not_change_hash (test_ast_fingerprint.ASTFingerprintTests.test_comments_whitespace_and_locations_do_not_change_hash) ... ok
+test_empty_fields_and_field_order_do_not_change_hash (test_ast_fingerprint.ASTFingerprintTests.test_empty_fields_and_field_order_do_not_change_hash) ... ok
+test_meaningful_changes_still_change_hash (test_ast_fingerprint.ASTFingerprintTests.test_meaningful_changes_still_change_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK

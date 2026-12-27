@@ -1,0 +1,44 @@
+\section*{2. Where the past matters in our setting}
+With the message check, all malicious neighbors are dropped at round 20,000 in our runs, but the result stays at 91--94\%. We computed its
+long-run estimate again, this time without the old shared values.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Relay, detect + check: long-run estimate (\%) & A & B & C\\
+\midrule
+Keep old values & \LimitCheckKeepA & \LimitCheckKeepB & \LimitCheckKeepC\\
+Erase old values & \LimitCheckEraseA & \LimitCheckEraseB & \LimitCheckEraseC\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} Correct decisions with and without old values.\par}
+
+\textbf{What happens.} Early on, an honest agent X believes a lie, then drops its good neighbors by mistake. It keeps the lie and
+keeps sending it. Its honest neighbor Y sees that X is wrong and drops X, and X drops Y for the same reason. Neither can
+correct the other.
+
+\textbf{Forget.} We changed one thing: an agent with no neighbor left to listen to has no value, instead of its old one.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Network A} & \multicolumn{2}{c}{Network B} & \multicolumn{2}{c}{Network C}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Trust & Old values & 2,000 & 20,000 & 2,000 & 20,000 & 2,000 & 20,000\\
+\midrule
+\FixRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 3.} Relay: correct decisions (\%) at rounds 2,000 and 20,000.\par}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Forget fixes the message check,} but shows no clear improvement over detect alone at round 20,000 (difference \VsDetectLateA,
+\VsDetectLateB{} and \VsDetectLateC\pp).
+\item \textbf{With detect alone, forget does not help.} Agents do not get stuck there, and an old value is often correct.
+\item \textbf{Clearing all shared values every \RestartEvery{} rounds} works about as well as forget, but many agents have no
+estimate for a few rounds after each clearing.
+\item \textbf{Most lies come through honest agents.} At round 500, they passed on \SecondHandA, \SecondHandB{} and \SecondHandC\% of the lies
+left in the shared values (relay, detect). Taking back only what a liar sent directly is not enough.
+\end{itemize}

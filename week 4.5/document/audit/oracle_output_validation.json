@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "rate_checkpoint_rows": 28,
+  "runs": 1,
+  "paired_observation_streams_identical": true,
+  "completed_rounds_across_runs": 250,
+  "rows_per_agent_table": 3500,
+  "observations_per_agent_min": 250,
+  "observations_per_agent_max": 250,
+  "max_beta_sum_error": 0.0,
+  "max_round_budget_error": 0.0,
+  "excluded_agent_rounds_checked": 204,
+  "excluded_nonzero_allocation_rows": 0,
+  "ground_truth_columns_in_observations": false
+}

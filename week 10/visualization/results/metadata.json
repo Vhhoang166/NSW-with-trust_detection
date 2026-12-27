@@ -1,0 +1,461 @@
+{
+  "trials": 100,
+  "rounds": 2000,
+  "seed": 20261214,
+  "epsilon": 0.05,
+  "discrepancy": 0.2,
+  "epsilon_sweep": [
+    0.03,
+    0.08,
+    0.1
+  ],
+  "forget": [
+    1.0,
+    0.995,
+    0.99
+  ],
+  "sleeper": {
+    "agent": "M1",
+    "switch": 1000,
+    "rate": 0.3
+  },
+  "trust_model": {
+    "mean_no_attack": 0.63,
+    "mean_attack": 0.52,
+    "sd": 0.14,
+    "calibration_per_class": 4000,
+    "calibration": "own sample per agent"
+  },
+  "lies": {
+    "about_legitimate": 0.5,
+    "about_malicious": 0.0
+  },
+  "rules": {
+    "one_hop": [
+      "one_hop",
+      1.0
+    ],
+    "relay": [
+      "relay",
+      1.0
+    ],
+    "relay_smooth_0.05": [
+      "relay",
+      0.05
+    ],
+    "relay_closer": [
+      "closer",
+      1.0
+    ]
+  },
+  "trusts": [
+    "detect",
+    "check",
+    "oracle",
+    "none"
+  ],
+  "networks": {
+    "A": {
+      "labels": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "malicious": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "edges": [
+        [
+          "T1",
+          "T2"
+        ],
+        [
+          "T1",
+          "T3"
+        ],
+        [
+          "T1",
+          "M3"
+        ],
+        [
+          "T2",
+          "M1"
+        ],
+        [
+          "T2",
+          "M2"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T3",
+          "M4"
+        ],
+        [
+          "T3",
+          "M5"
+        ],
+        [
+          "T4",
+          "M5"
+        ],
+        [
+          "M1",
+          "M2"
+        ],
+        [
+          "M4",
+          "M5"
+        ]
+      ]
+    },
+    "B": {
+      "labels": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "malicious": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "edges": [
+        [
+          "T1",
+          "T2"
+        ],
+        [
+          "T1",
+          "T8"
+        ],
+        [
+          "T1",
+          "M1"
+        ],
+        [
+          "T2",
+          "T3"
+        ],
+        [
+          "T2",
+          "M1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T3",
+          "M2"
+        ],
+        [
+          "T4",
+          "T5"
+        ],
+        [
+          "T5",
+          "T6"
+        ],
+        [
+          "T5",
+          "M3"
+        ],
+        [
+          "T6",
+          "T7"
+        ],
+        [
+          "T6",
+          "M3"
+        ],
+        [
+          "T7",
+          "T8"
+        ],
+        [
+          "T7",
+          "M4"
+        ],
+        [
+          "M1",
+          "M3"
+        ],
+        [
+          "M2",
+          "M4"
+        ]
+      ]
+    },
+    "C": {
+      "labels": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "malicious": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rates": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.08,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "edges": [
+        [
+          "T1",
+          "T8"
+        ],
+        [
+          "T1",
+          "M2"
+        ],
+        [
+          "T2",
+          "T12"
+        ],
+        [
+          "T2",
+          "M5"
+        ],
+        [
+          "T2",
+          "M6"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T3",
+          "T6"
+        ],
+        [
+          "T3",
+          "T7"
+        ],
+        [
+          "T4",
+          "T7"
+        ],
+        [
+          "T4",
+          "T8"
+        ],
+        [
+          "T4",
+          "T10"
+        ],
+        [
+          "T4",
+          "T12"
+        ],
+        [
+          "T4",
+          "M4"
+        ],
+        [
+          "T5",
+          "T7"
+        ],
+        [
+          "T5",
+          "M1"
+        ],
+        [
+          "T5",
+          "M2"
+        ],
+        [
+          "T6",
+          "T8"
+        ],
+        [
+          "T7",
+          "T9"
+        ],
+        [
+          "T7",
+          "T12"
+        ],
+        [
+          "T9",
+          "M3"
+        ],
+        [
+          "T10",
+          "T11"
+        ],
+        [
+          "T10",
+          "M5"
+        ],
+        [
+          "T11",
+          "M6"
+        ],
+        [
+          "T12",
+          "M2"
+        ],
+        [
+          "M1",
+          "M5"
+        ],
+        [
+          "M1",
+          "M6"
+        ],
+        [
+          "M2",
+          "M5"
+        ],
+        [
+          "M4",
+          "M6"
+        ],
+        [
+          "M5",
+          "M6"
+        ]
+      ]
+    }
+  },
+  "timings_seconds": {
+    "fixed_A": 136.8,
+    "fixed_B": 273.0,
+    "fixed_C": 483.7,
+    "exact_A": 67.9,
+    "exact_B": 140.7,
+    "exact_C": 337.1,
+    "epsilon_0.03": 166.0,
+    "epsilon_0.08": 165.0,
+    "epsilon_0.10": 145.5,
+    "sleeper_forget_1": 56.3,
+    "sleeper_forget_0.995": 59.5,
+    "sleeper_forget_0.99": 58.0
+  },
+  "total_seconds": 2089.5,
+  "python": "3.13.2",
+  "numpy": "2.3.4",
+  "sha256": {
+    "epsilon_0.03.npz": "c09b4067b15e66810c7af0e09fae7fd9a5d2297fab34878366b103ab7b72a845",
+    "epsilon_0.08.npz": "846c8490223c8f2a02dd7e23457e55b7204b99214b6b61d91c7f0d1c1d2505d3",
+    "epsilon_0.10.npz": "c92467062c7be9f172eff9cd51fb558a6462579ff42735fe5ee427b5dea9dfaf",
+    "exact_A.npz": "b186e39479cc6989c5a9448073af645ab33d80706a34b5b8d0ec88389bbebffa",
+    "exact_B.npz": "a7d6cce50d5eedf5174efb0831103d74a8460397f069043804bdfa48de3a54c1",
+    "exact_C.npz": "08f831ee89167038cd41818c72dff47e33b57e75edd07a855c2e74f48567ce5d",
+    "fixed_A.npz": "7c40dcc493ef99b05e9db32f61f2b8fa50091d8cbf918475d2635549e76c76e4",
+    "fixed_B.npz": "6d0f515a828e208cb938f572b7f58521c9315546cfdf971e7e07713cb4ab4efb",
+    "fixed_C.npz": "42028332cc6100c057517d9e0e52e7ee4dfeb61cf5ac4217a76dbd343cb359f8",
+    "sleeper_forget_0.99.npz": "77d515b3845fc8846ca3919394c0b7b5e03e9b66c92e2d45926d1cc301bfc804",
+    "sleeper_forget_0.995.npz": "cedcacc608d76f24d9f8450375047b48d8167dcd5552e3ffb1f9ed0c2d29f1c0",
+    "sleeper_forget_1.npz": "18a54637671efd703670421025963bb3cfbd2fda07b1e3d316e4d420800e1094"
+  }
+}

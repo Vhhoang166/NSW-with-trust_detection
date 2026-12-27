@@ -1,0 +1,9 @@
+Week 4.5 Part 2: 250 rounds, 1 trial(s), 1 attack(s), 5 control mode(s)
+Frozen calibration thresholds: {'original_mpe': 0.19, 'sumpe_estimated': 0.19999999999999996, 'sumpe_oracle': 0.22999999999999998}
+Rate benchmark completed before NSW allocation comparison
+byzantine          none     NSW=3.1494
+byzantine          detector NSW=4.2078
+byzantine          original_mpe NSW=3.1857
+byzantine          sumpe_estimated NSW=3.3142
+byzantine          oracle   NSW=4.3695
+Results and figures: /Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4.5/outputs_smoke

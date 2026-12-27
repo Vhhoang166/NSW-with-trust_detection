@@ -1,0 +1,700 @@
+[
+  {
+    "from": "code/week 4.5/outputs_oracle_gate_check",
+    "to": "output/week 4.5/outputs_oracle_gate_check",
+    "files": [
+      {
+        "relative": "07_truthful_report_control.png",
+        "sha256": "faec8ce6278a006ee2cb9da30676d57bb25d7d14161a02777f84bb8109c406f7"
+      },
+      {
+        "relative": "rate_checkpoints.csv",
+        "sha256": "922b35c069f43c2469c98f0bc575acf64227e1f86d03a5863f797f821f6ceb25"
+      },
+      {
+        "relative": "agent_trace.csv",
+        "sha256": "d3607f086d98e2b91785c45fb05d72b71a48e3bc63c8640c84346f7af85dd3dd"
+      },
+      {
+        "relative": "online_progress.csv",
+        "sha256": "70e4c8eff59b0ea8edc0924af6a34ce832c7438616dafd58449fb77a9c86ab52"
+      },
+      {
+        "relative": "ground_truth.csv",
+        "sha256": "57d8c93c9992ba544803f0f1cec97acb438ffde5c184481d2a051ebda8463212"
+      },
+      {
+        "relative": "run_metadata.json",
+        "sha256": "0206c5c92333415d76165aa2823cafb15350d291178510bc9ad2af11a271a8ae"
+      },
+      {
+        "relative": "02_malicious_allocation_by_gate.png",
+        "sha256": "3df9f1d6fd673210edea6229f83774a1d4dc19a773ba2e659e2a72f512363281"
+      },
+      {
+        "relative": "trial_summary.csv",
+        "sha256": "dd4c85be8d23fb5498e19841cd4f58c6f755a23cf53bb8af090491bd204122a9"
+      },
+      {
+        "relative": "rate_evaluation.csv",
+        "sha256": "1fdb29324efccb053d4b7e2732e19447d0c0c861707bc29568ec376aecabb1f0"
+      },
+      {
+        "relative": "10_checkpoint_attack_rates.png",
+        "sha256": "580275c7a6d3755e4691a2de737ef53aefc74b5cacc43a68a493d67b913739f5"
+      },
+      {
+        "relative": "04_final_allocation_performance.png",
+        "sha256": "eed840ca2bee4fb4cfdd7ee7bd852e8c2023b6dde446af00b39de49dc8fa2b28"
+      },
+      {
+        "relative": "01_nsw_ratio_by_gate.png",
+        "sha256": "53bcd7cc56d37a1918f7fe5f94946c6ca71a0304327a32af656ec25dc97760b0"
+      },
+      {
+        "relative": "09_rate_benchmark.png",
+        "sha256": "479ae28a2b42bda17a69ee9b90d9d9a79965075334a785e8ea7801a22ef45760"
+      },
+      {
+        "relative": "05_detection_milestones_by_trial.png",
+        "sha256": "499dd5e3f212e0fefe2201694f8ab0639a783a831b8ac483e42b20ab7421e791"
+      },
+      {
+        "relative": "observations.csv",
+        "sha256": "da8743b2da00dad5885cc530a26f336b83ac002d12f9de42a495b24d4e46216a"
+      },
+      {
+        "relative": "calibration/threshold_trials.csv",
+        "sha256": "2e22c2747b02b4c696d2395a38caaf16627a21cc3b21ae33f1e7bd71119856db"
+      },
+      {
+        "relative": "calibration/acceptance_model.json",
+        "sha256": "bcc0ecf2111aa175dd584c534608c29374bcc55f24544da624763480277a2e71"
+      },
+      {
+        "relative": "calibration/thresholds.json",
+        "sha256": "33e2c2cece15b4604463879f6a5c377b88fadabd8028fd339ef3b8968f8bcd50"
+      },
+      {
+        "relative": "calibration/calibration_samples.csv",
+        "sha256": "c39084cd2874d281aeee4d515c4c54eb55ac69a2239f06e8a44f89dc6eb13a3d"
+      },
+      {
+        "relative": "rate_benchmark/metadata.json",
+        "sha256": "0d9f749c1d4bee1efe646969ffebb507c0cf49b9d4af5801905500b705609507"
+      },
+      {
+        "relative": "rate_benchmark/rate_summary.csv",
+        "sha256": "64f361e9ec1962246e32ac8af14774cb59b5be74f9fe6c6239e4bc4c4b30f529"
+      },
+      {
+        "relative": "rate_benchmark/rate_estimates.csv",
+        "sha256": "e103b4667b1f8d4445c0ce25f0d322af41fa48f8c7d4c03531df3c7500431c23"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4.5/outputs_revision_checks",
+    "to": "output/week 4.5/outputs_revision_checks",
+    "files": [
+      {
+        "relative": "rate_checkpoints.csv",
+        "sha256": "a82de2d880b58d1c477de7c34eb95a22df8ead1697eb063bfe6fff6d73edaa50"
+      },
+      {
+        "relative": "14_matched_gate_start.png",
+        "sha256": "1e76a7fe1f5e2694bf856f9410c82d4299faf05bb94dd7c2db6981adc2589a54"
+      },
+      {
+        "relative": "13_expected_beta.png",
+        "sha256": "f0dd7072b2539cd3b7b5b23ab26839af5a193f95e2ed9949e9f9fe7a9b5cd418"
+      },
+      {
+        "relative": "agent_trace.csv",
+        "sha256": "7ba52070a7c182b435232e47926f4585c657637a093fe0de3afdeaf2f3f45011"
+      },
+      {
+        "relative": "03_detection_byzantine.png",
+        "sha256": "1100cb798ff5f5dbe26d7c2295f5db816077753bed2958b1cadfb0597fcdc70a"
+      },
+      {
+        "relative": "online_progress.csv",
+        "sha256": "d25b3d73d686820f30a9f412580a8e9515ff8ed0e0a6c2ed1a0baa18fabe19c9"
+      },
+      {
+        "relative": "ground_truth.csv",
+        "sha256": "e9703a72a4d4d070cf9f239b3bdfeb0d58c33afcc66b676a5755a976e1db40f4"
+      },
+      {
+        "relative": "latency_comparison.csv",
+        "sha256": "2a58287965c060889ad8d95f91216ffa2db1b1ccf1cbd2397c3941a8e7b7a040"
+      },
+      {
+        "relative": "run_metadata.json",
+        "sha256": "80b339d71f4c458ac4314582d3d92dabcf4d572a03f71259f899c0fa4eb471ac"
+      },
+      {
+        "relative": "02_malicious_allocation_by_gate.png",
+        "sha256": "05afddd36299dd6f901bbc0eb46c350d6e446335683c0ef98268362ad6fb3eb2"
+      },
+      {
+        "relative": "trial_summary.csv",
+        "sha256": "7f10b3f3005feac7d60c7bc845895c7bd04627cb46f71b79adf2dedf660345f2"
+      },
+      {
+        "relative": "rate_evaluation.csv",
+        "sha256": "d3bfc1b3acd4842422706b9dd5d19c58cc0f1801d2202c2cccd17d2d8cb1fd15"
+      },
+      {
+        "relative": "10_checkpoint_attack_rates.png",
+        "sha256": "77832637d3c8287c34f665d69c153f9d23555e10059c17bfe334de46861a0825"
+      },
+      {
+        "relative": "12_observation_histogram.png",
+        "sha256": "ae004f283213f28774016ecfa3c269d64502e7e2b7b21af123c2397c230c4572"
+      },
+      {
+        "relative": "expected_beta.csv",
+        "sha256": "ec397d90fba085e61ec6136287f704812f6e554f668aee5c76c333028d4ea8ea"
+      },
+      {
+        "relative": "unidentifiable_control.json",
+        "sha256": "b0b27d4189bc905377c45f3d890c315b237a2f387fae8e2a731eb7cc93cf2553"
+      },
+      {
+        "relative": "04_final_allocation_performance.png",
+        "sha256": "ad706fff95ede7b4851c9e587321690204d714aa0480acce1ac61081f4e27efb"
+      },
+      {
+        "relative": "01_nsw_ratio_by_gate.png",
+        "sha256": "1b616a12769761fd34f0aabbb137bd9b2af1c09d0223d67a549524d2d03834b3"
+      },
+      {
+        "relative": "unidentifiable_control.csv",
+        "sha256": "5e62812c0615c64943c90e0fc2279ce506d7bb733689d8f3a9930e4cb82e3ea5"
+      },
+      {
+        "relative": "06_central_beta_gap_threshold.png",
+        "sha256": "b073425e5224c726ce033e52aed1c4e8a68566569874e340f91ab2fcaa12c893"
+      },
+      {
+        "relative": "08_reported_vs_true_greedy_utility.png",
+        "sha256": "44de41e37fbc8aa8fbb74a0c2e1638c977190c89c10b1ecc9f3f6b324c3df444"
+      },
+      {
+        "relative": "11_cumulative_false_exclusions.png",
+        "sha256": "5bbb3e2cfa159944fa742566f9c6c923945bc252a0cbf6dc47ce0c4d72e2512d"
+      },
+      {
+        "relative": "observation_histogram.csv",
+        "sha256": "1032d62fcb22e332ec324ccf9d224df341f0b21f4034c5d0a611f34db726c209"
+      },
+      {
+        "relative": "paired_comparison.csv",
+        "sha256": "a95de6baf7a4328711e2d54a5821c067a176278938ab52f17889325c617394b3"
+      },
+      {
+        "relative": "09_rate_benchmark.png",
+        "sha256": "e4adf4baf5250da471b164dc700544423edab9567055b564c7a98b1bb6e62d1d"
+      },
+      {
+        "relative": "expectation_validation.json",
+        "sha256": "90a5a83cac04fc5c1abc842660b9abcdeb7bfaf6802d73b4225c7f12cefb949e"
+      },
+      {
+        "relative": "05_detection_milestones_by_trial.png",
+        "sha256": "bb99f313ce7b89bc3a1e4a1b738e72ec38f00daced690bf0bb5ff7584c310b29"
+      },
+      {
+        "relative": "observations.csv",
+        "sha256": "737542c29b35f7ee345b3288d2025e5787179206c461dd242ca2d0f2704435a0"
+      },
+      {
+        "relative": "matched_warmup/rate_checkpoints.csv",
+        "sha256": "82b72e54560696dd07c09123cb8bc87d7eb3311a580fb14ef515f05a3f2bbb2b"
+      },
+      {
+        "relative": "matched_warmup/agent_trace.csv",
+        "sha256": "965bd8075fcf426091777ec53bec433f6f9bea53e182d83b69585d3c82670dee"
+      },
+      {
+        "relative": "matched_warmup/03_detection_byzantine.png",
+        "sha256": "1100cb798ff5f5dbe26d7c2295f5db816077753bed2958b1cadfb0597fcdc70a"
+      },
+      {
+        "relative": "matched_warmup/online_progress.csv",
+        "sha256": "68866031304ae4e5b844e4d2dc90cd11dcc6f05a83ff7770e0dc0e9367b5ecce"
+      },
+      {
+        "relative": "matched_warmup/ground_truth.csv",
+        "sha256": "aa8ec4b47927ba4664b35ebd02ffa3f9bf30e79778f312295318a6d654a9310d"
+      },
+      {
+        "relative": "matched_warmup/run_metadata.json",
+        "sha256": "2298754959f2c16b627fb3ecd766c1e6d7c3625b77f4762f6cee88912d8114c1"
+      },
+      {
+        "relative": "matched_warmup/02_malicious_allocation_by_gate.png",
+        "sha256": "5f6fd85a491ae9334fb4f8276ecf4830dbf3f31767131c268121d657ceaaf338"
+      },
+      {
+        "relative": "matched_warmup/trial_summary.csv",
+        "sha256": "98423856bb84e71fb0135b66887f24eaf2c9b160c6b0709896972624f5cac636"
+      },
+      {
+        "relative": "matched_warmup/rate_evaluation.csv",
+        "sha256": "6ae83518e13b20513949a717d278b0764c5af5cb46cc46a84ade6ee2dc6f65cd"
+      },
+      {
+        "relative": "matched_warmup/10_checkpoint_attack_rates.png",
+        "sha256": "77832637d3c8287c34f665d69c153f9d23555e10059c17bfe334de46861a0825"
+      },
+      {
+        "relative": "matched_warmup/04_final_allocation_performance.png",
+        "sha256": "d7b7f8ff0dfe1565fc47a1992d9af0a5b5de196039560279cc34ebf4ea536e1b"
+      },
+      {
+        "relative": "matched_warmup/01_nsw_ratio_by_gate.png",
+        "sha256": "a65e66cce950d636021a422e79a369edbac76327e844af5d1d846ff4008aac54"
+      },
+      {
+        "relative": "matched_warmup/06_central_beta_gap_threshold.png",
+        "sha256": "b073425e5224c726ce033e52aed1c4e8a68566569874e340f91ab2fcaa12c893"
+      },
+      {
+        "relative": "matched_warmup/08_reported_vs_true_greedy_utility.png",
+        "sha256": "082155b513e88ea0e208495e23291e43ea9f9f7d5f26ba1965a3e2378f8fe440"
+      },
+      {
+        "relative": "matched_warmup/11_cumulative_false_exclusions.png",
+        "sha256": "cab2d7c650524241581bba465110f9bdf08ddca15b89ac626ae31beee4098d4a"
+      },
+      {
+        "relative": "matched_warmup/paired_comparison.csv",
+        "sha256": "01994c61b3982cf2f304675236d1c57ad916858d3fb12bd3cab2c018f7ad33d5"
+      },
+      {
+        "relative": "matched_warmup/05_detection_milestones_by_trial.png",
+        "sha256": "bb99f313ce7b89bc3a1e4a1b738e72ec38f00daced690bf0bb5ff7584c310b29"
+      },
+      {
+        "relative": "matched_warmup/observations.csv",
+        "sha256": "737542c29b35f7ee345b3288d2025e5787179206c461dd242ca2d0f2704435a0"
+      },
+      {
+        "relative": "calibration/threshold_trials.csv",
+        "sha256": "44d8e6fb4255dce224ef8d052d6513c30ef78e94b5ff45510a586930913fa873"
+      },
+      {
+        "relative": "calibration/acceptance_model.json",
+        "sha256": "4c6fe31850f64b3770d4ffa2c0ebfe1b926a0260cc91b5eee466604b37b0099b"
+      },
+      {
+        "relative": "calibration/thresholds.json",
+        "sha256": "3229d617cb84300f10e1f462f34b8c34202d1dd557175469bdfa7f85a61e4718"
+      },
+      {
+        "relative": "calibration/calibration_samples.csv",
+        "sha256": "6c5e29d604077afa3e9316654b11bf24e5df6a680348493f5b1d04fad041391b"
+      },
+      {
+        "relative": "rate_benchmark/negative_exposure_summary.csv",
+        "sha256": "ae6a7e43d2ef6bc15e0fb45f81ee79b7675591957c3efd0f6db1ea8aac3247a2"
+      },
+      {
+        "relative": "rate_benchmark/case_summary.csv",
+        "sha256": "5e232c408d98896f0140239f234f2453789842955126ad911f84f72a6347b258"
+      },
+      {
+        "relative": "rate_benchmark/negative_exposure_by_history.csv",
+        "sha256": "4a8436a595b4c5b5342e4153495b40a3e083c7c0070506b217405d5e558a800c"
+      },
+      {
+        "relative": "rate_benchmark/metadata.json",
+        "sha256": "5abfc687d30e1ca292732a8dd37e38b6709031ed220bbbf2993fe71dd1270cba"
+      },
+      {
+        "relative": "rate_benchmark/rate_summary.csv",
+        "sha256": "d9a0d70c7bdfa1dc335217ebdbf2ec9c11fdd77ba6ebcc1b1acae1c21fd277b1"
+      },
+      {
+        "relative": "rate_benchmark/rate_estimates.csv",
+        "sha256": "98514e19f5e7788a8e0fcaaab052eae730e3c94d771b1ba11962961f08d0a396"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4.5/outputs_smoke",
+    "to": "output/week 4.5/outputs_smoke",
+    "files": [
+      {
+        "relative": "07_truthful_report_control.png",
+        "sha256": "a17b38ba19552b7fc94920ab3c5361e3c6b66c5da8626cf1e2ff8f4145b622bb"
+      },
+      {
+        "relative": "rate_checkpoints.csv",
+        "sha256": "10f8b53f2b07ce1c113ab16b3fd76659212f015cfdc4741f8e802c4f98b9da54"
+      },
+      {
+        "relative": "agent_trace.csv",
+        "sha256": "f99b0e448cd6a458dee487cb0c4dde76ff9cfb1f47ed541f75268a7d640b8640"
+      },
+      {
+        "relative": "03_detection_byzantine.png",
+        "sha256": "a3fff295dd8d114eaf5c1fc2568209543a7821decac2fb10687c1b1d850c1665"
+      },
+      {
+        "relative": "online_progress.csv",
+        "sha256": "bd9200b88d6fedb2886e84eb634dd9ea36599e51e94dd902becfccb27852a473"
+      },
+      {
+        "relative": "ground_truth.csv",
+        "sha256": "757e4e436d20aab2ee98670cbb2d363a5817ad96ff888b988b5cafd765b9e875"
+      },
+      {
+        "relative": "run_metadata.json",
+        "sha256": "82b0954b911cf7f0dd6425b180fb05f042914d8d6c018b11d7ce43065e2bcbdb"
+      },
+      {
+        "relative": "02_malicious_allocation_by_gate.png",
+        "sha256": "3a1c338a0efedc372c01fac925a0d5aeed77de302cf42f3f56ff0158144ad9c2"
+      },
+      {
+        "relative": "trial_summary.csv",
+        "sha256": "e744ad39d1d65825544f3da83e2b3c1e9e246192b117802c6d26a5cdaf51a2bf"
+      },
+      {
+        "relative": "rate_evaluation.csv",
+        "sha256": "aeea4c8b3a2caf1b9506a89dc56b3c812816d0673490f5d81e544a5baa5ebea7"
+      },
+      {
+        "relative": "04_final_allocation_performance.png",
+        "sha256": "58ef06127217d0516262dc21546cd6907a54499f19c7031277ba8ef659d89394"
+      },
+      {
+        "relative": "01_nsw_ratio_by_gate.png",
+        "sha256": "d3d722221a909f7e5b598fc36c66e973732967303c02bc30728b1cec5502fa7e"
+      },
+      {
+        "relative": "06_central_beta_gap_threshold.png",
+        "sha256": "3d0fef31194f8a6c33b2888134966ae0d0825bc0619fb6ce4fdbcb4026531e08"
+      },
+      {
+        "relative": "08_reported_vs_true_greedy_utility.png",
+        "sha256": "6d3fce52b05017aa12af234c0649c0d5b4a808ce7ebe725abb1eddc6c3f33124"
+      },
+      {
+        "relative": "05_detection_milestones_by_trial.png",
+        "sha256": "f0b2b52d6657f701827b2aa71445ab9eec062e1bdfce58fe3752506efa3b7969"
+      },
+      {
+        "relative": "observations.csv",
+        "sha256": "f634b3b76d2fe27357ee54e781a1aa29f3055c02ff0ae02881d4bffeb9356c02"
+      },
+      {
+        "relative": "calibration/threshold_trials.csv",
+        "sha256": "8c1ba8e90cca07c703cac2cd3dd0b0c72b3df7447d2c7234cdbe397e4ffe7384"
+      },
+      {
+        "relative": "calibration/acceptance_model.json",
+        "sha256": "bcc0ecf2111aa175dd584c534608c29374bcc55f24544da624763480277a2e71"
+      },
+      {
+        "relative": "calibration/thresholds.json",
+        "sha256": "33e2c2cece15b4604463879f6a5c377b88fadabd8028fd339ef3b8968f8bcd50"
+      },
+      {
+        "relative": "calibration/calibration_samples.csv",
+        "sha256": "c39084cd2874d281aeee4d515c4c54eb55ac69a2239f06e8a44f89dc6eb13a3d"
+      },
+      {
+        "relative": "rate_benchmark/metadata.json",
+        "sha256": "0e1caaa70d7d645c3596427466ba08b54c3f606d2028007992106860809dd898"
+      },
+      {
+        "relative": "rate_benchmark/rate_summary.csv",
+        "sha256": "8db926233c87de5b256ba5e78b1927a90714f1238256a3b36123353467a66b11"
+      },
+      {
+        "relative": "rate_benchmark/rate_estimates.csv",
+        "sha256": "af6c24b53b03d0836b7ac465b31763301e4eb6e7ba43b9beb9de9a335fdd3969"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4.5/outputs_week45",
+    "to": "output/week 4.5/outputs_week45",
+    "files": [
+      {
+        "relative": "rate_checkpoints.csv",
+        "sha256": "d93520fba7b2c210743777bbdb561d94aeca591c05c6e806c89382c5f804a776"
+      },
+      {
+        "relative": "agent_trace.csv",
+        "sha256": "9705485588f1e739f16e6314525e180316a1e2275f6b3db1a6fb5d902773f56b"
+      },
+      {
+        "relative": "03_detection_byzantine.png",
+        "sha256": "4a521524b9905a5bbb57d6083c96173cb33052832b586619f0ad1a4d274d10f5"
+      },
+      {
+        "relative": "online_progress.csv",
+        "sha256": "b528fe892ba0f8065df82a31caf25dd9cf220da4172d7c90352233dcf1dc0732"
+      },
+      {
+        "relative": "ground_truth.csv",
+        "sha256": "e8577050dc8874868240b2c6f0710ebe0a6b34c00a42bdd74f8c99497e36245d"
+      },
+      {
+        "relative": "run_metadata.json",
+        "sha256": "eb649be88cec85e9b00ec6a4da20c1574942eb61514478a0660d41d890dfddca"
+      },
+      {
+        "relative": "02_malicious_allocation_by_gate.png",
+        "sha256": "5f4996242ede992e1a83fa22902eccb876643d77b76788aa98c2cae9f6a7b44c"
+      },
+      {
+        "relative": "trial_summary.csv",
+        "sha256": "3d648adede699b05aab7e1cf38a15299eb4be79c573c328faf9958d21f0b581b"
+      },
+      {
+        "relative": "rate_evaluation.csv",
+        "sha256": "35808190ebbd6255113d73aac277473c661fdacae53ddb605c4059513ece4d24"
+      },
+      {
+        "relative": "10_checkpoint_attack_rates.png",
+        "sha256": "c4f698d7ca64db7202a7dcd3ba615b375dfbd76b88787751f637f7fc6aa04787"
+      },
+      {
+        "relative": "04_final_allocation_performance.png",
+        "sha256": "fb619dc160c7766d0b6b9097c9ce6f43318e805d3d3842d8f0d4ed0d79586714"
+      },
+      {
+        "relative": "01_nsw_ratio_by_gate.png",
+        "sha256": "c0f7c086f1842bde68162189eac1cd896cf43d741f41c7e46646ce0d44844f67"
+      },
+      {
+        "relative": "06_central_beta_gap_threshold.png",
+        "sha256": "e39b007bf3956df3189e08edefa8caf4be7c18b44b7a6e167c645c8f23624293"
+      },
+      {
+        "relative": "08_reported_vs_true_greedy_utility.png",
+        "sha256": "0ecec69d81d4c5d97bd10d54cd05b63442f9c09a521e28a00ca99a709ad7b408"
+      },
+      {
+        "relative": "11_cumulative_false_exclusions.png",
+        "sha256": "21ddff0445853a637f69617eee88c8c20f9b9a5fc47a0d30ce1d6e67164756f3"
+      },
+      {
+        "relative": "paired_comparison.csv",
+        "sha256": "960f3f2be986dfb547345b0e8520a62e79c2b991a6b5142d1bfb01d2d241495e"
+      },
+      {
+        "relative": "09_rate_benchmark.png",
+        "sha256": "4d1ecb433b808d42ceb7ccce3eef517f89f66b7aed31189cca441b5f21b4f141"
+      },
+      {
+        "relative": "05_detection_milestones_by_trial.png",
+        "sha256": "901febb273035425f4d4974e98e9dcefa2b0dd25bb2374caab830041ded877ce"
+      },
+      {
+        "relative": "observations.csv",
+        "sha256": "e7d79210263485878c0bc38e9b4f8e2f311e603992fadb995e6da8ac3f719597"
+      },
+      {
+        "relative": "online_progress_legacy_population_ci.csv",
+        "sha256": "e05cfb509051e58d13acc1892faf3e20a576cc335bffc54b1f2a972ddba0e3f3"
+      },
+      {
+        "relative": "calibration/threshold_trials.csv",
+        "sha256": "96049fbe97ff855b0e8b7924079d1de4107be5d0fa06853cc77bcf1c6b383854"
+      },
+      {
+        "relative": "calibration/acceptance_model.json",
+        "sha256": "4d3a5b178037eed27e3d2f8f647d4ad3f503e0a57cb7974e71ebce6e5b295ad3"
+      },
+      {
+        "relative": "calibration/thresholds.json",
+        "sha256": "7c77b1be84777f1cc03921ab0382bdf804f28ca1d83cfa7e3f6d8978b69f33f1"
+      },
+      {
+        "relative": "calibration/calibration_samples.csv",
+        "sha256": "6c5e29d604077afa3e9316654b11bf24e5df6a680348493f5b1d04fad041391b"
+      },
+      {
+        "relative": "rate_benchmark/metadata.json",
+        "sha256": "bb0585fdae47a06239ac01e0f6f4f3b48cd63ea3d571e7de5d2e4862d1e399c6"
+      },
+      {
+        "relative": "rate_benchmark/rate_summary.csv",
+        "sha256": "2d58c0c2a8c70df7497e125e1bdc3fa1d9e087f27dd67a33c0da277d06a7217d"
+      },
+      {
+        "relative": "rate_benchmark/rate_estimates.csv",
+        "sha256": "9ccdabd76e1c02ee0a0389c0eaec6f36a875f019a4e8ad47b8d57a029fd0653f"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4.5/README.md",
+    "to": "docs/week 4.5/README.md",
+    "files": [
+      {
+        "relative": "",
+        "sha256": "0e6688cc264647db87a8d4f94455500463efe4caf6c922c29e3e41db0b8d1238"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4.5/audit",
+    "to": "docs/week 4.5/audit",
+    "files": [
+      {
+        "relative": "tests_statistics_refresh.log",
+        "sha256": "514ae67ac4d650aab4594d7e25784b2a3e0a1b34bb708ac7168cb2b4aeac5cf5"
+      },
+      {
+        "relative": "standalone_runner.log",
+        "sha256": "5c95cecd05cde577011753383d60b7dd1c00bb03879f89283fc21f3c5d835bb6"
+      },
+      {
+        "relative": "tests_revision_initial.log",
+        "sha256": "35d2e8ac543adb312a8b9ad2acb2998f399b9465bc6270ce1669ab8127f6c40f"
+      },
+      {
+        "relative": "legacy_outputs_with_strict_validator.json",
+        "sha256": "1e0e229689399c6380451929485cbbcaf37aa0b96225f003f5e27e4484540c07"
+      },
+      {
+        "relative": "standalone_validator.log",
+        "sha256": "b8d7568bee6c51f7a151c0c97e2a6a5fa921bcff79ea0a055f3aad18045b17bd"
+      },
+      {
+        "relative": "revision_experiment.log",
+        "sha256": "110d728b7dd437c611bb7e1b3807b8ea7f5515696c065aa50127ce91dfce2a92"
+      },
+      {
+        "relative": "source_provenance.json",
+        "sha256": "981a0fb304318a467cc91aede8fb7419492dbecb1146651be6cee392e740cd0a"
+      },
+      {
+        "relative": "revision_validation.json",
+        "sha256": "0572e408e1ae72c66aacca468fc629bc707bb12fbd82bc74053aa71df3f65e87"
+      },
+      {
+        "relative": "tests-initial.log",
+        "sha256": "fec10038b7a6fc84ecb3a7c8a4a092c2f3061951b5eb73d0a18f6929a101c5be"
+      },
+      {
+        "relative": "oracle_output_validation.json",
+        "sha256": "a837e704267475f4ff919c6d1942ab9db8d1c622644603227a4df1758103667f"
+      },
+      {
+        "relative": "default_run.log",
+        "sha256": "016915534bb8735350442312a7f2cb161967e21816fa198cb2a2c52ca6acfe41"
+      },
+      {
+        "relative": "install-isolated.log",
+        "sha256": "9643b319a745143173de062c3baa17e39e70eda5a96b3de45a07c8306972c92f"
+      },
+      {
+        "relative": "smoke.log",
+        "sha256": "7ace4feefdc292abf64c239fbbddf454999073446a9ae0974cf6b6884eb04e10"
+      },
+      {
+        "relative": "ast_python312_validation.json",
+        "sha256": "aec3bd1992c15ff1c07c2958ffad94f5681120b3117e363b3c655930fc17295b"
+      },
+      {
+        "relative": "figures_statistics_refresh.log",
+        "sha256": "86c6522f52296966ceba636e8a48bbf363fede26e29efcd5fc2f66b77289190f"
+      },
+      {
+        "relative": "statistics_refresh_validation.json",
+        "sha256": "12ff43daf1e615db716cc3d667105a0602a7dec38019e8501418614c9b289972"
+      },
+      {
+        "relative": "final_run.log",
+        "sha256": "016915534bb8735350442312a7f2cb161967e21816fa198cb2a2c52ca6acfe41"
+      },
+      {
+        "relative": "standalone_location.json",
+        "sha256": "62613cdd63979c21791428e5ac3ffff89109ee12d6e0b8c7e5342ae05f944d2f"
+      },
+      {
+        "relative": "revision_diagnostics.log",
+        "sha256": "257a7962f14d2bb1ef974d31fa81c2a4bb28944a69ad3d5232adf1ba852d5709"
+      },
+      {
+        "relative": "standalone_tests.log",
+        "sha256": "2c79ec664eec6431be1a6b1109c46afa01fd38f64bf5e874402976f9dad2a385"
+      },
+      {
+        "relative": "standalone_folder_validation.json",
+        "sha256": "98ce7fe67db9320a2cac80d705bc9bcb9a1db95f9b45885fd9b60b3fcd6ad518"
+      },
+      {
+        "relative": "figures_only.log",
+        "sha256": "86c6522f52296966ceba636e8a48bbf363fede26e29efcd5fc2f66b77289190f"
+      },
+      {
+        "relative": "revision_output_validation.json",
+        "sha256": "40f0f73a992e28c285f726691ec2cc53e1f0d24bd92252bf998e3d3a15e4fd95"
+      },
+      {
+        "relative": "tests_revision.log",
+        "sha256": "03ef9d954dd21ac83867d535ac17ba0dd253a545ee9120448bf301a0de9d65c0"
+      },
+      {
+        "relative": "output_validation-initial.json",
+        "sha256": "6fdad9711f26483cee5ea77d7c55f438d7988248d9aefad5edc94b54db816d99"
+      },
+      {
+        "relative": "tests.log",
+        "sha256": "c4914f76cb88966417caca8febb308fe4ade0711343065df18f806abe6eb2fb6"
+      },
+      {
+        "relative": "REQUEST.txt",
+        "sha256": "3f9416a3829f1833eda93321437e8e1d106a1471589c81f3fa92bf819f445c42"
+      },
+      {
+        "relative": "output_validation.json",
+        "sha256": "6fdad9711f26483cee5ea77d7c55f438d7988248d9aefad5edc94b54db816d99"
+      },
+      {
+        "relative": "install.log",
+        "sha256": "b9e3786c783d7cc4d694c7b8347e1aad26bccabf1bddd336e2bd5a4c522455e7"
+      },
+      {
+        "relative": "VALIDATION_REPORT.md",
+        "sha256": "16c7f0b057032ef257275955dc52207f30bc4e6c4d34d69ead4c6bc45cef4d57"
+      },
+      {
+        "relative": "sources_before_revision.json",
+        "sha256": "17d559137d2f7c53852beae1ce3d27e007924655f4007f7427e664f0dad75055"
+      },
+      {
+        "relative": "oracle_gate.log",
+        "sha256": "170a4102cf6101586ecc4ebbeb9addd7694953a68c86718e43d7b224d3d74b17"
+      },
+      {
+        "relative": "matched_output_validation.json",
+        "sha256": "2acf4bf873201ad9f30fa4fff68a3375cb30c0ec8a2b0c37a0fca6a5ee573edb"
+      },
+      {
+        "relative": "REVISION_REPORT.md",
+        "sha256": "84b042d7f40bdf7cdc6aeaa68ec5cf6179c2bd33f5809fe4ec9498d5282ced99"
+      }
+    ]
+  },
+  {
+    "from": "code/week 4.5.zip",
+    "to": "docs/week 4.5/archives/week 4.5.zip",
+    "files": [
+      {
+        "relative": "",
+        "sha256": "ef65caa38dbba55729093100ce54768ba8640e34e5ff6bf6e2b844ea3506d3ba"
+      }
+    ]
+  }
+]

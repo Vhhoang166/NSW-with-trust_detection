@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "only_week45_sources_and_fixtures": true,
+  "sibling_week_folders_present": false,
+  "tests": 61,
+  "quick_rounds": 250,
+  "quick_trials": 1,
+  "runtime": "/Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4.5/.venv/bin/python",
+  "temporary_folder": "/var/folders/_l/74wxsc2d4vb8bfxvjdqf9grh0000gn/T/week45-standalone-tp5lujed/week 4.5"
+}

@@ -1,0 +1,9 @@
+{
+  "figures": 5,
+  "tables": 2,
+  "overflow": false,
+  "noDependentGuarantee": true,
+  "independentNotIdentical": true,
+  "mobileOverflow": false,
+  "errors": []
+}

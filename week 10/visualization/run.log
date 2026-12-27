@@ -1,0 +1,12 @@
+fixed_A: 136.8s
+fixed_B: 273.0s
+fixed_C: 483.7s
+exact_A: 103.8s
+exact_B: 228.6s
+exact_C: 381.7s
+epsilon_0.03: 166.0s
+epsilon_0.08: 165.0s
+epsilon_0.10: 145.5s
+sleeper_forget_1: 56.3s
+sleeper_forget_0.995: 59.5s
+sleeper_forget_0.99: 58.0s

@@ -1,0 +1,17 @@
+{
+  "title": "Week 5 — Attack-Rate Estimation",
+  "figures": 7,
+  "tables": 7,
+  "sections": 9,
+  "overflow": false,
+  "mobileOverflow": false,
+  "filterRows": {
+    "before": 84,
+    "after": 28
+  },
+  "zoomPassed": true,
+  "intervalExampleExpanded": true,
+  "p1WarningAdjacent": true,
+  "allFiguresDecodeOffline": true,
+  "errors": []
+}

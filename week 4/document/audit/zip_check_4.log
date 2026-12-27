@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "runs": 40,
+  "completed_rounds_across_runs": 80000,
+  "rows_per_agent_table": 1120000,
+  "observations_per_agent_min": 2000,
+  "observations_per_agent_max": 2000,
+  "max_beta_sum_error": 0.0,
+  "max_round_budget_error": 1.1102230246251565e-16,
+  "excluded_agent_rounds_checked": 159943,
+  "excluded_nonzero_allocation_rows": 0,
+  "ground_truth_columns_in_observations": false
+}

@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=22mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{results.tex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\raggedright
+{\LARGE\bfseries Week 8: Sharing attack-rate estimates\par}
+{\small Progress report \quad$\vert$\quad 20 November 2026\par}
+
+\section*{From Week 7 to Week 8}
+Week 7 studied attack-rate estimation by one observer \cite{week7}.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item When rates changed, the target was the average probability so far, not the current rate.
+\item With changing rates and AR(1) noise, mean SuMPE was 0.5125 at 2,000 observations versus a target of 0.50; mean absolute error (MAE) was 0.054.
+\item Correlated noise had a clearer effect on error than changing the rate. We did not claim a 95\% confidence set for the dependent cases.
+\end{itemize}
+Week 8 asks whether sharing improves agreement, accuracy, or both.
+In A, observers share once per data round. In B, they stop collecting
+scores and share repeatedly.
+
+\section*{Three methods from Week 7}
+All three estimate \(p\) in \((1-p)H+pG\), where \(H\) and \(G\) describe
+trust scores without and during an attack.
+
+\textbf{Estimated SuMPE} \cite{sumpe} uses labeled \(H/G\) data to decide
+which scores to keep. It estimates the no-attack fraction using a
+no-attack reference, corrects for subsampling, then subtracts the
+estimated no-attack fraction from 1.
+
+\textbf{Histogram MLE} fits the weight \(p\) that makes the unlabeled
+bin counts most likely under a mixture of the labeled \(H/G\) histograms.
+
+\textbf{Calibrated CDF} fits a mixture of the labeled \(H/G\) CDFs to the
+observed CDF by least squares. At each score cutoff, the CDF shows the
+fraction of scores at or below it.
+
+\section*{The starter network}
+Five legitimate observers form a two-way ring:
+\(1\leftrightarrow2\leftrightarrow3\leftrightarrow4
+\leftrightarrow5\leftrightarrow1\). A path connects any observer to any
+other, so the graph is strongly connected. All five observers estimate both
+targets, which are outside the ring and send no messages. Target 1 is
+legitimate (0\%); Target 2 is malicious (fixed 30\%). The simulation uses
+these labels and true rates for setup and evaluation only, never as input
+to the observers.
+
+In each round, all observers see the same action from a given target,
+but each gets a separate noisy trust score.
+Scores are 0.63 without an attack or 0.52 during one, plus independent
+Gaussian noise (SD 0.14), clipped to \([0,1]\). In each of \TrialCount{}
+independent trials, observers collect \RoundCount{} rounds and use the same
+fresh labeled calibration sample (4,000 scores per class, separate from evaluation).
+
+\section*{The sharing rule}
+Let \(x_{i,j}^{(0)}(t)\) be observer \(i\)'s local estimate of target \(j\)
+at data round \(t\); \(s\) counts sharing steps at that fixed round.
+\[
+x_{i,j}^{(s+1)}(t)=\sum_{k\in N_i\cup\{i\}} W_{ik}\,x_{k,j}^{(s)}(t).
+\]
+\(N_i\) contains \(i\)'s two neighbors. Each gets weight \(1/3\), as does
+\(i\) itself; all other weights are zero. All terms refer to target \(j\).
+Observer 0 means observer 5, and observer 6 means observer 1.
+
+\clearpage
+\section*{A. One sharing step per data round}
+In Week 7's changing-rate case with independent noise, Estimated SuMPE
+returned only 2 of 20 estimates at \(n=100\) \cite{week7}. We use Histogram
+MLE here because it gives a local estimate from round 1 in this setup.
+Shared estimates are not fed into the next local fit.
+\begin{verbatim}
+for each round and target:
+    each observer collects one score and adds it to its own history
+    each observer fits a local rate from its own history
+    send all local rates to neighbors, then apply one sharing step
+\end{verbatim}
+\begin{center}
+\includegraphics[width=.92\linewidth]{images/before_after.png}
+\end{center}
+{\small\textbf{Figure 1.} The left panels show each agent's own estimate.
+The right panels show the estimates after one exchange with neighbors.
+Dashed lines mark the true rates. Both panels in each row use the same
+scale and show trial 1 from round \PlotStart{} onward; the saved data
+include every round.\par}
+
+\section*{What changed?}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Disagreement (max minus min)}
+& \multicolumn{2}{c}{Error (MAE)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+True rate & Before & After & Before & After \\
+\midrule
+\TableRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Final round, one sharing step, averaged over \TrialCount{} trials,
+in percentage points. Disagreement is the highest minus the lowest of
+the five estimates within a trial. MAE is the mean absolute error.\par}
+
+\textbf{Did observers agree more?} Yes. At the final round the average
+gap fell from \ZeroLocalRange{} to \ZeroSharedRange{} percentage points
+for the 0\% target, and from \ThirtyLocalRange{} to \ThirtySharedRange{}
+for the 30\% target.
+
+\textbf{Did estimates get closer to the truth?} On average, yes for
+the 30\% target: MAE fell from \ThirtyLocalError{} to \ThirtySharedError{}
+percentage points. For the 0\% target it stayed at \ZeroError{} points.
+The equal-weight ring preserves the mean of the five estimates. At
+0\%, all estimates are nonnegative, so their mean is also their MAE.
+Sharing can reduce disagreement without moving the group mean toward
+the truth or making every individual's estimate more accurate.
+
+\clearpage
+\section*{B. Repeated sharing with no new scores}
+For each trial, fix \(t=\RoundCount\) and start from the five local fits
+at \(s=0\). Apply the sharing rule ten times, each time using the latest
+averages, without collecting or refitting. Step 1 matches Table 1.
+
+\begin{center}
+\includegraphics[width=.75\linewidth]{images/sharing_steps.png}
+\end{center}
+{\small\textbf{Figure 2.} After ten sharing steps, the agents nearly agree
+on each target. This plot measures agreement; Table 2 shows how close the
+estimates are to the true rate. The gap is the highest minus the lowest
+estimate within a trial, averaged over \TrialCount{} trials.\par}
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Mean highest minus lowest} & \multicolumn{2}{c}{MAE} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Sharing steps & 0\% target & 30\% target & 0\% target & 30\% target \\
+\midrule
+\SharingRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} Agreement and accuracy at selected sharing steps.
+All gaps and errors are in percentage points, as in Table 1.\par}
+
+With these weights, repeated sharing brings the agents toward the average
+of their five starting estimates \cite{xiao}.\footnote{The connected ring
+has symmetric weights with unit row and column sums and positive
+self-weights. The eigenvalue magnitude \(0.5393\) bounds the per-step
+contraction of the Euclidean distance to the common mean, not the
+max-minus-min gap.}
+Both gaps end below 0.01 percentage points, but the 0\% target's MAE is
+still \ZeroError{} percentage points.
+
+\textbf{Next.} Akg\"un et al.~\cite{trust} use trust observations to form trusted
+neighborhoods and assign zero weight to excluded neighbors. Next, let
+malicious agents send messages and test a rate-based version:
+set \(W_{im}=0\) when \(i\)'s estimated attack rate for neighbor \(m\)
+exceeds \(\varepsilon\), then renormalize and check connectivity.
+Changing rates and AR(1) noise can be tested separately.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{week7} \emph{Week 7: Estimating the average attack rate}.
+Project progress report, November 2026.
+\bibitem{sumpe} Yilun Zhu et al. (2023).
+Mixture Proportion Estimation Beyond Irreducibility.
+\emph{Proceedings of ICML}, PMLR 202, 42962--42982.
+\url{https://proceedings.mlr.press/v202/zhu23c.html}.
+\bibitem{xiao} Lin Xiao and Stephen Boyd (2004).
+Fast linear iterations for distributed averaging.
+\emph{Systems \& Control Letters}, 53(1), 65--78.
+\url{https://doi.org/10.1016/j.sysconle.2004.02.022}.
+\bibitem{trust} Orhan Eren Akg\"un, Sarper Ayd{\i}n, Stephanie Gil, and
+Angelia Nedi\'c (2025). Multi-Agent Trustworthy Consensus under Random
+Dynamic Attacks. arXiv:2504.07189. \url{https://arxiv.org/abs/2504.07189}.
+\end{thebibliography}
+\end{document}

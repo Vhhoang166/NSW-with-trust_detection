@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "pages": 8,
+  "main_pages": 4,
+  "references_page": 5,
+  "supplement_pages": [
+    6,
+    7,
+    8
+  ],
+  "font_count": 14,
+  "all_text_fonts_embedded": true,
+  "fonts": {
+    "/IHAIZV+LMRoman12-Bold": true,
+    "/BZIVMZ+LMRoman10-Regular": true,
+    "/IXFAWU+LMMathSymbols10-Regular": true,
+    "/TQTHRL+LMRoman10-Regular": true,
+    "/YEUUOC+LMMathItalic10-Regular": true,
+    "/AKHCZK+LMMathItalic8-Regular": true,
+    "/VDVGTR+LMRoman8-Regular": true,
+    "/CAFSZL+LMMathSymbols8-Regular": true,
+    "/DDIEWW+LMMathExtension10-Regular": true,
+    "/FKPJSN+LMMathItalic6-Regular": true,
+    "/PVTTLK+LMRoman10-Bold": true,
+    "/JAGKKY+LMMathItalic7-Regular": true,
+    "/NOMARO+LMRoman10-Italic": true,
+    "/KPXLOM+LMMono10-Regular": true
+  },
+  "prior_result_table_rows_unchanged": 42,
+  "paired_error_contrasts_recomputed": 12,
+  "early_success_counts_verified": [
+    17,
+    2,
+    10,
+    5
+  ],
+  "four_panel_figure": true,
+  "dependent_cases_have_no_confidence_shading": true,
+  "visual_review": "Page 2 visually inspected; all seven other pages match the previously verified renders.",
+  "source_sha256": "b645d5e0ce15f1bad8bf6f5b7fd5657c5ac6f7c381cc0de3d1ffdfca45ff3021",
+  "pdf_sha256": "7311115d646608334e42c1d27b1b1a7ba8a2c2666fdac4ae1b220c6fe96aefc2"
+}

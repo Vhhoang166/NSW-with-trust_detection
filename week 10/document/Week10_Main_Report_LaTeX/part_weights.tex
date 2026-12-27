@@ -1,0 +1,43 @@
+\section*{3. Example weights: agent T1 in network A}
+Table~2 prints the weights that agent T1 used in the first trial: one row
+per target, one column per source. The sources are T1's own new estimate, T1's
+own old value, and each neighbor of T1 (T2, T3, M3). A star marks targets that
+T1 observes directly; for them A4 puts weight 1 on T1's own estimate. The last column is the value T1 ends up with (in \%).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{(a) Relay, detect, round \WeightEarlyRound.} \quad \WeightEarlyKeep}\\
+\WeightHeader
+\midrule
+\WeightEarlyRows
+\midrule
+\multicolumn{7}{@{}l}{\textbf{(b) Relay, detect, round \WeightLateRound.} \quad \WeightLateKeep}\\
+\WeightHeader
+\midrule
+\WeightLateRows
+\midrule
+\multicolumn{7}{@{}l}{\textbf{(c) Relay from closer neighbors, detect, round \WeightCloserRound.}}\\
+\WeightHeader
+\midrule
+\WeightCloserRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} Weights used by T1 (network A, trial 1). The line
+under each title says whether T1 keeps each neighbor, with T1's own estimate of
+it in brackets. True rates: T2, T3, T4: 0\%; M1--M5: 10, 20, 30, 40, 50\%.\par}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{(a) Round 10.} T1 drops M3 (estimate 100\%), which is right. But it
+also drops T3, an honest agent: after only 10 scores, its estimate of T3 is
+7.9\%, above 5\%. So T1 hears only from T2, and some of T2's values are still
+wrong (for example 37.5\% for T4). Early on, honest agents are often dropped by
+mistake.
+\item \textbf{(b) Round 2,000.} T1 keeps both honest neighbors and gives each
+weight 0.5. All values are close to the truth (within about 2\pp).
+\item \textbf{(c) Closer rule.} The same round, but T1 now takes each target from
+one neighbor only: M1 and M2 from T2 (T2 sees them), and T4, M4, M5 from T3
+(T3 is on the way to them). In (b), half of T1's value for M1 comes from T3, which
+only repeats what it heard from T1 earlier.
+\end{itemize}

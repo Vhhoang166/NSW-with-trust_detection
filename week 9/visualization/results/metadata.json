@@ -1,0 +1,331 @@
+{
+  "week": 9,
+  "rounds": 2000,
+  "trials": 100,
+  "seed": 20261119,
+  "observers": 5,
+  "trust_means": {
+    "no_attack": 0.63,
+    "attack": 0.52
+  },
+  "trust_sd": 0.14,
+  "calibration_per_class": 4000,
+  "histogram_bins": 34,
+  "weights": "two-way ring, 1/3 each",
+  "fixed_rates": [
+    0.0,
+    0.3
+  ],
+  "changing_phases": [
+    0.8,
+    0.2,
+    0.5
+  ],
+  "partial_rates": [
+    0.0,
+    0.15,
+    0.3,
+    0.45,
+    0.6
+  ],
+  "partial_observation": "target m scored by observers m and m+1 (mod 5)",
+  "methods": {
+    "local": {
+      "family": "local",
+      "parameter": null
+    },
+    "week8_share": {
+      "family": "week8",
+      "parameter": null
+    },
+    "smooth_1_over_t": {
+      "family": "smooth",
+      "parameter": 0.0
+    },
+    "smooth_const_0.05": {
+      "family": "smooth",
+      "parameter": 0.05
+    },
+    "smooth_const_0.01": {
+      "family": "smooth",
+      "parameter": 0.01
+    },
+    "online_em_1_over_t": {
+      "family": "online_em",
+      "parameter": 0.0
+    },
+    "online_em_const_0.01": {
+      "family": "online_em",
+      "parameter": 0.01
+    },
+    "online_newton_1_over_t": {
+      "family": "online_newton",
+      "parameter": 0.0
+    },
+    "online_newton_const_0.01": {
+      "family": "online_newton",
+      "parameter": 0.01
+    },
+    "count_share": {
+      "family": "count",
+      "parameter": 1.0
+    },
+    "count_share_forget_0.99": {
+      "family": "count",
+      "parameter": 0.99
+    },
+    "central": {
+      "family": "central",
+      "parameter": 1.0
+    },
+    "central_forget_0.99": {
+      "family": "central",
+      "parameter": 0.99
+    }
+  },
+  "experiments": {
+    "fixed_baseline": {
+      "calibration_mode": "shared",
+      "actions_mode": "shared",
+      "observe": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "final_rates": [
+        0.0,
+        0.3
+      ]
+    },
+    "fixed_per_observer_calibration": {
+      "calibration_mode": "per_observer",
+      "actions_mode": "shared",
+      "observe": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "final_rates": [
+        0.0,
+        0.3
+      ]
+    },
+    "fixed_exact_calibration": {
+      "calibration_mode": "exact",
+      "actions_mode": "shared",
+      "observe": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "final_rates": [
+        0.0,
+        0.3
+      ]
+    },
+    "fixed_independent_actions": {
+      "calibration_mode": "shared",
+      "actions_mode": "independent",
+      "observe": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "final_rates": [
+        0.0,
+        0.3
+      ]
+    },
+    "fixed_exact_calibration_independent_actions": {
+      "calibration_mode": "exact",
+      "actions_mode": "independent",
+      "observe": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "final_rates": [
+        0.0,
+        0.3
+      ]
+    },
+    "changing_rate": {
+      "calibration_mode": "shared",
+      "actions_mode": "shared",
+      "observe": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "final_rates": [
+        0.0,
+        0.5
+      ]
+    },
+    "partial_observation": {
+      "calibration_mode": "shared",
+      "actions_mode": "shared",
+      "observe": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "final_rates": [
+        0.0,
+        0.15,
+        0.3,
+        0.45,
+        0.6
+      ]
+    }
+  },
+  "week8_reproduction": {
+    "local": {
+      "expected_pp": [
+        1.516,
+        2.679
+      ],
+      "observed_pp": [
+        1.516,
+        2.679
+      ],
+      "match": true
+    },
+    "week8_share": {
+      "expected_pp": [
+        1.516,
+        2.08
+      ],
+      "observed_pp": [
+        1.516,
+        2.08
+      ],
+      "match": true
+    }
+  },
+  "seconds": {
+    "fixed_baseline": 77.1,
+    "fixed_per_observer_calibration": 77.2,
+    "fixed_exact_calibration": 74.9,
+    "fixed_independent_actions": 74.5,
+    "fixed_exact_calibration_independent_actions": 75.6,
+    "changing_rate": 75.8,
+    "partial_observation": 117.0
+  },
+  "python": "3.13.2",
+  "numpy": "2.3.4",
+  "source_sha256": {
+    "generate_figures.py": "254e4f79ffb2f73dd4275968d5b22519d1f37fd51c8e8cc895ebc8702b0adf5c",
+    "test_week9.py": "d9c1e1b85aea6b918da955ac2bbf08aecbebf4bb29e8259e7306e2ec96df5264",
+    "week9_core.py": "412ea5eeafa370b4e717ab4193c3ebc280164654258d8a4f0beda2e3431995c8",
+    "week9_experiment.py": "653ce5d58f0da16f01c9b60e3bd4b4a6fae9da60c2766f2fa77a6b599cd9d51a"
+  },
+  "sha256": {
+    "changing_rate.npz": "d1cffd41db6cea66b7fcb97b1418f28837473c3cbe9234a8f2a0a781d908fb99",
+    "final_round_summary.csv": "b6da47ec7503b286b0f6dfb99633c3c64be2012c8f5dd32dd61036b4bfa0d12b",
+    "fixed_baseline.npz": "3f1288dd81aad685f861dbc9c107ab561c53754bc3d305d2cbd9a7d068e783cc",
+    "fixed_exact_calibration.npz": "570c0bf8159b0cdba9af74e947e1cac6055b683c55765b44cb1fa79badf41a92",
+    "fixed_exact_calibration_independent_actions.npz": "c36913c9b2dc70a6f037b9f085d4637c905462f549c02261b191949a12be9fea",
+    "fixed_independent_actions.npz": "ed7d56fbc2685fb9cd9afbcecbf42fa5f57c9f71804a7ad418a104b16cbbfa43",
+    "fixed_per_observer_calibration.npz": "334729bd5bf1660165bedc1eebf5f007cc2bb89637a86309d49aa3582c8b7a51",
+    "partial_observation.npz": "bfceea481afe90e12188881b0fd2fb68621a5a6bba65faf5bc8776737f990308"
+  }
+}

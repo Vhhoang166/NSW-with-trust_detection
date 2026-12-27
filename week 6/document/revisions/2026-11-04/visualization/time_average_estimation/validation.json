@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "case_histories": 180,
+  "independent_blocks": 60,
+  "estimate_rows": 18000,
+  "failures_retained": 243,
+  "raw_arrays_reproduced": true,
+  "targets_recomputed": true,
+  "summaries_recomputed": 900,
+  "intervals_recomputed": 4500,
+  "coverage_replayed": true,
+  "presentation_sources_changed_after_execution": [
+    "rate_estimation_report.py"
+  ],
+  "dependence_has_no_false_95pct_claim": true
+}

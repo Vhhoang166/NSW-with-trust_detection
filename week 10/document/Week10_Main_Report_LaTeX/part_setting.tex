@@ -1,0 +1,40 @@
+\section*{1. The new setting: a network with many attackers}
+There are legitimate agents (T) and malicious agents
+(M) on an undirected graph. An edge means two agents can talk to each other
+\emph{and} can observe each other. A legitimate agent gets one noisy trust
+score per round about each neighbor (mean 0.63
+without attack, 0.52 with attack, SD 0.14). A malicious agent attacks in each
+round with its own fixed rate; all its neighbors see the same attack. Every
+legitimate agent wants to know the attack rate of \emph{every} other agent, and
+then decide who is lying.
+
+\textbf{Assumptions.}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[A1.] Every agent knows the graph (who is connected to whom), but not who is malicious.
+\item[A2.] The legitimate agents are connected among themselves.
+\item[A3.] Every malicious agent has at least one legitimate neighbor.
+\item[A4.] For a neighbor, an agent uses only its own estimate, not what others
+say about it. It uses others' values only for agents it cannot observe.
+\end{enumerate}
+
+Each agent shares its estimated attack rate of every target. Legitimate agents
+share their own estimates. Malicious agents always lie: they say every legitimate
+agent attacks 50\% of the time and every malicious agent 0\%.
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/networks.png}
+\end{center}
+{\small\textbf{Figure 1.} The three example networks. Blue circles are
+legitimate agents, red squares are malicious agents (with their attack rate).\par}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrll@{}}
+\toprule
+Network & Legit. & Malicious & Edges & Attack rates (\%) & \shortstack{Legit.\ observers\\of each M}\\
+\midrule
+\NetworkRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} The example networks.\par}
+

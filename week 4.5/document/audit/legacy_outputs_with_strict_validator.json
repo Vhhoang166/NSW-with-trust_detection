@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "rate_checkpoint_rows": 588,
+  "rate_checkpoints_required": true,
+  "checkpoint_decisions_match_agent_trace": true,
+  "runs": 15,
+  "paired_observation_streams_identical": true,
+  "completed_rounds_across_runs": 7500,
+  "rows_per_agent_table": 105000,
+  "observations_per_agent_min": 500,
+  "observations_per_agent_max": 500,
+  "max_beta_sum_error": 0.0,
+  "max_round_budget_error": 1.1102230246251565e-16,
+  "excluded_agent_rounds_checked": 19653,
+  "excluded_nonzero_allocation_rows": 0,
+  "ground_truth_columns_in_observations": false
+}

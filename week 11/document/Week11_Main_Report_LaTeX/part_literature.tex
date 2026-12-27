@@ -1,0 +1,49 @@
+\section*{3. Correcting the past: what the literature offers}
+An agent uses a neighbor's values for a while, then finds out that the neighbor lies. How can it correct its past? We found
+three kinds of answers, all for \emph{average consensus} (agents agree on the average of their starting values).
+
+\begin{center}\small
+\begin{tabular}{@{}L{.23\linewidth}L{.40\linewidth}L{.29\linewidth}@{}}
+\toprule
+Work & What happens to the past & If an honest neighbor was dropped by mistake\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{(a) Limit the damage}}\\
+Yemini et al.\ \cite{yemini}; Akg\"un, Ayd{\i}n et al.\ \cite{trust} &
+Wait until time $T_0$ before using neighbors' values. Later lies stay, but their effect is bounded. &
+It can be trusted again; the effect on the result stays.\\
+\addlinespace
+Ballotta and Yemini \cite{ballotta} & Stay close to the agent's own starting value at first, then listen more.
+The effect is bounded. & Same as above.\\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{(b) Compute the error and cancel it}}\\
+Zheng et al.\ \cite{zheng} & Neighbors check a node's reports using two-hop information and add the opposite of the error. &
+Small errors are tolerated, but a node that is cut off stays cut off.\\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{(c) Keep a running sum per neighbor and subtract it}}\\
+Yuan and Ishii \cite{yuan} & Subtract all that a detected neighbor sent. Detection uses two-hop information. &
+Not found in the part we read.\\
+\addlinespace
+\textbf{Hadjicostis and Dom\'inguez-Garc\'ia} \cite{hadjicostis} & Subtract the neighbor's sum when trust is lost;
+add it back when trust returns. & \textbf{Fully repaired}, if every honest agent's trust
+is right from some round on.\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 4.} What each work does with values received before a liar was found.\par}
+
+\textbf{The closest one \cite{hadjicostis}.} Node $j$ keeps the sum $\sigma_i$ of all values neighbor $i$ has sent, and the sum
+$\sigma_j$ of its own. With $N$ nodes, when $j$ stops trusting $i$ it corrects its value once:
+\[x_j \leftarrow x_j-\tfrac{1}{N}\,\sigma_i+\tfrac{1}{N}\,\sigma_j .\]
+This takes back what $j$ received from $i$ and what $j$ gave to $i$. If $j$ trusts $i$ again, it does the opposite. If the
+honest nodes are connected, they reach the exact average of their own starting values (Theorem~2).
+
+\textbf{Is there a link to your paper?} Theorem~2 needs trust that is right from some round on. Lemma~6 in \cite{trust}
+says that, under its conditions, wrong decisions happen only finitely many times (with probability 1). This may be what \cite{hadjicostis}
+needs, but we have not proved or tested it. Lemma~6 is also about the trust rule in \cite{trust}, not our 5\% rule.
+
+\textbf{The difference from our setting.} In average consensus, a past lie stays in the value until it is subtracted. Our
+agents estimate attack rates and get new reports every round, so they can drop an old value and start again.
+
+{\small\textbf{What we read.} The main algorithm and theorems of \cite{hadjicostis}, the compensation rules of \cite{zheng}, Lemma~6
+of \cite{trust}, and parts of \cite{yemini,ballotta,yuan}. Similar ideas exist in federated learning
+\cite{fedrecover} and control systems \cite{checkpoint}; there we read only the abstracts.\par}

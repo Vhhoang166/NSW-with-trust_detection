@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=22mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{results.tex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\pp}{\,pp}
+\begin{document}
+\raggedright
+{\LARGE\bfseries Week 10: Many agents, many attackers --- who is lying?\par}
+{\small Progress report \quad$\vert$\quad 14 December 2026\par}
+
+\input{part_summary.tex}
+\input{part_setting.tex}
+\input{part_method.tex}
+\input{part_weights.tex}
+\input{part_results.tex}
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{week9} \emph{Week 9: Smoothing, sharing, and why the estimates can still be off}. Project progress report, December 2026.
+\bibitem{week8} \emph{Week 8: Sharing attack-rate estimates}. Project progress report, November 2026.
+\bibitem{trust} Orhan Eren Akg\"un, Sarper Ayd{\i}n, Stephanie Gil, and Angelia Nedi\'c (2025).
+Multi-Agent Trustworthy Consensus under Random Dynamic Attacks. arXiv:2504.07189.
+\url{https://arxiv.org/abs/2504.07189}.
+\end{thebibliography}
+\end{document}

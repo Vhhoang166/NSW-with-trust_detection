@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "rows": 82740,
+  "summaries": 4137,
+  "histories": 420,
+  "failures_retained": true,
+  "summary_recomputed": true,
+  "all_rate_cells_present": true,
+  "independent_stream_hashes_checked": true,
+  "execution_source_hashes_match": false,
+  "documented_source_changes": [
+    {
+      "file": "rate_estimation_experiment.py",
+      "executed_sha256": "02d311de3eb2484007ed2dc8d87a54538c23408ad189c780160a4c68bbd56e2d",
+      "current_sha256": "4fadda775e4a82536c9a6fd8583e42c617bb29f4f176dd55c025af7d9cd6d037",
+      "reason": "directory root and CLI output/report defaults only",
+      "calculation_ast_matches": true
+    }
+  ],
+  "execution_calculation_sources_verified": true,
+  "report_generator_hash_matches_current_manifest": true,
+  "latex_data_and_figure_hashes_verified": true,
+  "floating_point_tolerances": {
+    "mean_output_ci_endpoints_atol": 1e-10,
+    "other_statistics_atol": 1e-12,
+    "rtol": 0
+  },
+  "package_integrity": {
+    "status": "passed",
+    "files_checked": 77,
+    "meaning": "SHA-256 file integrity, not a signature or external authentication"
+  },
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.3.4",
+    "scipy": "1.16.3",
+    "platform": "macOS-15.6-arm64-arm-64bit-Mach-O"
+  }
+}

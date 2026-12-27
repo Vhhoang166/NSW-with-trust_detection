@@ -1,0 +1,6 @@
+Week 4 Part 1: 2000 rounds, 10 trial(s), 1 attack(s), 4 control mode(s)
+byzantine          none     NSW=27.7776
+byzantine          detector NSW=37.1279
+byzantine          oracle   NSW=37.3633
+byzantine          truthful NSW=29.1711
+Results and figures: /Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4/outputs_central_byzantine

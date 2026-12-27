@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "summary_rows_compared": 900,
+  "maximum_numeric_difference": 0,
+  "meaning": "The first three cases were freshly rerun with the same settings and reproduce Week 6 summaries; timing is not part of these summary files."
+}

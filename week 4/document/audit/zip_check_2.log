@@ -1,0 +1,6 @@
+Week 4 Part 1: 20 rounds, 1 trial(s), 1 attack(s), 4 control mode(s)
+byzantine          none     NSW=0.1951
+byzantine          detector NSW=0.2356
+byzantine          oracle   NSW=0.2809
+byzantine          truthful NSW=0.2148
+Results and figures: /private/var/folders/_l/74wxsc2d4vb8bfxvjdqf9grh0000gn/T/week4-standalone-_ym9d2ni/week 4/isolated_new_results

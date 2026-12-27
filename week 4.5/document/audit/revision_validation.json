@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "python": "3.13.2 (v3.13.2:4f8bb3947cf, Feb  4 2025, 11:51:10) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "scientific_tests": 61,
+  "standalone_folder": {
+    "status": "passed",
+    "only_week45_sources_and_fixtures": true,
+    "sibling_week_folders_present": false,
+    "tests": 61,
+    "quick_rounds": 250,
+    "quick_trials": 1,
+    "runtime": "/Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4.5/.venv/bin/python",
+    "temporary_folder": "/var/folders/_l/74wxsc2d4vb8bfxvjdqf9grh0000gn/T/week45-standalone-tp5lujed/week 4.5"
+  },
+  "runtime_source_hashes_match_run_metadata": {
+    "rate_benchmark.py": true,
+    "calibrate_thresholds.py": true,
+    "trust_mpe.py": true,
+    "statistics_utils.py": true,
+    "trust_calibration.py": true,
+    "validate_outputs.py": true,
+    "NSW_FrankWolfe_experiment.py": true,
+    "rate_detector.py": true,
+    "NSW_FrankWolfe.py": true,
+    "vendor/__init__.py": true,
+    "vendor/sumpe/__init__.py": true,
+    "vendor/sumpe/sumpe.py": true,
+    "vendor/sumpe/TIcE.py": true
+  },
+  "frozen_core_ast_matches": {
+    "seeded_rng": true,
+    "generate_valuations": true,
+    "generate_predictions": true,
+    "MaliciousAgent": true,
+    "compute_nsw": true,
+    "frank_wolfe_offline_nsw": true,
+    "offline_optimal_nsw": true,
+    "compute_allocation_min_price_sec74": true,
+    "trusted_online_allocation": true
+  },
+  "end_to_end_and_matched_raw_observations_identical_bytes": true,
+  "validators": {
+    "revision_output_validation.json": {
+      "status": "passed",
+      "rate_checkpoint_rows": 378,
+      "rate_checkpoints_required": true,
+      "checkpoint_decisions_match_agent_trace": true,
+      "runs": 18,
+      "paired_observation_streams_identical": true,
+      "completed_rounds_across_runs": 5400,
+      "rows_per_agent_table": 75600,
+      "observations_per_agent_min": 300,
+      "observations_per_agent_max": 300,
+      "max_beta_sum_error": 0.0,
+      "max_round_budget_error": 1.1102230246251565e-16,
+      "excluded_agent_rounds_checked": 10157,
+      "excluded_nonzero_allocation_rows": 0,
+      "ground_truth_columns_in_observations": false
+    },
+    "matched_output_validation.json": {
+      "status": "passed",
+      "rate_checkpoint_rows": 378,
+      "rate_checkpoints_required": true,
+      "checkpoint_decisions_match_agent_trace": true,
+      "runs": 18,
+      "paired_observation_streams_identical": true,
+      "completed_rounds_across_runs": 5400,
+      "rows_per_agent_table": 75600,
+      "observations_per_agent_min": 300,
+      "observations_per_agent_max": 300,
+      "max_beta_sum_error": 0.0,
+      "max_round_budget_error": 1.1102230246251565e-16,
+      "excluded_agent_rounds_checked": 5408,
+      "excluded_nonzero_allocation_rows": 0,
+      "ground_truth_columns_in_observations": false
+    },
+    "legacy_outputs_with_strict_validator.json": {
+      "status": "passed",
+      "rate_checkpoint_rows": 588,
+      "rate_checkpoints_required": true,
+      "checkpoint_decisions_match_agent_trace": true,
+      "runs": 15,
+      "paired_observation_streams_identical": true,
+      "completed_rounds_across_runs": 7500,
+      "rows_per_agent_table": 105000,
+      "observations_per_agent_min": 500,
+      "observations_per_agent_max": 500,
+      "max_beta_sum_error": 0.0,
+      "max_round_budget_error": 1.1102230246251565e-16,
+      "excluded_agent_rounds_checked": 19653,
+      "excluded_nonzero_allocation_rows": 0,
+      "ground_truth_columns_in_observations": false
+    }
+  },
+  "H_equals_G_control": {
+    "independent_calibrations": 20,
+    "rows": 160,
+    "learned_models_rejected": 20,
+    "primary_rates_reported": 0,
+    "fallback_rates_reported": 0,
+    "statuses": [
+      "insufficient_separation"
+    ],
+    "scope": "EM and learned SuMPE; H-only MPE has no labeled G separation check or true-p identification guarantee"
+  },
+  "additional_source_sha256": {
+    "revision_diagnostics.py": "76fadcb858eb8261449552a1e7945e77caff10465f294685afd42262c3018b6a",
+    "tests/ast_fingerprint.py": "a3256cd33afbf4fe7a6684a2fb53f587891a3401721dde353628b466678fd6cc",
+    "tests/test_central_detector.py": "831492171516cecc534a691fc80fb153821511f84f74f5e272457171a97f24ba",
+    "tests/test_revision.py": "54003afc2e27c6a4c83841ad141f94e950301e5384db1c06ea4ecf48d05bdf19",
+    "tests/test_statistics.py": "0f7306d24a48a6d9f743232594e566027e77dc71b92f3e6219b9334885542740",
+    "tests/test_trust_mpe.py": "49b039b2ee5280805fd729cac54599f60225f8257d51eff32ea5af2ea81c551f",
+    "README.md": "0e6688cc264647db87a8d4f94455500463efe4caf6c922c29e3e41db0b8d1238",
+    "audit/REVISION_REPORT.md": "84b042d7f40bdf7cdc6aeaa68ec5cf6179c2bd33f5809fe4ec9498d5282ced99"
+  },
+  "scope": "short 300-round validation; primary failure is preserved, fallback is explicit, no population FPR or superiority guarantee"
+}

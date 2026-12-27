@@ -1,0 +1,194 @@
+{
+  "unidentifiable": {
+    "independent_calibrations": 20,
+    "rows": 160,
+    "learned_models_rejected": 20,
+    "primary_rates_reported": 0,
+    "fallback_rates_reported": 0,
+    "statuses": [
+      "insufficient_separation"
+    ],
+    "scope": "EM and learned SuMPE; H-only MPE has no labeled G separation check or true-p identification guarantee"
+  },
+  "expectation": {
+    "kind": "actual core observation channel and Byzantine attacker; no allocation/inference changes",
+    "trials": 1000,
+    "rounds": 300,
+    "seed": 172945,
+    "true_attack_probability": 0.75,
+    "E_L_clipped": 0.6298214380321923,
+    "E_M_clipped": 0.5199925665207842,
+    "checks": {
+      "legitimate": {
+        "theoretical_beta": 188.9464314096577,
+        "empirical_mean_beta": 188.93924512257814,
+        "theoretical_sem": 0.07639339804821953,
+        "residual_in_sem": -0.09406947803280732
+      },
+      "malicious": {
+        "theoretical_beta": 164.23493531959085,
+        "empirical_mean_beta": 164.1854713242239,
+        "theoretical_sem": 0.08089584239427157,
+        "residual_in_sem": -0.6114528744984277
+      }
+    }
+  },
+  "comparison": [
+    {
+      "scenario": "end_to_end",
+      "gate_mode": "none",
+      "trials": 3,
+      "mean_nsw_ratio": 0.4973535819237767,
+      "nsw_ratio_ci95": 0.006879906948893734,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "end_to_end",
+      "gate_mode": "detector",
+      "trials": 3,
+      "mean_nsw_ratio": 0.658582038174854,
+      "nsw_ratio_ci95": 0.033644298099707724,
+      "mean_identity_false_exclusion_agent_rounds": 42.333333333333336,
+      "mean_rate_negative_exclusion_agent_rounds": 42.333333333333336,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "end_to_end",
+      "gate_mode": "original_mpe",
+      "trials": 3,
+      "mean_nsw_ratio": 0.5140553870944703,
+      "nsw_ratio_ci95": 0.044975878262477946,
+      "mean_identity_false_exclusion_agent_rounds": 34.666666666666664,
+      "mean_rate_negative_exclusion_agent_rounds": 34.666666666666664,
+      "mean_final_identity_fpr": 0.13333333333333333,
+      "mean_final_rate_negative_fpr": 0.13333333333333333,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "end_to_end",
+      "gate_mode": "sumpe_estimated",
+      "trials": 3,
+      "mean_nsw_ratio": 0.5478403772175312,
+      "nsw_ratio_ci95": 0.003719102224979304,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 6,
+      "total_em_fallback_decisions": 6
+    },
+    {
+      "scenario": "end_to_end",
+      "gate_mode": "em_only",
+      "trials": 3,
+      "mean_nsw_ratio": 0.5478403772175312,
+      "nsw_ratio_ci95": 0.003719102224979304,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "end_to_end",
+      "gate_mode": "oracle",
+      "trials": 3,
+      "mean_nsw_ratio": 0.6766303083592407,
+      "nsw_ratio_ci95": 0.008071711639740789,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "matched_warmup",
+      "gate_mode": "none",
+      "trials": 3,
+      "mean_nsw_ratio": 0.4973535819237767,
+      "nsw_ratio_ci95": 0.006879906948893734,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "matched_warmup",
+      "gate_mode": "detector",
+      "trials": 3,
+      "mean_nsw_ratio": 0.5478403772175312,
+      "nsw_ratio_ci95": 0.003719102224979304,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "matched_warmup",
+      "gate_mode": "original_mpe",
+      "trials": 3,
+      "mean_nsw_ratio": 0.5140553870944703,
+      "nsw_ratio_ci95": 0.044975878262477946,
+      "mean_identity_false_exclusion_agent_rounds": 34.666666666666664,
+      "mean_rate_negative_exclusion_agent_rounds": 34.666666666666664,
+      "mean_final_identity_fpr": 0.13333333333333333,
+      "mean_final_rate_negative_fpr": 0.13333333333333333,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "matched_warmup",
+      "gate_mode": "sumpe_estimated",
+      "trials": 3,
+      "mean_nsw_ratio": 0.5478403772175312,
+      "nsw_ratio_ci95": 0.003719102224979304,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 6,
+      "total_em_fallback_decisions": 6
+    },
+    {
+      "scenario": "matched_warmup",
+      "gate_mode": "em_only",
+      "trials": 3,
+      "mean_nsw_ratio": 0.5478403772175312,
+      "nsw_ratio_ci95": 0.003719102224979304,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    },
+    {
+      "scenario": "matched_warmup",
+      "gate_mode": "oracle",
+      "trials": 3,
+      "mean_nsw_ratio": 0.5478403772175312,
+      "nsw_ratio_ci95": 0.003719102224979304,
+      "mean_identity_false_exclusion_agent_rounds": 0.0,
+      "mean_rate_negative_exclusion_agent_rounds": 0.0,
+      "mean_final_identity_fpr": 0.0,
+      "mean_final_rate_negative_fpr": 0.0,
+      "total_primary_failures": 0,
+      "total_em_fallback_decisions": 0
+    }
+  ]
+}

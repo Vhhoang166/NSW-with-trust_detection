@@ -1,0 +1,11 @@
+{
+  "rate_benchmark.py": "3188922c0cb60d4a81b5f3a92f90fbc4e32d927eeb72d7e7ed9b567eba061515",
+  "calibrate_thresholds.py": "29651aa4cbf6c990521d4f1fef6ef6177182f3a8a3dd4eb940c5563cd50d433a",
+  "trust_mpe.py": "4fd989da10879c351d722a93851a4825dcb19122f9b22e5817175c150bc2a4ce",
+  "statistics_utils.py": "af30891cb2513cc7073ef4fa243fefa2a685c65f110d69a9382f2e90dad8743a",
+  "trust_calibration.py": "158646b941b7dad07ca1d5259be87e6d2357059c3fe171f178c3ab713083fe02",
+  "validate_outputs.py": "35e76098d7932c2a85a2ef85fb29df7280b2ed5fb7cad526c8f39f4f2120d8c9",
+  "NSW_FrankWolfe_experiment.py": "c0d42f92ca2e7ca25554512f42c29f7c26f46caa22b003131c1cde17f2234d42",
+  "rate_detector.py": "2d9fca56d14dec746f4f293867ef7a4e3ebf82513051970ab0b24ba58a6ca750",
+  "NSW_FrankWolfe.py": "e29ab4ac6f365c0680b63dd4a906ab31db1dcd2cbb6fb8003b21c6d95e2cff72"
+}

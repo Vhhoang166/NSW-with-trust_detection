@@ -1,0 +1,10 @@
+scenario,regime,n_observations,interval_kind,independent_histories,covered,empty_intervals,empirical_coverage,coverage_mc_ci_low,coverage_mc_ci_high,mean_width,theoretical_guarantee
+current_gap,fixed_markov_labels,100,iid_diagnostic,200,199,0,0.995,0.9724581015427943,0.999873418972133,0.8315502325157837,False
+current_gap,fixed_markov_labels,500,iid_diagnostic,200,199,0,0.995,0.9724581015427943,0.999873418972133,0.5336439445349801,False
+current_gap,fixed_markov_labels,2000,iid_diagnostic,200,199,0,0.995,0.9724581015427943,0.999873418972133,0.3463064624086739,False
+separated_070,fixed_markov_labels,100,iid_diagnostic,200,153,0,0.765,0.700038127352751,0.8219292653993123,0.36751592461395804,False
+separated_070,fixed_markov_labels,500,iid_diagnostic,200,167,0,0.835,0.7761565322881794,0.883616880041946,0.19825392733922606,False
+separated_070,fixed_markov_labels,2000,iid_diagnostic,200,185,0,0.925,0.8793157746003387,0.9574171962629073,0.12741423365746857,False
+separated_080,fixed_markov_labels,100,iid_diagnostic,200,145,0,0.725,0.6575745813762495,0.7856225847569047,0.3391632934940744,False
+separated_080,fixed_markov_labels,500,iid_diagnostic,200,158,0,0.79,0.7269312953862013,0.8442602432758717,0.18304115613535235,False
+separated_080,fixed_markov_labels,2000,iid_diagnostic,200,186,0,0.93,0.8853402664628894,0.9612044295704372,0.11875088089408187,False

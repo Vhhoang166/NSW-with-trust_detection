@@ -1,0 +1,234 @@
+\section*{4. Results: fixed attack rates}
+\TrialCount{} trials of \RoundCount{} rounds each (seed \Seed). All rules and
+trust modes run on the same simulated scores, so the differences come from the
+rules only. A \emph{decision} is one legitimate agent saying ``$k$ is malicious''
+or ``$k$ is honest'' about one other agent. The true label is fixed by the
+simulation (the M agents are malicious). The threshold $\varepsilon$ only
+determines the agent's prediction. Having no value at all counts as wrong.
+
+\subsection*{4.1 Does sharing reach everyone?}
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Network A} & \multicolumn{3}{c}{Network B} & \multicolumn{3}{c}{Network C}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Sharing rule & Detect & +check & Oracle & Detect & +check & Oracle & Detect & +check & Oracle\\
+\midrule
+\RuleRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 3.} Correct decisions (\%) at round \RoundCount. ``+check''
+is detect + message check (our idea 2).\par}
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/accuracy_over_time.png}
+\end{center}
+{\small\textbf{Figure 2.} Correct decisions over time (relay; one hop for
+comparison).\par}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{One hop is not enough.} With one hop, many agents never get
+a value for far-away targets: \UndOneHopA, \UndOneHopB{} and \UndOneHopC\% of
+decisions are left open in A, B and C. Relay fills them all.
+\item \textbf{Without detection, lies win.} If everyone is trusted, correct
+decisions fall to \AccNoneA, \AccNoneB{} and \AccNoneC\% (worse than one hop in B and C). In C,
+\FalseNoneC\% of honest agents end up accused.
+\item \textbf{With detection, relay gets close to the oracle}: \AccRelayA,
+\AccRelayB{} and \AccRelayC\% against \AccOracleA, \AccOracleB{} and
+\AccOracleC\% with the oracle. But it is slow: at round 100 it is only at
+\AccHundredA, \AccHundredB{} and \AccHundredC\% (Figure 2).
+\item \textbf{Smoothing does not help here.} With $\eta=0.05$ a wrong value from
+the early rounds stays around much longer. In C, correct decisions drop from
+\AccRelayC{} to \AccSmoothC\%.
+\item \textbf{Our idea 1 (closer neighbors) helps}, most of all in the bigger network
+C (\AccCloserC{} vs.\ \AccRelayC\%).
+\end{itemize}
+
+\subsection*{4.2 Where does the error come from: statistics or consensus?}
+\textbf{The question:} if the direct observers knew the true rates, would agents
+farther away still be wrong? \textbf{The test:} we run everything twice on the
+same data. In the second run, direct observers are \emph{given the true rate} of
+each neighbor; everything else is the same, including the trust filter, which
+still uses the MLE estimates. So any error left about agents I cannot see comes
+from the sharing and the trust decisions.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Error about agents I cannot see (pp)} & \multicolumn{2}{c}{Correct decisions (\%)}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Net. & Sharing, trust & True inputs & Estimated inputs & True inputs & Estimated inputs\\
+\midrule
+\ExactRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 4.} Round \RoundCount. ``Closer'': relay from closer
+neighbors (idea 1); ``+ check'': message check (idea 2). ``True inputs'': direct
+observers are given the true rate. The error is the mean of $|x_{ik}-p_k|$ over
+pairs where $i$ does not observe $k$ and already has a value.\par}
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/exact_inputs.png}
+\end{center}
+{\small\textbf{Figure 3.} The same error over time. Dashed: true inputs; solid:
+estimated inputs. With the oracle and true inputs the error is exactly 0 (the line
+on the axis).\par}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{With only honest sources (oracle), relay left no error}
+(0.00\pp, 100\% correct). So the oracle error with estimated inputs
+(\EstErrOracleA, \EstErrOracleB{} and \EstErrOracleC\pp) comes from the
+statistics.
+\item \textbf{With detect, \ExactErrDetectA, \ExactErrDetectB{} and
+\ExactErrDetectC\pp{} are left.} This comes from the trust decisions: honest
+neighbors dropped by mistake (\HonestDroppedA\% at round 2,000,
+\HonestDroppedEarlyA\% at round 100 in A) and a few liars kept (about 1--2\%;
+Table 7 gives these numbers for all trust modes). Early on this part is large (\ExactHundredDetectA--\ExactHundredDetectC\pp{} at
+round 100; Figure 3).
+\item \textbf{Without detection, the lies dominate}: about 25--28\pp{} with true
+\emph{or} estimated inputs.
+\item The two runs do not simply add up (a wrong value may partly cancel a
+statistical error), so the true-input error is not a share of the total.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/example_paths.png}
+\end{center}
+{\small\textbf{Figure 4.} One trial in network A. Left: what T4 believes about the
+honest agent T2 (three hops away). Right: T4's own estimates of its two
+neighbors; above the dashed line ($\varepsilon=5\%$) T4 drops that neighbor.\par}
+
+Figure 4 shows how a wrong drop hurts. With detect, T4 drops M5, but from
+round 6 to 33 its estimate of the honest T3 is also above 5\% (right), so it
+drops T3 too. Listening only to M5, or to nobody, T4 keeps the lie that T2
+attacks 50\% (left). When it takes T3 back at round 34, the true value arrives
+within a few rounds. Later drops of T3 (for example rounds 201--403) do no harm,
+because T4's old value is then already right. If T4 trusts everyone, it keeps
+the lie (about 43\%) forever.
+
+\subsection*{4.3 Our two ideas}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{With true inputs, both remove most of the trust error} (Table 4).
+The closer rule (idea 1) leaves \ExactErrCloserA, \ExactErrCloserB{} and
+\ExactErrCloserC\pp, the message check (idea 2) \ExactErrCheckA,
+\ExactErrCheckB{} and \ExactErrCheckC\pp, against \ExactErrDetectA,
+\ExactErrDetectB{} and \ExactErrDetectC\pp{} with plain relay. The closer rule
+stops an old wrong value from echoing back; the check drops every liar.
+\item \textbf{But the check needs good estimates.} With estimated inputs its
+error is larger than with detect only (\EstErrCheckA, \EstErrCheckB{} and
+\EstErrCheckC\pp). It drops more honest neighbors (\HonestDroppedCheckA\% in A,
+against \HonestDroppedA\%): a neighbor whose values are off, by noise or by an old
+relayed value, looks like a liar.
+\item \textbf{The check makes $\varepsilon$ matter much less} (Table 5). With
+detect only, a small $\varepsilon$ drops many honest neighbors and a large
+$\varepsilon$ keeps many liars; correct decisions fall from \AccRelayC\% to
+61--76\%. With the check, liars are caught by what they say, not only by how
+often they attack, so the result stays near 90\% for every $\varepsilon$ from 5\%
+to 10\%.
+\end{itemize}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Detect only} & \multicolumn{3}{c}{Detect + message check}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$\varepsilon$ & \shortstack{Honest nbrs\\dropped} & \shortstack{Liars\\kept} & Correct & \shortstack{Honest nbrs\\dropped} & \shortstack{Liars\\kept} & Correct\\
+\midrule
+\EpsilonRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 5.} Network C, relay, round \RoundCount{} (\%). With $\varepsilon=10\%$, calling M1 (8\%) and M2
+(10\%) honest counts as a miss.\par}
+
+A malicious agent that attacks less often than $\varepsilon$ is
+hard to catch by its rate. In C, M1 attacks \LowRateValue\% of the time; at the
+end only \LowRateFlagged\% of the decisions about it say ``malicious'', against
+\OtherMalFlagged\% for the other malicious agents.
+
+\section*{5. Scenario 2: the attack rate changes}
+In network A, M1 does not attack at all for the first \SleeperSwitch{} rounds and
+then attacks 30\% of the time. It lies in its messages the whole time. We
+compare keeping all scores with \emph{forgetting} old scores: every round the
+bin counts are multiplied by 0.995 or 0.99 (so a score counts for about the last
+200 or 100 rounds).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Relay} & \multicolumn{2}{c}{Relay, $\eta=0.05$} & \multicolumn{2}{c}{Relay + check} & \multicolumn{2}{c}{Honest accused before}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Scores used & 50\% & 90\% & 50\% & 90\% & 50\% & 90\% & detect & +check\\
+\midrule
+\SleeperRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 6.} Rounds after the switch until 50\% and 90\% of the
+legitimate agents call M1 malicious. Last two columns: honest agents wrongly
+accused in rounds 200--1,000 (\%), before the switch. Labels are fixed: M1
+counts as malicious the whole time (it lies even when it does not attack), and
+only T1--T4 count as honest.\par}
+
+\begin{center}
+\includegraphics[width=\linewidth]{images/sleeper.png}
+\end{center}
+{\small\textbf{Figure 5.} Left: share of legitimate agents that call M1 malicious
+around the switch. Right: honest agents wrongly accused over the whole run.\par}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Keeping all scores is slow and was still off at round 2,000.} It takes \textbf{595}
+rounds until 90\% of the agents see the change. Even at round 2,000 the agents
+think M1 attacks only \SleeperEndKeepAll\% of the time, because half of the
+scores are from before the switch. With forgetting the value is
+\SleeperEndForgetSlow\% (0.995) and \SleeperEndForgetFast\% (0.99), close to the
+true 30\%.
+\item \textbf{Smoothing makes it slower still} (713 instead of 595 rounds).
+\item \textbf{Forgetting has a price.} Fewer scores mean noisier estimates, so more
+honest neighbors are dropped and more honest agents are accused
+(\SleeperFalseForgetFast\% with 0.99 against \SleeperFalseKeepAll\% when keeping
+all, before the switch).
+\item \textbf{While M1 does not attack, step 3 cannot reliably identify it from
+trust scores} (its true attack rate is zero; noise only sometimes pushes the
+estimate above $\varepsilon$), so its lies mostly go through (on average \SleeperKeptKeepAll\% of liar links stay open, against 0.7\%
+with fixed rates). The message check drops it
+(\SleeperKeptCheckKeepAll\% kept) and lowers the wrong accusations from
+\SleeperFalseKeepAll\% to \SleeperFalseCheckKeepAll\%.
+\end{itemize}
+
+\section*{6. Limits and next steps}
+\textbf{Limits.} The lie model is simple (always 50\% / 0\%); a smarter liar could
+send values just under the 20\pp{} check. Each agent has its own calibration
+sample (4,000 scores per class). Past lies are not removed from the beliefs; this
+is left for later.
+
+\textbf{Next steps (questions for you).}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Are network A, the lie model and A1--A4 what you had in mind?
+\item Should a dropped neighbor stay dropped (``once caught, always caught''),
+or should we keep checking every round, as now?
+\item Removing past lies: when an agent is dropped, we could restart the
+beliefs that it fed. Worth trying next?
+\item A smarter liar: one that lies only a little, or only about far-away
+agents, to escape the message check.
+\end{enumerate}
+
+\section*{Appendix: trust decisions in detail}
+\begin{center}\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Net. & Trust mode & \shortstack{Honest nbrs\\dropped} & \shortstack{Liars\\kept} & \shortstack{Consensus\\part (pp)} & \shortstack{Honest\\accused} & \shortstack{Liars\\missed} & Correct\\
+\midrule
+\TrustRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 7.} Relay, estimated inputs, round \RoundCount{} (\%).
+``Honest nbrs dropped'' / ``Liars kept'': share of honest / malicious neighbors
+that a legitimate agent drops / keeps. ``Honest accused'' / ``Liars missed'':
+share of wrong decisions about honest / malicious targets. ``Consensus part'':
+distance between my value and the average of the direct observers' estimates (a
+simpler version of the split in Section 4.2, without the second run).\par}
+

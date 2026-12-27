@@ -1,0 +1,50 @@
+{
+  "generator_sha256": "94816cc038740569c96e72f5965b7b242277460607c9b38181da2e4c9e525d49",
+  "input_sha256": {
+    "metadata.json": "42de7293b92999a2b546393a7ec6ed54137440a799e40525e4a000b038d3406e",
+    "rate_estimates.csv": "cbdba13875765566da8977296e12b5ab0ac3873afc18a5ef470e8269a9ebca6a",
+    "rate_summary.csv": "df51b7a5e42af0331a02f179557ebaf54aad49f2fd1224c1be52cb095c2eb8aa",
+    "coverage_validation.csv": "cf0f7bf7a335f2157d2a1926dc2d8ab28887161d834dab635b50068698564e7b"
+  },
+  "assets": [
+    "01_four_case_paths",
+    "02_error_and_variation",
+    "03_noise_and_attack_labels",
+    "S1_markov_dependence"
+  ],
+  "tex_sha256": "b645d5e0ce15f1bad8bf6f5b7fd5657c5ac6f7c381cc0de3d1ffdfca45ff3021",
+  "table1_csv_rows": [
+    {
+      "regime": "fixed_iid",
+      "estimated_rate_mean": 0.5140098242874904,
+      "mae": 0.02806950110565353,
+      "estimated_rate_sd": 0.032801280308692844,
+      "successful": 20.0,
+      "attempted": 20.0
+    },
+    {
+      "regime": "varying_independent",
+      "estimated_rate_mean": 0.5210068687737108,
+      "mae": 0.03585674494198785,
+      "estimated_rate_sd": 0.04272446249758683,
+      "successful": 20.0,
+      "attempted": 20.0
+    },
+    {
+      "regime": "fixed_ar1",
+      "estimated_rate_mean": 0.5125563663297636,
+      "mae": 0.0628988869594114,
+      "estimated_rate_sd": 0.08202809215658978,
+      "successful": 20.0,
+      "attempted": 20.0
+    },
+    {
+      "regime": "varying_ar1",
+      "estimated_rate_mean": 0.5124674812467376,
+      "mae": 0.05386839379502449,
+      "estimated_rate_sd": 0.06386301254915074,
+      "successful": 20.0,
+      "attempted": 20.0
+    }
+  ]
+}

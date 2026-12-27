@@ -1,0 +1,8 @@
+fixed_baseline: 77.1 s
+fixed_per_observer_calibration: 77.2 s
+fixed_exact_calibration: 74.9 s
+fixed_independent_actions: 74.5 s
+fixed_exact_calibration_independent_actions: 75.6 s
+changing_rate: 75.8 s
+partial_observation: 117.0 s
+Week 8 reproduction: {"local": {"expected_pp": [1.516, 2.679], "observed_pp": [1.516, 2.679], "match": true}, "week8_share": {"expected_pp": [1.516, 2.08], "observed_pp": [1.516, 2.08], "match": true}}

@@ -1,0 +1,43 @@
+{
+  "raw_csv_and_mean_hashes_unchanged": true,
+  "hashes": {
+    "observations.csv": "bcdf0757e706bbbb794f1ab8fd0c4e4f67c79d449449583e7c359da7106da99e",
+    "ground_truth.csv": "6cd7592106237016945bc1a2022be4bf5f9f87ca3e3ae007a828d44cd331a658",
+    "agent_trace.csv": "d02246f0d66f0448c81775dbfef43ce0ed2f81016c5d088b020a78e89fc88ec7",
+    "trial_summary.csv": "2339ff1c31bcab6a756d44e1cca80c53998973ded2b6bf20033003b22b7b946c",
+    "paired_comparison.csv": "eee4f0ab50ebf44b41820c07c1fd8c58774378c1e174fed51767dfabdbdeee1a",
+    "means_sha256": "16e6804fc336146a52ac1f0141fe20f4b47da95ea47c3937cbc94c1d60188fa6"
+  },
+  "final_statistics": {
+    "none": {
+      "trials": 10,
+      "mean_final_nsw_ratio": 0.5033500647873672,
+      "student_t_ci95_half_width": 0.0035752921290225954,
+      "cumulative_false_exclusions_mean": 0.0,
+      "final_fpr_mean": 0.0
+    },
+    "detector": {
+      "trials": 10,
+      "mean_final_nsw_ratio": 0.6727979935786779,
+      "student_t_ci95_half_width": 0.0025092757090790837,
+      "cumulative_false_exclusions_mean": 56.1,
+      "final_fpr_mean": 0.0
+    },
+    "oracle": {
+      "trials": 10,
+      "mean_final_nsw_ratio": 0.6770472157560018,
+      "student_t_ci95_half_width": 0.0010547064498309627,
+      "cumulative_false_exclusions_mean": 0.0,
+      "final_fpr_mean": 0.0
+    },
+    "truthful": {
+      "trials": 10,
+      "mean_final_nsw_ratio": 0.5285822220433223,
+      "student_t_ci95_half_width": 0.003070210304605912,
+      "cumulative_false_exclusions_mean": 0.0,
+      "final_fpr_mean": 0.0
+    }
+  },
+  "core_sha256": "75c3e35a17d8c237a6c98f1b43ecb3757fb78e1a14ec50e791ef17d06008eafe",
+  "core_unchanged": true
+}

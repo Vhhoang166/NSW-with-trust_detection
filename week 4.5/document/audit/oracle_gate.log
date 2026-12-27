@@ -1,0 +1,12 @@
+Week 4.5 Part 2: 250 rounds, 1 trial(s), 1 attack(s), 1 control mode(s)
+Frozen calibration thresholds: {'original_mpe': 0.19, 'sumpe_estimated': 0.19999999999999996, 'sumpe_oracle': 0.22999999999999998}
+Rate benchmark original_mpe: MAE=0.2793, coverage=100.00%, DR=16.67%, FPR(no attack)=0.00%
+Rate benchmark sumpe_estimated: MAE=0.0801, coverage=90.00%, DR=66.67%, FPR(no attack)=0.00%
+Rate benchmark sumpe_oracle: MAE=0.0337, coverage=100.00%, DR=100.00%, FPR(no attack)=0.00%
+Rate benchmark completed before NSW allocation comparison
+byzantine          sumpe_oracle NSW=3.3830
+/Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4.5/NSW_FrankWolfe_experiment.py:532: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  axes[0].legend(fontsize=7)
+Figure 6 skipped: selected central-detector trace is absent.
+Figure 8 skipped: matching agent traces are absent.
+Results and figures: /Users/tam1611/Desktop/Sarper Aydin/NSW-with-trust_detection/code/week 4.5/outputs_oracle_gate_check

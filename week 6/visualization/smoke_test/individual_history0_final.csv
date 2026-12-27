@@ -1,0 +1,10 @@
+Case,Method,Target pbar,Realized attack fraction,Estimate,External set
+"Fixed rate, AR(1) observations",Calibrated CDF,0.5,0.5133333333333333,0.5991374382406623,not_available_dependent_observations
+"Fixed rate, AR(1) observations",Histogram MLE,0.5,0.5133333333333333,0.5713623293107748,not_available_dependent_observations
+"Fixed rate, AR(1) observations",Estimated SuMPE,0.5,0.5133333333333333,0.6538761476557022,not_available_dependent_observations
+"Fixed rate, independent",Calibrated CDF,0.5,0.5133333333333333,0.5736437757992905,"[0.1514, 1.0000]"
+"Fixed rate, independent",Histogram MLE,0.5,0.5133333333333333,0.5527213181293302,"[0.1514, 1.0000]"
+"Fixed rate, independent",Estimated SuMPE,0.5,0.5133333333333333,0.5500259183077293,"[0.1514, 1.0000]"
+"Changing rate, independent",Calibrated CDF,0.5000000000000003,0.52,0.5792618554496515,"[0.1742, 1.0000]"
+"Changing rate, independent",Histogram MLE,0.5000000000000003,0.52,0.5746347874747925,"[0.1742, 1.0000]"
+"Changing rate, independent",Estimated SuMPE,0.5000000000000003,0.52,0.5881186628142137,"[0.1742, 1.0000]"

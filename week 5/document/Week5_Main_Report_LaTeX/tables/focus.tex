@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Estimated SuMPE at $n=2{,}000$: summaries across 20 independent histories.}\label{tab:focus}
+\begin{tabular}{@{}lrrrrrlr@{}}
+\toprule
+Case & $p$ & Mean & Bias & SD & MAE & 95\% CI: mean output & Failures \\
+\midrule
+Current & 0.50 & 0.5263 & 0.0263 & 0.0566 & 0.0462 & [0.4998, 0.5528] & 0/20 \\
+Current & 0.75 & 0.7477 & -0.0023 & 0.0362 & 0.0278 & [0.7307, 0.7646] & 0/20 \\
+Sep. 0.70 & 0.50 & 0.5185 & 0.0185 & 0.0277 & 0.0237 & [0.5055, 0.5315] & 0/20 \\
+Sep. 0.70 & 0.75 & 0.7656 & 0.0156 & 0.0247 & 0.0207 & [0.7541, 0.7772] & 0/20 \\
+Sep. 0.80 & 0.50 & 0.5198 & 0.0198 & 0.0238 & 0.0199 & [0.5087, 0.5310] & 0/20 \\
+Sep. 0.80 & 0.75 & 0.7559 & 0.0059 & 0.0135 & 0.0125 & [0.7496, 0.7622] & 0/20 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize The interval is an approximate Student-$t$ interval for mean estimator output, not one history's true rate. Error summaries use successes only.\par}
+\end{table}

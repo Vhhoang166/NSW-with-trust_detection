@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-04",
+  "execution_sha256": "7e3180895348f93022809a221528d008f931f24bcdde64352ce653653b527c8c",
+  "revised_sha256": "794cdbf6719b9b6947174161054a6c4c101a27c7b1247a9aa4dec3620991675e",
+  "reason": "Permit platform floating roundoff in raw numerical replay; labels, probability schedules, counts and statuses remain exact. Preserve original metadata and execution-time validator.",
+  "raw_float_atol": 1e-14,
+  "raw_float_rtol": 1e-13,
+  "experiment_rerun": false
+}

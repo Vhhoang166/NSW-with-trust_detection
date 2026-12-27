@@ -1,0 +1,36 @@
+Scenario,True p,Method,Status,Failure reason,Failed checkpoint estimates
+current_gap,0.0,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,1
+current_gap,0.4,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,12
+current_gap,0.4,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,11
+current_gap,0.5,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,21
+current_gap,0.5,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,18
+current_gap,0.6,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,34
+current_gap,0.6,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,30
+current_gap,0.75,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,49
+current_gap,0.75,Estimated SuMPE-TIcE,no_retained_samples,ValueError: Rejection sampling retained no mixture samples; increase sample size,3
+current_gap,0.75,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,56
+current_gap,1.0,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,106
+current_gap,1.0,Estimated SuMPE-TIcE,no_retained_samples,ValueError: Rejection sampling retained no mixture samples; increase sample size,123
+current_gap,1.0,Oracle SuMPE (diagnostic only),no_retained_samples,ValueError: Rejection sampling retained no mixture samples; increase sample size,260
+separated_070,0.4,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,9
+separated_070,0.4,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,8
+separated_070,0.5,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,20
+separated_070,0.5,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,20
+separated_070,0.6,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,29
+separated_070,0.6,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,29
+separated_070,0.75,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,61
+separated_070,0.75,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,60
+separated_070,1.0,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,85
+separated_070,1.0,Estimated SuMPE-TIcE,no_retained_samples,ValueError: Rejection sampling retained no mixture samples; increase sample size,175
+separated_070,1.0,Oracle SuMPE (diagnostic only),no_retained_samples,ValueError: Rejection sampling retained no mixture samples; increase sample size,260
+separated_080,0.4,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,11
+separated_080,0.4,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,11
+separated_080,0.5,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,21
+separated_080,0.5,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,20
+separated_080,0.6,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,24
+separated_080,0.6,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,27
+separated_080,0.75,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,56
+separated_080,0.75,Oracle SuMPE (diagnostic only),insufficient_retained_samples,TIcE requires at least 30 retained samples,58
+separated_080,1.0,Estimated SuMPE-TIcE,insufficient_retained_samples,TIcE requires at least 30 retained samples,13
+separated_080,1.0,Estimated SuMPE-TIcE,no_retained_samples,ValueError: Rejection sampling retained no mixture samples; increase sample size,247
+separated_080,1.0,Oracle SuMPE (diagnostic only),no_retained_samples,ValueError: Rejection sampling retained no mixture samples; increase sample size,260

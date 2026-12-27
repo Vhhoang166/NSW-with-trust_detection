@@ -1,0 +1,18 @@
+{
+  "run_type": "main_experiment",
+  "figures": [
+    "01_target_and_estimate_paths",
+    "02_error_over_observations",
+    "03_final_estimates",
+    "04_dependence_check",
+    "05_uncertainty_coverage",
+    "06_meeting_coverage_current_gap"
+  ],
+  "generator_sha256": "0abb3640c28c4991a23c4e3f93dde580661166cdb2a272a645ac043bcae9812a",
+  "inputs_sha256": {
+    "metadata.json": "09c3199d0b0fa3ae6ec3a81eb6e72679518651954ba13c1590778b015a4620cb",
+    "rate_estimates.csv": "81f6e573e20578be5e52e240ae47ed9a2332dd8fdcdacda95c1dec2bb4d24869",
+    "rate_summary.csv": "a76c00018f343a92739fa54c2a2d15b2859afea8ecba545235c48139ba110ff9",
+    "coverage_validation.csv": "688968dd51b77479a31b3655c34fde6320bf535ad04e1977c01f00b4cef95437"
+  }
+}

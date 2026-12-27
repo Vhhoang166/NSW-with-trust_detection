@@ -1,0 +1,5 @@
+case,regime,failed_estimates
+Case 1,fixed_iid,49
+Case 2,varying_independent,136
+Case 3,fixed_ar1,58
+Case 4,varying_ar1,158
